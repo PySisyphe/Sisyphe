@@ -75,7 +75,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../PySisyphe_Mapping.html">Mapping menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../PySisyphe_Diffusion.html">Diffusion menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../PySisyphe_Window.html">Window menu</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../PySisyphe_extensions.html">PySiSyphe file extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PySisyphe_extensions.html">PySisyphe file extensions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../PySisyphe_extensions.html#pysisyphe-files">PySiSyphe files</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Core API</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="api_packages.html">Packages</a></li>
@@ -93,7 +93,7 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox"><code class="docutils literal notranslate"><span class="pre">SisypheFiducialBox</span></code></a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.ProgressTextChanged"><code class="docutils literal notranslate"><span class="pre">SisypheFiducialBox.ProgressTextChanged</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.ProgressVisibility"><code class="docutils literal notranslate"><span class="pre">SisypheFiducialBox.ProgressVisibility</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.addTransformToVolume"><code class="docutils literal notranslate"><span class="pre">SisypheFiducialBox.addTransformToVolume()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.calcErrors"><code class="docutils literal notranslate"><span class="pre">SisypheFiducialBox.calcErrors()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.calcTransform"><code class="docutils literal notranslate"><span class="pre">SisypheFiducialBox.calcTransform()</span></code></a></li>
@@ -123,6 +123,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.removeXML"><code class="docutils literal notranslate"><span class="pre">SisypheFiducialBox.removeXML()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.saveToXML"><code class="docutils literal notranslate"><span class="pre">SisypheFiducialBox.saveToXML()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.setVolume"><code class="docutils literal notranslate"><span class="pre">SisypheFiducialBox.setVolume()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.useWeightedCentroid"><code class="docutils literal notranslate"><span class="pre">SisypheFiducialBox.useWeightedCentroid()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -372,10 +373,10 @@ the Leksell reference coordinates and the image coordinates, and vice versa.</p>
 <h2>Inheritance<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
 <p>QObject -&gt; SisypheFiducialBox</p>
 <p>Creation: 26/07/2022
-Last revision: 26/09/2026</p>
+Last revision: 02/12/2026</p>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.ProgressTextChanged">
-<span class="sig-name descname"><span class="pre">ProgressTextChanged</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pyqtSignal</span></em><a class="headerlink" href="#Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.ProgressTextChanged" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.ProgressVisibility">
+<span class="sig-name descname"><span class="pre">ProgressVisibility</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pyqtSignal</span></em><a class="headerlink" href="#Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.ProgressVisibility" title="Link to this definition"></a></dt>
 <dd><p>Private attributes</p>
 <p>_nbfid      int, fiducials count (6 or 9)
 _fidtol     float, distance tolerance of fiducial markers
@@ -385,7 +386,8 @@ _ffidlist   dict, fiducial markers coordinates with error &lt; _maxerror
 _errorlist  dict, fiducial markers errors
 _errorstats dict, fiducial markers errors statistics
 _volume     SisypheVolume
-_trf        SisypheTransform</p>
+_trf        SisypheTransform
+_weighted   bool, whether to use the weighted version of the centroid processing.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -853,6 +855,19 @@ attribute of the processed volume.</p>
 <h3>Parameters<a class="headerlink" href="#id36" title="Link to this heading"></a></h3>
 <dl class="simple">
 <dt>v<span class="classifier">Sisyphe.core.sisypheVolume.SisypheVolume</span></dt><dd><p>volume to process</p>
+</dd>
+</dl>
+</section>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.useWeightedCentroid">
+<span class="sig-name descname"><span class="pre">useWeightedCentroid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">w</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#Sisyphe.core.sisypheFiducialBox.SisypheFiducialBox.useWeightedCentroid" title="Link to this definition"></a></dt>
+<dd><p>Whether to use the weighted version of the centroid processing.</p>
+<section id="id37">
+<h3>Parameters<a class="headerlink" href="#id37" title="Link to this heading"></a></h3>
+<dl class="simple">
+<dt>w<span class="classifier">bool (optional)</span></dt><dd><p>weighted centroid if True, binary centroid if False (default False)</p>
 </dd>
 </dl>
 </section>
