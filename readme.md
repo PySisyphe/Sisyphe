@@ -84,7 +84,25 @@ Direct link to frozen versions:
 Direct link to Windows standalone version:
 - Windows x64, python 3.12 [PySisyphe 1.13.24 python 3.12 build 20-12-2026](https://mega.nz/file/a8sXkCCS#Wx0aZ2oj8aATcN7HC9rOtLuGtFW5L-SDjg1UmzxMqZ8)
 
-Unzip the downloaded archive into the directory of your choice. The PySisyphe folder can be placed anywhere; it does not have to be in the Program Files directory on Windows or the Applications directory on MacOS. **We recommend copying it to the user directory**. To launch the software, double-click on PySisyphe.exe on Windows or PySisyphe.app on MacOS. PySisyphe may take more than a minute to start up when running for the first time. Subsequent starts take less than 30 seconds.
+Unzip the downloaded archive into the directory of your choice. The PySisyphe folder can be placed anywhere; it does not have to be in the Program Files directory on Windows or the Applications directory on MacOS. **We recommend copying it to the user directory**. 
+
+MacOS installation
+------------------
+
+Because this application is distributed independently without an Apple Developer signature, macOS Gatekeeper will block it from opening on the first launch and display a security warning (such as "Apple could not verify [App Name] is free of malware" or "PySisyphe cannot be opened because it is from an unidentified developer").
+
+This is a standard macOS security feature for independent software. Follow these steps to allow and open the app:
+
+	- attempt to open the app by double-clicking it.
+	- when the security pop-up appears, click Done (or OK).
+	- open System Settings (click the Apple menu in the top-left corner and select System Settings).
+	- go to Privacy & Security.
+	- scroll down to the Security section. You will see a message stating that "PySisyphe was blocked to protect your Mac."
+	- click Open Anyway.
+	- enter your Mac's administrator password (or use Touch ID) when prompted, then click Open Anyway again to confirm.
+
+Linux Ubuntu
+------------
 
 On the Linux Ubuntu platform, install the X11 xcb library from the terminal:
 
