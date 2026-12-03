@@ -108,12 +108,12 @@ Because this application is distributed independently without an Apple Developer
 
 This is a standard macOS security feature for independent software. Follow these steps to allow and open the app:
 
-	- attempt to open the app by double-clicking it.
-	- when the security pop-up appears, click Done (or OK).
-	- open System Settings (click the Apple menu in the top-left corner and select System Settings).
-	- go to Privacy & Security.
-	- scroll down to the Security section. You will see a message stating that "PySisyphe was blocked to protect your Mac."
-	- click Open Anyway.
+	- attempt to open the app by double-clicking it,
+	- when the security pop-up appears, click Done (or OK),
+	- open System Settings (click the Apple menu in the top-left corner and select System Settings),
+	- go to Privacy & Security,
+	- scroll down to the Security section. You will see a message stating that "PySisyphe was blocked to protect your Mac.",
+	- click Open Anyway,
 	- enter your Mac's administrator password (or use Touch ID) when prompted, then click Open Anyway again to confirm.
 
 Linux Ubuntu installation
