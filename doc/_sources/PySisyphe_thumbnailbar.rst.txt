@@ -31,8 +31,8 @@ Thumbnails
 Thumbnail volume has three possible states:
 
 - **No color border**: volume of the current thumbnail is neither displayed as a reference nor as an overlay in the central viewing area (slice view, orthogonal view, synchronized view, projection vien or multi-component view)
-- **Blue border**: volume of the current thumbnail is displayed as reference in the central viewing area (slice view, orthogonal view, synchronized view, projection vien or multi-component view)
-- **White border**: volume of the current thumbnail is displayed as overlay in the central viewing area (slice view, orthogonal view, synchronized view, projection vien or multi-component view)
+- **Blue border**: volume of the current thumbnail is displayed as reference in the central viewing area (slice view, orthogonal view, synchronized view, projection view or multi-component view)
+- **White border**: volume of the current thumbnail is displayed as overlay in the central viewing area (slice view, orthogonal view, synchronized view, projection view or multi-component view)
 
 A tooltip pops when mouse pointer remains over a thumbnail. It shows all the thumbnail's volume attributes.
 

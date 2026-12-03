@@ -7,7 +7,7 @@ IPython console
    :align: center
 |
 
-A fully functional IPython console (Jupyter 5.4.0) is available in the "IPython" tab of the central area (see `IPython documentation <https://ipython.readthedocs.io/en/stable/>`_).
+A fully functional IPython console (Jupyter 5.4.0) is available in the "IPython" tab of the central area (see `IPython command tutorial <https://ipython.org/get-started/>`_, `IPython documentation <https://ipython.readthedocs.io/en/stable/>`_).
 
 Command line on the left (1). Right-click displays a popup menu:
 

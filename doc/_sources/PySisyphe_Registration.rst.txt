@@ -25,7 +25,7 @@ Registration menu
 Stereotactic frame detection
 ----------------------------
 
-This menu is used for detecting fiducial markers of a Leksell stereotaxic frame.
+This menu is used to detect the fiducial markers of a Leksell stereotaxic frame.
 
 A file selection dialog box appears first, and it allows you to choose a stereotactic PySisyphe volume (usually MR or CT modality).
 
@@ -439,6 +439,8 @@ The **Resample** dialog box is displayed.
 Select the PySisyphe moving volume with the :ref:`widgets-section-single-file` widget at the top.
 
 If you want to select a geometric transformation from the XML xtrfs file associated with the moving volume, check the **Self geometric transform** option. The XML xtrfs file stores all geometric transformations calculated from previous coregistration of its associated volume with other volumes used as reference (i.e. target of the coregistration), which are identified by their space/transform ID number. These ID numbers are added to the **Transformations** combbox. The **Transformations** combbox remains empty if the moving volume does not have an associated XML xtrfs file. Information regarding the geometric transformation currently selected in the combobox is displayed in a box below: reference volume of the coregistration (*space/transform ID*, *name*, *size*, *spacing*, *center*) and parameters (*translations*, *rotations*, *zooms*, *shears*, *matrix* for linear transformation; *displacement field file* for non-linear transformation).
+
+Select PySisyphe volume(s) (.xvol), ROI(s) (.xroi), mesh(es) (.xmesh), tools or streamlines (.xtracts) to resample with the :ref:`widgets-section-multi-file` widgets. These files must have the space/transform ID as the moving volume.
 
 Left-click **Get Fixed Volume** button to select a volume, search for its space/transformation ID, and select it from the **Transformations** combobox.
 

@@ -115,8 +115,19 @@ The keyboard shortcut **²** re-executes the action of the last tool clicked.
 |magic|
 	Left-click to display a menu with two segmentation algorithms:
 
-	- **Region growing**, select and left-click in the view widget to calculate the region growing from the clicked seed pixel (see `SimpleITK ConnectedThresholdImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ConnectedThresholdImageFilter.html>`_). The upper and lower thresholds used by this algorithm are set by |threshold|.
+	- **Region growing**, select and left-click in the view widget to calculate the region growing from the clicked seed pixel (see `SimpleITK ConnectedThresholdImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ConnectedThresholdImageFilter.html>`_). The upper and lower thresholds used by this algorithm are set by the |threshold| widget in the brush tools area..
+
+		Region growing segments an image region by growing outward from one user-defined seed point. Starting at the seed, the algorithm evaluates neighboring pixels and includes all connected pixels whose intensity values fall strictly within a fixed user-specified range. These intensity thresholds remain constant throughout the entire segmentation process.
+
 	- **Confidence connected**, select and left-click in the view widget to calculate the confidence connected region from the clicked seed pixel (see `SimpleITK ConfidenceConnectedImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ConfidenceConnectedImageFilter.html>`_). Parameters used by this algorithm are defined in :ref:`tools-section-brush-settings`. The sigma parameter can be adjusted interactively in the view widget by using the mouse wheel while holding down the SHIFT key.
+
+		Confidence Connected segments an image region by growing from one user-defined seed point based on local intensity statistics. Starting from the initial neighborhood around the seed, the algorithm computes the mean (μ) and standard deviation (σ) of pixel intensities and includes connected pixels that fall within the range μ - f(σ), μ + f(σ)). It then iteratively recalculates these statistics from the newly segmented region and repeats the process until no new pixels are added or the maximum number of iterations is reached.
+
+		The confidence connected parameters are as follows:
+
+		- Multiplier (f): scaling factor applied to the standard deviation to define the intensity acceptance range. Higher values allow the region to grow into areas with greater intensity variation, while lower values restrict segmentation to more homogeneous tissues. This parameter is not editable and is fixed to 2.5.
+		- Number of Iterations: number of times the filter recalculates the mean and standard deviation from the current segmented region and re-runs the region-growing step.
+		- Initial Neighborhood Radius: radius (in pixels) around each seed point used to compute the initial mean and standard deviation before the first iteration. This parameter is based on the brush size.
 
 |cross|
 	Left-click to clear the selected ROI slice.
@@ -208,8 +219,19 @@ All tools in this section work on 2D blobs that are displayed in a slice of the 
 |magic|
 	Left-click to display a menu with two segmentation algorithms:
 
-	- **Region growing**, select and left-click on a blob in the view widget to calculate the region growing from the clicked seed pixel (see `SimpleITK ConnectedThresholdImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ConnectedThresholdImageFilter.html>`_). The upper and lower thresholds used by this algorithm are defined in |threshold|.
-	- **Confidence connected**, select and left-click on a blob in the view widget to calculate the confidence connected region from the clicked seed pixel (see `SimpleITK ConfidenceConnectedImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ConfidenceConnectedImageFilter.html>`_). Parameters used by this algorithm are defined in :ref:`tools-section-brush-settings`. The sigma parameter can be adjusted interactively in the view widget by using the mouse wheel while holding down the SHIFT key.
+	- **Region growing**, select and left-click on a blob in the view widget to calculate the region growing from the clicked seed pixel (see `SimpleITK ConnectedThresholdImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ConnectedThresholdImageFilter.html>`_). The region growing result is restricted to the surface of the blob. The upper and lower thresholds used by this algorithm are defined in the |threshold| widget in the brush tools area..
+
+		Region growing segments an image region by growing outward from one user-defined seed point. Starting at the seed, the algorithm evaluates neighboring pixels and includes all connected pixels whose intensity values fall strictly within a fixed user-specified range. These intensity thresholds remain constant throughout the entire segmentation process.
+
+	- **Confidence connected**, select and left-click on a blob in the view widget to calculate the confidence connected region from the clicked seed pixel (see `SimpleITK ConfidenceConnectedImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ConfidenceConnectedImageFilter.html>`_). The confidence connected result is restricted to the surface of the blob. Parameters used by this algorithm are defined in :ref:`tools-section-brush-settings`. The sigma parameter can be adjusted interactively in the view widget by using the mouse wheel while holding down the SHIFT key.
+
+		Confidence Connected segments an image region by growing from one user-defined seed point based on local intensity statistics. Starting from the initial neighborhood around the seed, the algorithm computes the mean (μ) and standard deviation (σ) of pixel intensities and includes connected pixels that fall within the range μ - f(σ), μ + f(σ)). It then iteratively recalculates these statistics from the newly segmented region and repeats the process until no new pixels are added or the maximum number of iterations is reached.
+
+		The confidence connected parameters are as follows:
+
+		- Multiplier (f): scaling factor applied to the standard deviation to define the intensity acceptance range. Higher values allow the region to grow into areas with greater intensity variation, while lower values restrict segmentation to more homogeneous tissues. This parameter is not editable and is fixed to 2.5.
+		- Number of Iterations: number of times the filter recalculates the mean and standard deviation from the current segmented region and re-runs the region-growing step.
+		- Initial Neighborhood Radius: radius (in pixels) around each seed point used to compute the initial mean and standard deviation before the first iteration. This parameter is based on the brush size.
 
 .. _tools-section-volume-box:
 
@@ -263,16 +285,37 @@ The keyboard shortcut **²** re-executes the action of the last tool clicked.
 |magic|
 	Left-click to display a menu with two segmentation algorithms:
 
-	- **Region growing**, select and left-click in the view widget to calculate the region growing from the clicked seed voxel (see `SimpleITK ConnectedThresholdImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ConnectedThresholdImageFilter.html>`_). The upper and lower thresholds used by this algorithm are defined in |threshold|.
+	- **Region growing**, select and left-click in the view widget to calculate the region growing from the clicked seed voxel (see `SimpleITK ConnectedThresholdImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ConnectedThresholdImageFilter.html>`_). The upper and lower thresholds used by this algorithm are defined in the |threshold| widget in the brush tools area.
+
+		Region growing segments an image region by growing outward from one user-defined seed point. Starting at the seeds, the algorithm evaluates neighboring voxels and includes all connected voxels whose intensity values fall strictly within a fixed user-specified range. These intensity thresholds remain constant throughout the entire segmentation process.
+
 	- **Confidence connected**, select and left-click in the view widget to calculate the confidence connected region from the clicked seed voxel (see `SimpleITK ConfidenceConnectedImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ConfidenceConnectedImageFilter.html>`_). Parameters used by this algorithm are defined in :ref:`tools-section-brush-settings`. The sigma parameter can be adjusted interactively in the view widget by using the mouse wheel while holding down the SHIFT key.
+
+		Confidence Connected segments an image region by growing from one user-defined seed point based on local intensity statistics. Starting from the initial neighborhood around the seed, the algorithm computes the mean (μ) and standard deviation (σ) of voxel intensities and includes connected voxels that fall within the range μ - f(σ), μ + f(σ)). It then iteratively recalculates these statistics from the newly segmented region and repeats the process until no new voxels are added or the maximum number of iterations is reached.
+
+		The confidence connected parameters are as follows:
+
+		- Multiplier (f): scaling factor applied to the standard deviation to define the intensity acceptance range. Higher values allow the region to grow into areas with greater intensity variation, while lower values restrict segmentation to more homogeneous tissues. This parameter is not editable and is fixed to 2.5.
+		- Number of Iterations: number of times the filter recalculates the mean and standard deviation from the current segmented region and re-runs the region-growing step.
+		- Initial Neighborhood Radius: radius (in voxels) around each seed point used to compute the initial mean and standard deviation before the first iteration. This parameter is based on the brush size.
+
 	- **Active contour**, select and left-click in the view widget to calculate the active contour from the clicked seed voxel. Parameters used by this algorithm are defined in the next menu **Active contour settings...**. The number of ietrations parameter can be adjusted interactively in the view widget by using the mouse wheel while holding down the SHIFT key.
+
+		Active contour segments structures by evolving an initial contour (level set) toward object boundaries defined by a gradient-based feature image (edge potential map). The contour expands or contracts under the influence of three forces: an inflation/propagation force, a curvature-based smoothing force, and an advection force that actively pulls the front toward strong image edges, helping prevent boundary leakage even when edges are weak or have small gaps.
+
+		Three algorithmic variants are provided:
+
+		- **Geodesic active contour** uses three driving forces (propagation, curvature, advection) and actively pulls the front onto edges via advection and locks it in place. It is better suited to complex shapes with weak, noisy, or slightly broken edges.
+		- **ShapeDetection** uses only two driving forces (propagation, curvature) and slows down near edges, but can leak across weak boundaries if propagation is too high. It is better suited to smooth shapes with clear, continuous gradient boundaries.
+		- **ThresholdSegmentation** uses only two driving forces (propagation, curvature), stops when voxel intensity falls outside a threshold range. These two thresholds  in the |threshold| threshold widget (see :ref:`widgets <page-widgets>`) in the brush tools area. It is better suited to regions with well-defined, homogeneous intensity ranges.
+
 	- **Active Contour Settings...**, select to display a settings dialog box. Active contour level set method (also known as snake) segments structures in images based on a user supplied edge potential map. An initial contour is itertively propagated outwards (or inwards) until it "sticks" to the shape boundaries. This is done by using a level set speed function based on a user supplied edge potential map. This map has values close to zero in regions near edges and values close to one in regions with relatively constant intensity. Typically, the edge potential map is a function of the gradient magnitude.
 	
 		- **Level set algorithm**, Three active contour algorithms are available: original geodesic active contour, shape detection and threshold variants (see `SimpleITK GeodesicActiveContourLevelSetImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1GeodesicActiveContourLevelSetImageFilter.html>`_, `ShapeDetectionLevelSetImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ShapeDetectionLevelSetImageFilter.html>`_, `ThresholdSegmentationLevelSetImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ThresholdSegmentationLevelSetImageFilter.html>`_). The threshold variant algorithm used thresholds defined in |threshold|.
 		- **Seed radius**, radius en mm of the seed sphere centered used as initial contour (default 2.0 mm).
 		- **Curvature weight**, curvature (default relative weight 1.0), controls the magnitude of the curvature values which are calculated on the evolving isophote. This is important in controlling the relative effect of curvature in the calculation. Higher values relative to the other level set equation terms (propagation and advection) will give a smoother result.
 		- **Propagation weight**, propagation speed (default relative weight 1.0) controls the scaling of the scalar propagation (speed) term relative to other terms in the level set equation. Positive values propagate contour towards outside the seed, negative values inside.
-		- **Advection weight**, advection (default relative weight 1.0) controls the scaling of the vector advection field term relative to other terms in the level set equation.
+		- **Advection weight**, advection controls the strength of the attraction term pulling the evolving contour toward the valleys (edges) of the feature image.advection relative to other terms in the level set equation (default relative weight 1.0).
 		- **RMS convergence threshold**, Convergence threshold (0.0 to 1.0, default 0.01) used to determine when the solution has converged. A lower value will result in a tighter-fitting solution, but will require more computations. Too low a value could put the solver into an infinite loop unless a reasonable number of iterations parameter is set.
 		- **Number of iterations**, maximum number of iterations (default 1000) can be used to halt the solution after a specified number of iterations, overriding the rms halting criteria.
 		- **Gaussian kernel sigma**, gaussian kernel sigma used to compute the magnitude of the gradient (default 1.0).
@@ -355,8 +398,19 @@ All tools in this section work in a selected 3D blob (see `Connected component i
 |magic|
 	Left-click to display a menu with two segmentation algorithms:
 
-	- **Region growing**, select and left-click on a blob in the view widget to calculate the region growing from the clicked seed voxel (see `SimpleITK ConnectedThresholdImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ConnectedThresholdImageFilter.html>`_). The upper and lower thresholds used by this algorithm are set by |threshold|.
-	- **Confidence connected**, select and left-click on a blob in the view widget to calculate the confidence connected region from the clicked seed voxel (see `SimpleITK ConfidenceConnectedImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ConfidenceConnectedImageFilter.html>`_). Parameters used by this algorithm are defined in :ref:`tools-section-brush-settings`. The sigma parameter can be adjusted interactively in the view widget by using the mouse wheel while holding down the SHIFT key.
+	- **Region growing**, select and left-click on a blob in the view widget to calculate the region growing from the clicked seed voxel (see `SimpleITK ConnectedThresholdImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ConnectedThresholdImageFilter.html>`_). The region growing result is restricted to the blob volume. The upper and lower thresholds used by this algorithm are set by the |threshold| widget in the brush tools area.
+
+		Region growing segments an image region by growing outward from one user-defined seed point. Starting at the seeds, the algorithm evaluates neighboring voxels and includes all connected voxels whose intensity values fall strictly within a fixed user-specified range. These intensity thresholds remain constant throughout the entire segmentation process.
+
+	- **Confidence connected**, select and left-click on a blob in the view widget to calculate the confidence connected region from the clicked seed voxel (see `SimpleITK ConfidenceConnectedImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1ConfidenceConnectedImageFilter.html>`_). The confidence connected result is restricted to the blob volume. Parameters used by this algorithm are defined in :ref:`tools-section-brush-settings`. The sigma parameter can be adjusted interactively in the view widget by using the mouse wheel while holding down the SHIFT key.
+
+		Confidence Connected segments an image region by growing from one user-defined seed point based on local intensity statistics. Starting from the initial neighborhood around the seed, the algorithm computes the mean (μ) and standard deviation (σ) of voxel intensities and includes connected voxels that fall within the range μ - f(σ), μ + f(σ)). It then iteratively recalculates these statistics from the newly segmented region and repeats the process until no new voxels are added or the maximum number of iterations is reached.
+
+		The confidence connected parameters are as follows:
+
+		- Multiplier (f): scaling factor applied to the standard deviation to define the intensity acceptance range. Higher values allow the region to grow into areas with greater intensity variation, while lower values restrict segmentation to more homogeneous tissues. This parameter is not editable and is fixed to 2.5.
+		- Number of Iterations: number of times the filter recalculates the mean and standard deviation from the current segmented region and re-runs the region-growing step.
+		- Initial Neighborhood Radius: radius (in voxels) around each seed point used to compute the initial mean and standard deviation before the first iteration. This parameter is based on the brush size.
 
 .. _tools-section-brush-settings:
 

@@ -43,6 +43,33 @@ Mesh item widgets:
 |meshsetting|
 	Left-click to display a mesh dialog to edit mesh properties (ambient factor, diffuse factor, specular factor, specular power, metallic factor, roughness factor, algorithm of rendering i.e. Flat/Gouraud/Phong/PBR, vertex visibility, edge visibility, point size, line width, vertex color, edge color, render point as sphere, render line as tube).
 
+	Lighting & Material properties:
+
+		- **Ambient factor**: controls the intensity of non-directional background light applied uniformly across the mesh's surface, preventing shadowed areas from appearing completely black.
+		- **Diffuse factor**: determines the intensity of light scattered evenly across matte surfaces based on the angle of incoming light.
+		- **Specular factor**: controls the brightness of glossy highlights reflected directly toward the camera.
+		- **Specular power**: adjusts the sharpness and concentration of specular highlights. Higher values produce smaller, sharper reflections typical of polished surfaces, while lower values create broader, softer highlights.
+		- **Metallic factor**: defines how closely the surface behaves like a metal (ranging from 0.0 for dielectric/non-metallic materials to 1.0 for pure metals). Used when the rendering algorithm is set to PBR.
+		- **Roughness factor**: controls the microscopic smoothness of the surface (ranging from 0.0 for a mirror-like finish to 1.0 for a completely diffuse, matte finish). Used when the rendering algorithm is set to PBR.
+
+	Rendering algorithm that specifies the shading model used to calculate surface lighting and color interpolation:
+	
+		- **Flat**: computes lighting once per polygon face, giving the mesh a faceted appearance.
+		- **Gouraud**: calculates lighting at each vertex and interpolates colors smoothly across polygon faces.
+		- **Phong**: interpolates surface normals across polygon faces and computes lighting per pixel for smoother specular highlights.
+		- **PBR** (Physically Based Rendering): simulates realistic light interaction using physical material properties such as Metallic and Roughness.
+
+	Wireframe, Edges & Vertices properties:
+
+		- **Vertex visibility**: toggles the display of individual mesh vertices (points).
+		- **Edge visibility**: toggles the display of polygon mesh edges over the mesh's surface.
+		- **Point size**: sets the display diameter (in screen pixels) of rendered vertices.
+		- **Line width**: sets the display thickness (in screen pixels) of rendered mesh edges and wireframe lines.
+		- **Vertex color**: sets the color used to draw visible vertices.
+		- **Edge color**: sets the color used to draw visible mesh edges.
+		- **Render points as spheres**: renders vertices as shaded 3D spheres rather than flat 2D screen-space squares.
+		- **Render lines as tubes**: renders mesh edges and lines as shaded 3D cylindrical tubes rather than flat 2D screen-space lines.
+
 |rotate|
 	Left-click to display a menu for applying rigid geometric transformation to the mesh:
 
@@ -73,7 +100,7 @@ Icon bar below mesh list:
 	Left-click to show mesh selection dialog (PySisyphe mesh file, .xmesh), adds selected mesh(es) to the mesh list and displays them in the orthogonal view widget. **This mesh must be in the same space as the reference volume displayed in the view widget i.e. same space ID**.
 
 |head|
-	Left-click to add outer surface mesh to the list and displays it in the orthogonal view widget. The isosurface algorithm used to generate mesh is specified in :ref:`mesh-section-mesh-settings` (**Contour**, **Marching Cube** or **Flying Edge**).
+	Left-click to add outer surface mesh to the list and displays it in the orthogonal view widget. The isosurface algorithm used to generate mesh is specified in :ref:`mesh-section-mesh-settings` (**Contour**, **Marching Cube** or **Flying Edge**). The generated mesh is postprocessed according to the filtering parameters in :ref:`mesh-section-mesh-tools`.
 
 |sphere|
 	Left-click to show a menu to add a sphere mesh to the list. Edit the sphere radius in mm (default 10 mm). Select menu **Add sphere mesh** to display it at the cursor position in the orthogonal view widget.
@@ -112,10 +139,10 @@ Icon bar below mesh list:
 	Left-click to display a menu of available volume(s) in the :ref:`Thumbnail bar <page-thumbnailbar>` (reference and overlays) to paint mesh surface with scalars and LUT of this volume.
 
 |vol2mesh|
-	Left-click to display a thresholding dialog box for selecting upper and lower thresholds used to generate an isosurface mesh (see :ref:`widgets <page-widgets>`). The isosurface calculation algorithm can be selected from :ref:`mesh-section-mesh-tools`.
+	Left-click to display a thresholding dialog box for selecting upper and lower thresholds used to generate an isosurface mesh (see :ref:`widgets <page-widgets>`). The isosurface calculation algorithm can be selected from :ref:`mesh-section-mesh-tools`. The generated mesh is postprocessed according to the filtering parameters in :ref:`mesh-section-mesh-tools`.
 
 |roi2mesh|
-	Left-click to show a menu for selecting the ROI(s) to be converted to mesh(es). This menu displays available ROI(s) previously loaded in the ROI list dock, and "ROI from disk" to load ROI(s) from disk. New meshes are added to the mesh list dock.
+	Left-click to show a menu for selecting the ROI(s) to be converted to mesh(es). This menu displays available ROI(s) previously loaded in the ROI list dock, and "ROI from disk" to load ROI(s) from disk. New meshes are added to the mesh list dock. The generated mesh is postprocessed according to the filtering parameters in :ref:`mesh-section-mesh-tools`.
 
 |mesh2roi|
 	Left-click for ROI conversion of the checked mesh(es).
@@ -163,7 +190,7 @@ Mesh settings
 Settings used by mesh tools.
 
 - **Segmentation algorithm** combobox
-	Algorithm used for automatic object/background segmentation:
+	Choose the algorithm used for outer surface segmentation:
 	
 	- **mean**, threshold is the mean value of the volume.
 	- **otsu**, see `SimpleITK OtsuThresholdImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1OtsuThresholdImageFilter.html>`_.
@@ -180,44 +207,50 @@ Settings used by mesh tools.
 	- **moments**, see `SimpleITK MomentsThresholdImageFilter class <https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1MomentsThresholdImageFilter.html>`_.
 
 - **Isosurface algorithm** combobox
-	Algorithm used to generate isosurface:
+	Choose the algorithm used to generate isosurface:
 
 	- **contour**, see `vtkContourFilter class <https://vtk.org/doc/nightly/html/classvtkContourFilter.html>`_.
 	- **marching**, see `vtkMarchingCubes class <https://vtk.org/doc/nightly/html/classvtkMarchingCubes.html>`_.
 	- **flying**, see `vtkFlyingEdges3D class <https://vtk.org/doc/nightly/html/classvtkFlyingEdges3D.html>`_.
 
-- **Decimate** checkbox 
-	Reduce the number of triangles in the mesh. See `vtkDecimatePro class <https://vtk.org/doc/nightly/html/classvtkDecimatePro.html>`_.
+- **Gaussian kernel sigma**
+	Standard deviation, in mm (default 2.0), of the gaussian kernel used to smooth the PySisyphe volume before isosurface processing. Set it to 0.0 to avoid this preprocessing. This setting is used by the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
+
+- **Decimate** checkbox
+	Reduce the number of triangles in the mesh. See `vtkDecimatePro class <https://vtk.org/doc/nightly/html/classvtkDecimatePro.html>`_. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
 
 - **Fill holes** checkbox
-	Identify and fill mesh holes of the mesh. See `vtkFillHolesFilter class <https://vtk.org/doc/nightly/html/classvtkFillHolesFilter.html>`_.
+	Identify and fill mesh holes of the mesh. See `vtkFillHolesFilter class <https://vtk.org/doc/nightly/html/classvtkFillHolesFilter.html>`_. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
 
 - **Clean** checkbox
-	Merge duplicate points, remove unused points and remove degenerate cells in the mesh. See `vtkCleanPolyData class <https://vtk.org/doc/nightly/html/classvtkCleanPolyData.html>`_.
+	Merge duplicate points, remove unused points and remove degenerate cells in the mesh. See `vtkCleanPolyData class <https://vtk.org/doc/nightly/html/classvtkCleanPolyData.html>`_. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
 
 - **Smooth** checkbox
-	Adjust mesh point positions to "smooth" the mesh, making the cells better shaped and the vertices more evenly distributed.
+	Adjust mesh point positions to "smooth" the mesh, making the cells better shaped and the vertices more evenly distributed. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
 
 - **Decimate percent** slidebar
-	Reduction ratio (between 0.0 and 1.0), ex. 0.2, -20% of triangles.
+	Reduction ratio (between 0.0 and 1.0), e.g. 0.2, -20% of triangles. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
 
 - **Fill holes size** editbox
-	Size threshold of the hole that can be filled, radius to the bounding circumsphere containing the hole (default 1000.0).
+	Size threshold of the hole that can be filled, radius to the bounding circumsphere containing the hole (default 1000.0). This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
 
 - **Smooth algorithm** combobox
-	Choose mesh smoothing algorithm:
+	Choose the mesh smoothing algorithm:
 	
 	- **Sinc** windowed sinc, see `vtkWindowedSincPolyDataFilter class <https://vtk.org/doc/nightly/html/classvtkWindowedSincPolyDataFilter.html>`_.
 	- **Laplacian**, see `vtkSmoothPolyDataFilter class <https://vtk.org/doc/nightly/html/classvtkSmoothPolyDataFilter.html>`_.
 
 - **Smooth iterations** editbox
-	Determines the maximum number of smoothing iterations (between 10 and 20, default 10).
+	Determines the maximum number of smoothing iterations (default 20). This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
 
 - **Smooth relaxation factor** editbox
-	Relaxation factor of the laplacian smoothing, lower values produce more smoothing. Small relaxation factors and large numbers of iterations are more stable than larger relaxation factors and smaller numbers of iterations (between 0.0 and 1.0, default 0.1).
+	Relaxation factor of the laplacian smoothing, lower values produce more smoothing. Small relaxation factors and large numbers of iterations are more stable than larger relaxation factors and smaller numbers of iterations (between 0.0 and 1.0, default 0.01). This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
 
 - **Smooth pass band** editbox
-	Pass band factor of the Sinc smoothing, lower values produce more smoothing (between 0.0 and 2.0, default 0.1).
+	Pass band factor of the Sinc smoothing, lower values produce more smoothing (between 0.0 and 1.0, default 0.01). This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
+
+- **Keep only largest isosurface**
+	Checking this option removes all isosurfaces except for the one with the largest volume. This setting is used by the following mesh creation tools: isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
 
 .. |open| image:: /GUI/dock/open.png
    :scale: 50 %

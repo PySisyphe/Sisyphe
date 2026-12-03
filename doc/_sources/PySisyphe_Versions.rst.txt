@@ -28,6 +28,7 @@ Version history
 - :ref:`build05-10-2026`
 - :ref:`build20-10-2026`
 - :ref:`build20-11-2026`
+- :ref:`build25-11-2026`
 - :ref:`build20-12-2026`
 
 .. _version-increment-rules:
@@ -8806,9 +8807,9 @@ version 1.12.08, build 20/11/2026
 		- add scrollto parameter (bool)
 		- scroll to selected item if scrollto is True
 
-.. _build20-12-2026:
+.. _build25-11-2026:
 
-version 1.13.04, build 20/12/2026
+version 1.13.04, build 25/11/2026
 ---------------------------------
 
 - **updated html documentation**
@@ -9073,3 +9074,264 @@ version 1.13.04, build 20/12/2026
 	- widgets.multiComponentViewWidget.MultiComponentViewWidget._initSynchronisationSignalConnect()
 
 		- add w1.FocusChanged.connect(w2.synchroniseFocusChanged)
+
+.. _build20-12-2026:
+
+version 1.13.24, build 20/12/2026
+---------------------------------
+
+- **updated html documentation**
+	
+	- PySisyphe_Versions.rst
+	- PySisyphe_installation.rst
+	- PySisyphe_ipython.rst
+	- PySisyphe_registration.rst
+	- PySisyphe_extensions.rst
+	- PySisyphe_dockmesh.rst
+	- PySisyphe_Registration.rst
+	- PySisyphe_api_understanding_views.rst
+	- rebuild sphinx documentation
+
+- **updated file**
+
+	- /settings/electrodes.xml
+	- /settings/settings.xml
+	- /settings/functions.xml
+	- /settings/tooltips.xml
+
+- **new build**
+
+	- standalone python 3.12 version (`Python build standalone <https://mega.nz/folder/Kt8hzbSa#AUkLH1WH0zoawYolT8Ep0w>`_)
+
+- **update main PySisyphe.py**
+
+	- define an AppUserModelID to replace the default Python icon with pysisyphe.ico
+
+- **updated modules**
+
+	- core.sisypheMesh
+	- core.sisypheTransform
+	- core.sisypheTool
+	- core.sisypheFiducialBox
+	- gui.dialogSplash
+	- gui.dialogResample
+	- gui.windowSisyphe
+	- widgets.attributeWidgets
+
+- **new function**
+
+	- gui.dialogSplash.detectPythonRuntimeEnvironment()
+
+		- detect python runtime environment
+
+- **updated classes**
+
+	- core.sisypheMesh.SisypheMesh
+
+		- update setPointScalarColorFromVolume() method
+		- update sincSmooth() method
+		- update laplacianSmooth() method
+		- update filter() method
+		- update createOuterSurface() method
+		- update createIsosurface() method
+		- update createFromROI() method
+
+	- core.sisypheTransform.SisypheApplyTransform
+
+		- new setMovingTool() method
+		- new getMovingTool() method
+		- new hasMovingTool() method
+		- new clearMovingTool() method
+		- new resampleTools() method
+		- update __init__() method
+		- update execute() method
+		- update resampleStreamlines()
+		- update resampleMesh()
+		- update resampleROI()
+
+	- core.sisypheTool.LineWidget
+
+		- update deepCopy() method
+
+	- core.sisypheFiducialBox.SisypheFiducialBox
+
+		- add ProgressVisibility : pyqtSignal = pyqtSignal()
+		- new useWeightedCentroid() method
+		- update __init__() method
+		- update _sliceSearch() method
+		- update _firstSliceSearch() method
+		- update _markersSearch() method
+
+	- gui.dialogSplash.DialogSplash
+
+		- update __init__()
+
+	- gui.dialogResample.DialogResample
+
+		- update __init__() method
+		- update _updateMoving() method
+		- update _execute() method
+
+			- add ROI resamplig
+			- add Mesh resampling
+			- add Tool resampling
+			- add Streamlines resampling
+
+	- gui.windowSisyphe.WindowSisyphe
+
+		- update _openTemplate() method
+		- update frameDetection() method
+		- update resample() method
+		- update frameDetection() method
+
+	- widgets.attributeWidgets.ItemToolAttributesWidget
+
+		- update mouseDoubleClickEvent() method
+
+	- widgets.attributeWidgets.ListMeshAttributesWidget
+
+		- update addIsosurface() method
+		- update addOuterSurface() method
+		- update addRoi() method
+
+	- widgets.attributeWidgets.ListToolAttributesWidget
+
+		- new _lockAll() method
+		- new _defaultOrientation() method
+		- update newHandle() method
+		- update newLine() method
+
+- **new methods**
+
+	- core.sisypheTransform.SisypheApplyTransform.setMovingTool()
+	- core.sisypheTransform.SisypheApplyTransform.getMovingTool()
+	- core.sisypheTransform.SisypheApplyTransform.hasMovingTool()
+	- core.sisypheTransform.SisypheApplyTransform.clearMovingTool()
+	- core.sisypheTransform.SisypheApplyTransform.resampleTools()
+
+		- tool resampling management
+
+	- core.sisypheFiducialBox.SisypheFiducialBox.useWeightedCentroid()
+
+		- setter method for self._weighted
+
+	- widgets.attributeWidgets.ListToolAttributesWidget._lockAll()
+
+		- lock all tools
+
+	- widgets.attributeWidgets.ListToolAttributesWidget._defaultOrientation()
+
+		- set view orientation to default
+
+- **updated methods**
+
+	- core.sisypheMesh.SisypheMesh.setPointScalarColorFromVolume()
+
+		- bug fix, replace v1 = normals.GetPoint(i) with v1 = normals.GetTuple(i)
+		- remove unnecessary self._actor = vtkActor()
+		- remove unnecessary self._actor.SetMapper(self._mapper)
+		- add self._actor.ForceOpaqueOn()
+
+	- core.sisypheMesh.SisypheMesh.sincSmooth()
+	- core.sisypheMesh.SisypheMesh.laplacianSmooth()
+
+		- change the default value of the edge parameter to False
+		- change the default value of the passband parameter to 0.01
+		- change the default value of the relax parameter to 0.01
+
+	- core.sisypheMesh.SisypheMesh.filter()
+
+		- replace f.SetFeatureEdgeSmoothing(True) with f.SetFeatureEdgeSmoothing(False)
+		- change the default value of the factor parameter to 0.01
+
+	- core.sisypheMesh.SisypheMesh.createOuterSurface()
+	- core.sisypheMesh.SisypheMesh.createIsosurface()
+	- core.sisypheMesh.SisypheMesh.createFromROI()
+
+		- replace f.SetFeatureEdgeSmoothing(True) with f.SetFeatureEdgeSmoothing(False)
+		- change the default value of the niter parameter to 20
+		- change the default value of the factor parameter to 0.01
+		- add sigma parameter, sigma of the gaussian kernel used to smooth image prior to isosurface processing
+
+	- core.sisypheTransform.SisypheApplyTransform.__init__()
+
+		- add self._tool, HandleWidget or LineWidget tool
+
+	- core.sisypheTransform.SisypheApplyTransform.execute()
+
+		- add elif self.hasMovingTool(): r = self.resampleTool(save, dialog, prefix, suffix, wait)
+
+	- core.sisypheTransform.SisypheApplyTransform.resampleStreamlines()
+	- core.sisypheTransform.SisypheApplyTransform.resampleMesh()
+
+		- bug fix, remove trf = self._transform.getInverseTransform()
+		- bug fix, replace trf with self._transform
+
+	- core.sisypheTransform.SisypheApplyTransform.resampleROI()
+
+		- bug fix, replace self._resample.SetInterpolator(sitkNearestNeighbor) with self.setInterpolator('nearest')
+		- bug fix, replace self._resample.SetInterpolator(interpolator) with self.setInterpolator(interpolator)
+
+	- core.sisypheTool.LineWidget.deepCopy()
+
+		- bug fix, replace r.SetLineColor(self.GetLineRepresentation().GetLineProperty().GetColor()) with r.SetLineColor(c[0], c[1], c[2])
+
+	- core.sisypheFiducialBox.SisypheFiducialBox.__init__()
+
+		- add self._weighted, use a weighted or binary centroid
+
+	- core.sisypheFiducialBox.SisypheFiducialBox._sliceSearch()
+
+		- add weighted centroid processing
+
+	- core.sisypheFiducialBox.SisypheFiducialBox._firstSliceSearch()
+	
+		- bug fix, reject bad fiducial geometry
+		- add weighted centroid processing
+
+	- core.sisypheFiducialBox.SisypheFiducialBox._markersSearch()
+
+		- add self.ProgressVisibility.emit()
+
+	- gui.dialogSplash.DialogSplash.__init__()
+
+		- display python runtime environment
+
+	- gui.windowSisyphe.WindowSisyphe._openTemplate()
+
+		- bug fix, remove folder = '~' + folder
+
+	- gui.windowSisyphe.WindowSisyphe.frameDetection()
+
+		- bug fix, move self._dialog.setAttribute(Qt.WA_DeleteOnClose) before platform processing
+
+	- gui.windowSisyphe.WindowSisyphe.resample()
+
+		- add for i in range(len(w)): w[i].setToolbarThumbnail(self._thumbnail)
+
+	- gui.windowSisyphe.WindowSisyphe.frameDetection()
+
+		- add fid.ProgressVisibility.connect(wait.progressVisibilityOn)
+		- add fid.useWeightedCentroid(True)
+
+	- widgets.attributeWidgets.ItemToolAttributesWidget.mouseDoubleClickEvent()
+
+		- bug fix, make changes to the slice position in the volume view if LineWidget
+
+	- widgets.attributeWidgets.ListMeshAttributesWidget.addIsosurface()
+	- widgets.attributeWidgets.ListMeshAttributesWidget.addOuterSurface()
+	- widgets.attributeWidgets.ListMeshAttributesWidget.addROI()
+
+		- add largest parameter
+		- add sigma parameter
+		- bug fix, algorithm selection, add algo = algo.split(' ')[0].lower()
+
+	- widgets.attributeWidgets.ListToolAttributesWidget.newHandle()
+
+		- add self._lockAll(), to lock all tools before interaction
+		- add self._defaultOrientation(), set view orientation to default
+
+	- widgets.attributeWidgets.ListToolAttributesWidget.newLine()
+
+		- add self._lockAll(), to lock all tools before interaction
+		- bug fix, replace n > 0 with n > 1

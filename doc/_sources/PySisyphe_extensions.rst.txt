@@ -1,9 +1,9 @@
 .. _page-extensions:
 
-PySiSyphe file extensions
+PySisyphe file extensions
 =========================
 
-All PySiSyphe files are saved in XML text format.
+All PySisyphe files are saved in XML text format.
 
 .xbval
 ------
@@ -63,7 +63,7 @@ This is the native format for storing PySisyphe mesh. Meshes are displayed in th
 .xroi
 -----
 
-This is the native format for storing the region of interest (ROI) associated with a particular PySisyhe volume (.xvol). ROIs are displayed in the :ref:`Slice view <page-sliceview>` and/or :ref:`Synchronized view <page-synchronizedview>` of the central area. They are loaded from the :ref:`ROI tab of the dock <page-dockroi>`.
+This is the native format for storing the region of interest (ROI) associated with a particular PySisyphe volume (.xvol). ROIs are displayed in the :ref:`Slice view <page-sliceview>` and/or :ref:`Synchronized view <page-synchronizedview>` of the central area. They are loaded from the :ref:`ROI tab of the dock <page-dockroi>`.
 
 .xsheet
 -------
@@ -118,7 +118,7 @@ It is located in the user folder (C:/Users/YourUsername in windows platform, /Us
 
 Eight default subdirectories are provided for storing user data:
 
-- **/controls**: control populations for 3D T1 MR, FDG PET, and HMPAO SPECT can be downloaded from the :ref:`menu-section-download` menu. These files are saved to this folder by default.
+- **/controls**: healthy volunteer groups for 3D T1 MR, FDG PET, and HMPAO SPECT can be downloaded from the :ref:`menu-section-download` menu. These files are saved to this folder by default.
 
 - **/database**: PySisyphe provides a patient database manager (:ref:`menu-section-download`). It is stored in this directory by default.
 
@@ -128,11 +128,11 @@ Eight default subdirectories are provided for storing user data:
 
 - **/prompts**: this directory is intended for storing gemini prompts that are generated from PySisyphe (:ref:`Gemini prompt <tools-section-gemini>`).
 
-- **/samples**: various sample volumes can be downloaded from the :ref:`menu-section-download` menu for testing PySisyphe.
+- **/samples**: Various sample volumes can be downloaded from the :ref:`menu-section-download` menu to test PySisyphe.
 
-- **/segmentation**: this is the default directory where user-defined settings for segmenting (:ref:`menu-section-regsegmentation`) a specific anatomical structure are saved. There is a shortcut :ref:`menu-section-structs` menu for quickly opening the anatomical structure parameters in the :ref:`menu-section-regsegmentation` interface.
+- **/segmentation**: this is the default directory where user-defined settings for segmenting (:ref:`menu-section-regsegmentation`) a specific anatomical structure are saved. There is a shortcut :ref:`menu-section-structs` menu that quickly opens the anatomical structure parameters in the :ref:`menu-section-regsegmentation` interface.
 
-- **/workflows**: this is the default directory where batch processing files (.xwflow files) generated from the :ref:`menu-section-workflow` menu are stored. There is a shortcut :ref:`menu-section-models` menu for quickly opening these workflows in the :ref:`menu-section-workflow` interface.
+- **/workflows**: this is the default directory where batch processing files (.xwflow files) generated from the :ref:`menu-section-workflow` menu are stored. There is a shortcut :ref:`menu-section-models` menu that quickly opens these workflows in the :ref:`menu-section-workflow` interface.
 
 PySisyphe.log
 -------------
@@ -142,7 +142,7 @@ This file is located in the ~/.PySisyphe folder. It stores user actions and the 
 functions.xml
 -------------
 
-This file is located in the ~/.PySisyphe folder. It stores the default settings for most PySisyphe functions. These settings can be edited from the :ref:`menu-section-preferences` menu. It is not recommended to edit this file directly because the software will no longer work if the file becomes corrupted. In that case, delete this file, and a new default file will be created the next time the application is launched.
+This file is located in the ~/.PySisyphe folder. It stores the default settings for most PySisyphe functions. These settings can be edited from the :ref:`menu-section-preferences` menu. Direct editing of this file is not recommended because the software will no longer work if the file becomes corrupted. If so, delete this file. A new default file will be created the next time the application launches.
 
 recent.xml
 ----------
@@ -152,4 +152,4 @@ This file is located in the ~/.PySisyphe folder. It lists the most recently edit
 settings.xml
 ------------
 
-This file is located in the ~/.PySisyphe folder. It stores the default settings for the PySisyphe graphic user interface. These settings can be edited from the :ref:`menu-section-preferences` menu. It is not recommended to edit this file directly because the software will no longer work if the file becomes corrupted. In that case, delete this file, and a new default file will be created the next time the application is launched.
+This file is located in the ~/.PySisyphe folder. It stores the default settings for the PySisyphe graphic user interface. These settings can be edited from the :ref:`menu-section-preferences` menu. Direct editing of this file is not recommended because the software will no longer work if the file becomes corrupted. If so, delete this file. A new default file will be created the next time the application launches.
