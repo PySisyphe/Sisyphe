@@ -3174,4 +3174,190 @@
 		<Male>The string code used in the feature file for male gender.</Male>
 		<Female>The string code used in the feature file for female gender.</Female>
 	</Import>
+	<ROI>
+		<Title>Brush settings</Title>
+		<MaxCount>
+			Maximum number of ROIs (.xroi) that can be opened in the dock.
+		</MaxCount>
+		<FillHoles>
+			If this option is checked, holes are automatically filled after 
+			drawing with brush and selection area tools
+		</FillHoles>
+		<MajorBlob>
+			If this option is checked, only the major blob is kept after 
+			drawing with the selection area tool.
+		</MajorBlob>
+		<StructSize>
+			Size of the structuring element in pixels/voxels used by 
+			morphological operations (dilate/erode/opening/closing).
+		</StructSize>
+		<StructShape>
+			Shape of the structuring element used by morphological 
+			operations (dilate/erode/opening/closing). Proposed shapes 
+			are "Ball", "Box", "Cross" and Annulus".
+		</StructShape>
+		<MoveStep>Step value in pixels/voxels used by moving tools.</MoveStep>
+		<BlobExtent>
+			Threshold value in number of pixels/voxels used by blob selection 
+			tool (Keep/remove blob).
+		</BlobExtent>
+		<Thickness>
+			Expansion or shrinkage value in mm applied by Expand/shrink tools.
+		</Thickness>
+		<Algo>
+			Algorithm used for automatic object/background segmentation. 
+			PySisyphe provides the following algorithms from the SimpleITK 
+			library: Huang, Intermodes, Isodata, Otsu, Kittler, Li, 
+			Maximum Entropy, Mean, Moments, Renyi, Shanbhag, Triangle, 
+			Yen.
+		</Algo>
+		<Confidence>
+			Sigma value used by the cluster confidence tools.
+		</Confidence>
+		<ConfidenceIter>
+			Number of iterations of the of the cluster confidence tools.
+		</ConfidenceIter>
+	</ROI>
+	<Mesh>
+		<Title>Mesh tools settings</Title>
+		<MaxCount>
+			Maximum number of meshes (.xmesh) that can be opened in the dock.
+		</MaxCount>
+		<SegmentationAlgorithm>
+			Algorithm used for the outer suface segmentation. PySisyphe 
+			provides the following algorithms from the SimpleITK library: 
+			Huang, Intermodes, Isodata, Otsu, Kittler, Li, Maximum 
+			Entropy, Mean, Moments, Renyi, Shanbhag, Triangle, Yen.
+		</SegmentationAlgorithm>
+		<IsosurfaceAlgorithm>
+			Algorithm used to generate isosurface: Contour, Marching Cube, 
+			Flying Edge.
+		</IsosurfaceAlgorithm>
+		<Sigma>
+			Standard deviation, in mm (default 2.0), of the gaussian 
+			kernel used to smooth the PySisyphe volume before isosurface 
+			processing. Set it to 0.0 to avoid this preprocessing. This 
+			setting is used by the following mesh creation tools: 
+			outer surface mesh, isosurface mesh, mesh from ROI.
+		</Sigma>
+		<Decimate>
+			Reduce the number of triangles in the mesh. This setting 
+			is used by the mesh filtering tool and the following mesh 
+			creation tools: outer surface mesh, isosurface mesh, mesh 
+			from ROI.
+		</Decimate>
+		<FillHoles>
+			Identify and fill mesh holes of the mesh. This setting is 
+			used by the mesh filtering tool and the following mesh 
+			creation tools: outer surface mesh, isosurface mesh, 
+			mesh from ROI.
+		</FillHoles>
+		<Clean>
+			Merge duplicate points, remove unused points and remove 
+			degenerate cells in the mesh. This setting is used by 
+			the mesh filtering tool and the following mesh creation 
+			tools: outer surface mesh, isosurface mesh, mesh from ROI.
+		</Clean>
+		<Smooth>
+			Adjust mesh point positions to "smooth" the mesh, making 
+			the cells better shaped and the vertices more evenly 
+			distributed. This setting is used by the mesh filtering 
+			tool and the following mesh creation tools: outer surface 
+			mesh, isosurface mesh, mesh from ROI.
+		</Smooth>
+		<DecimatePercent>
+			Reduction ratio (between 0.0 and 1.0), e.g. 0.2, -20% of 
+			triangles. This setting is used by the mesh filtering 
+			tool and the following mesh creation tools: outer surface 
+			mesh, isosurface mesh, mesh from ROI.
+		</DecimatePercent>
+		<FillHolesSize>
+			Size threshold of the hole that can be filled, radius to 
+			the bounding circumsphere containing the hole (default 
+			1000.0). This setting is used by the mesh filtering tool 
+			and the following mesh creation tools: outer surface mesh, 
+			isosurface mesh, mesh from ROI.
+		</FillHolesSize>
+		<SmoothAlgorithm>
+			Algorithm used to smooth generated mesh: Sinc, Laplacian.
+			This setting is used by the mesh filtering tool and the 
+			following mesh creation tools: outer surface mesh, 
+			isosurface mesh, mesh from ROI.
+		</SmoothAlgorithm>
+		<SmoothIterations>
+			Maximum number of smoothing iterations. This setting is 
+			used by the mesh filtering tool and the following mesh 
+			creation tools: outer surface mesh, isosurface mesh, 
+			mesh from ROI.
+		</SmoothIterations>
+		<SmoothRelaxationFactor>
+			Relaxation factor of the laplacian smoothing, lower 
+			values produce more smoothing. Small relaxation factors 
+			and large numbers of iterations are more stable than 
+			larger relaxation factors and smaller numbers of 
+			iterations (between 0.0 and 1.0, default 0.01). This 
+			setting is used by the mesh filtering tool and the 
+			following mesh creation tools: outer surface mesh, 
+			isosurface mesh, mesh from ROI.
+		</SmoothRelaxationFactor>
+		<SmoothPassBand>
+			Pass band factor of the Sinc smoothing, lower values 
+			produce more smoothing (between 0.0 and 1.0, default 0.01). 
+			This setting is used by the mesh filtering tool and the 
+			following mesh creation tools: outer surface mesh, 
+			isosurface mesh, mesh from ROI.
+		</SmoothPassBand>
+		<Largest>
+			Checking this option removes all isosurfaces except for 
+			the one with the largest volume. This setting is used by 
+			the following mesh creation tools: isosurface mesh, mesh 
+			from ROI.
+		</Largest>
+	</Mesh>
+	<Tools>
+		<Title>Target/Trajectory property settings</Title>
+		<MaxCount>
+			Maximum number of targets/Trajectories (.xtools, .xline, 
+			.xpoint) that can be opened in the dock.
+		</MaxCount>
+		<TextEntry>
+			Name displayed in the view widget at the entry point.
+		</TextEntry>
+		<TextTarget>
+			Name displayed in the view widget at the target point.
+		</TextTarget>
+		<FontSize>
+			Font size used to display entry/target names in the 
+			view widget.
+		</FontSize>
+		<FontFamily>
+			Font family used to display entry/target names in the 
+			view widget: Arial, Courier, Times.
+		</FontFamily>
+		<FontBold>
+			Display Target/Trajectory name in bold.
+		</FontBold>
+		<FontItalic>
+			Display Target/Trajectory name in italic.
+		</FontItalic>
+		<TextOffset>
+			Distance, in pixels, between the Target/Trajectory and 
+			the entry/target names along the x (first exit box) and 
+			y (second edit box) axes.
+		</TextOffset>
+		<TextVisibility>Visibility of entry/target names.</TextVisibility>
+		<Color>Target/Trajectory color.</Color>
+		<SelectedColor>Target/Trajectory selected color.</SelectedColor>
+		<Opacity>Target/Trajectory opacity (0% transparent, 100% opaque).</Opacity>
+		<PointSize>5.0</PointSize>
+		<LineWidth>5.0</LineWidth>
+		<HandleSize>Target/Trajectory handle size in pixels.</HandleSize>
+		<HandleLineWidth>Target/Trajectory handle line width in pixels.</HandleLineWidth>
+		<SafetyRadius>
+			Size of the safety margin displayed as a sphere around Target in mm, 
+			margin displayed as cylinder around Trajectory in mm.
+		</SafetyRadius>
+		<SafetyVisibility>Visibility of the safety margin.</SafetyVisibility>
+		<Tolerance>Tolerance around handles (in pixels) for mouse selection</Tolerance>
+	</Tools>
 </tooltips>

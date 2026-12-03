@@ -121,7 +121,8 @@
 	<Mesh>
 		<MaxCount varmax="50" varmin="10" vartype="int">20</MaxCount>
 		<SegmentationAlgorithm vartype="lstr">Otsu|Huang|Renyi|Yen|Li|Shanbhag|Triangle|Intermodes|Entropy|Kittler|Isodata|Moments|Mean</SegmentationAlgorithm>
-		<IsosurfaceAlgorithm vartype="lstr">Contour|MarchingCube|FlyingEdge</IsosurfaceAlgorithm>
+		<IsosurfaceAlgorithm vartype="lstr">Contour|Marching Cube|Flying Edge</IsosurfaceAlgorithm>
+		<Sigma label="Gaussian kernel sigma" varmax="10.0" varmin="0.0" decimals="1" vartype="float">2.0</Sigma>
 		<Decimate vartype="bool">True</Decimate>
 		<FillHoles vartype="bool">True</FillHoles>
 		<Clean vartype="bool">True</Clean>
@@ -129,9 +130,10 @@
 		<DecimatePercent vartype="percent">1.0</DecimatePercent>
 		<FillHolesSize varmax="1000.0" varmin="0.0" vartype="float">1000.0</FillHolesSize>
 		<SmoothAlgorithm vartype="lstr">Sinc|Laplacian</SmoothAlgorithm>
-		<SmoothIterations varmax="100" varmin="1" vartype="int">10</SmoothIterations>
-		<SmoothRelaxationFactor varmax="1.0" varmin="0.0" vartype="float">0.1</SmoothRelaxationFactor>
-		<SmoothPassBand varmax="1.0" varmin="0.0" vartype="float">0.1</SmoothPassBand>
+		<SmoothIterations varmax="100" varmin="1" vartype="int">20</SmoothIterations>
+		<SmoothRelaxationFactor varmax="1.0" varmin="0.0" decimals="2" vartype="float">0.01</SmoothRelaxationFactor>
+		<SmoothPassBand varmax="1.0" varmin="0.0" decimals="2" vartype="float">0.01</SmoothPassBand>
+		<Largest label="Keep only largest isosurface" vartype="bool">True</Largest>
 	</Mesh>
 	<Tools>
 		<MaxCount varmax="50" varmin="10" vartype="int">20</MaxCount>

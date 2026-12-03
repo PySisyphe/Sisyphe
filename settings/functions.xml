@@ -295,6 +295,7 @@
 		<Suffix label="Microbleeds probability map suffix" vartype="str"/>
 	</DeepMicrobleedsSegmentation>
 	<FrameDetection>
+		<Centroid label="Centroid processing algorithm" vartype="lstr">Weighted|Binary</Centroid>
 		<Threshold label="Marker error threshold" varmax="1.0" varmin="0.5" decimals="1" vartype="float">0.8</Threshold>
 	</FrameDetection>
 	<Registration>
