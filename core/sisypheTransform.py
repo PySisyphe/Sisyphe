@@ -92,6 +92,8 @@ from Sisyphe.core.sisypheVolume import multiComponentSisypheVolumeFromList
 from Sisyphe.core.sisypheROI import SisypheROI
 from Sisyphe.core.sisypheMesh import SisypheMesh
 from Sisyphe.core.sisypheTracts import SisypheStreamlines
+from Sisyphe.core.sisypheTools import HandleWidget
+from Sisyphe.core.sisypheTools import LineWidget
 from Sisyphe.core.sisypheSettings import SisypheFunctionsSettings
 from Sisyphe.gui.dialogWait import DialogWait
 
@@ -2830,7 +2832,7 @@ class SisypheApplyTransform(object):
     Creation: 05/10/2021
     Last revision: 07/10/2026
     """
-    __slots__ = ['_moving', '_roi', '_mesh', '_sl', '_transform', '_resample', '_compress']
+    __slots__ = ['_moving', '_roi', '_mesh', '_sl', '_tool', '_transform', '_resample', '_compress']
 
     # Class constants
 
@@ -2912,6 +2914,7 @@ class SisypheApplyTransform(object):
     _roi        SisypheROI to resample
     _mesh       SisypheMesh to resample
     _sl         SisypheStreamlines to resample
+    _tool       HandleWidget or LineWidget to resample
     _transform  SisypheTransform, geometric transformation to apply
     _resample   sitkResampleImageFilter
     _compress   bool, save xvol in a compressed format   
@@ -2925,6 +2928,7 @@ class SisypheApplyTransform(object):
         self._roi: SisypheROI | None = None
         self._mesh: SisypheMesh | None = None
         self._sl: SisypheStreamlines | None = None
+        self._tool: HandleWidget | LineWidget | None = None
         self._transform: SisypheTransform | None = None
         self._resample = sitkResampleImageFilter()
         # noinspection unresolved-references
@@ -3422,6 +3426,55 @@ class SisypheApplyTransform(object):
         """
         self._sl = None
 
+    @cython.ccall
+    @cython.returns(cython.void)
+    def setMovingTool(self, tool: HandleWidget | LineWidget) -> None:
+        """
+        Set the moving tool attribute of the current SisypheApplyTransform instance.
+
+        Parameters
+        ----------
+        tool : Sisyphe.core.sisypheTools.HandleWidget | Sisyphe.core.sisypheTools.LineWidget
+            moving tool
+        """
+        if isinstance(tool, (HandleWidget, LineWidget)): self._tool = tool
+        else: raise TypeError('parameter type {} is not HandleWidget or LineWidget.'.format(type(tool)))
+
+    @cython.ccall
+    @cython.returns(object)
+    def getMovingTool(self) -> HandleWidget | LineWidget | None:
+        """
+        Get the moving tool attribute of the current SisypheApplyTransform instance.
+
+        Returns
+        -------
+        Sisyphe.core.sisypheTools.HandleWidget | Sisyphe.core.sisypheTools.LineWidget | None
+            moving tool
+        """
+        return self._tool
+
+    @cython.ccall
+    @cython.returns(cython.bint)
+    def hasMovingTool(self) -> bool:
+        """
+        Check whether the moving tool attribute of the current SisypheApplyTransform instance is defined
+        (not None).
+
+        Returns
+        -------
+        bool
+            True if moving tool are defined
+        """
+        return self._tool is not None
+
+    @cython.ccall
+    @cython.returns(cython.void)
+    def clearMovingTool(self) -> None:
+        """
+        Clear the moving tool attribute of the current SisypheApplyTransform instance (set to none)
+        """
+        self._tool = None
+
     # noinspection unresolved-references
     @cython.ccall
     @cython.returns(cython.void)
@@ -3872,14 +3925,20 @@ class SisypheApplyTransform(object):
                     # noinspection PyUnresolvedReferences
                     wait.setInformationText('Resample {}...'.format(self._roi.getBasename()))
                 interpolator = self.getInterpolator()
-                self._resample.SetInterpolator(sitkNearestNeighbor)
+                # < Revision 02/12/2026
+                # self._resample.SetInterpolator(sitkNearestNeighbor)
+                self.setInterpolator('nearest')
+                # Revision 02/12/2026 >
                 resampled = SisypheROI()
                 resampled.setSITKImage(self._resample.Execute(self._roi.getSITKImage()))
                 resampled.setReferenceID(self._transform.getID())
                 resampled.setName(self._roi.getName())
                 resampled.setColor(rgb=self._roi.getColor())
                 resampled.setAlpha(self._roi.getAlpha())
-                self._resample.SetInterpolator(interpolator)
+                # < Revision 02/12/2026
+                # self._resample.SetInterpolator(interpolator)
+                self.setInterpolator(interpolator)
+                # Revision 02/12/2026 >
                 # Save resampled roi
                 if save:
                     settings = SisypheFunctionsSettings()
@@ -3955,13 +4014,16 @@ class SisypheApplyTransform(object):
                 resampled.copyFrom(self._mesh)
                 points = self._mesh.getPoints()
                 # Use forward transform to resample mesh vertices
-                trf = self._transform.getInverseTransform()
+                # < Revision 01/12/2026
+                # trf = self._transform.getInverseTransform()
                 for i in range(n):
                     p = points.GetPoint(i)
-                    points.SetPoint(i, trf.applyToPoint(p))
+                    # points.SetPoint(i, trf.applyToPoint(p))
+                    points.SetPoint(i, self._transform.applyToPoint(p))
                     if wait is not None:
                         wait.incCurrentProgressValue()
                         if wait.getStopped(): return None
+                # Revision 01/12/2026 >
                 self._mesh.setPoints(points)
                 resampled.setReferenceID(self._transform.getID())
                 resampled.setName(self._mesh.getName())
@@ -4032,8 +4094,11 @@ class SisypheApplyTransform(object):
                     wait.buttonVisibilityOff()
                     wait.setInformationText('Resample {}...'.format(basename(self._sl.getFilename())))
                 # Use forward transform to resample mesh vertices
-                trf = self._transform.getInverseTransform()
-                resampled = self._sl.applyTransformToStreamlines(trf, inplace=False)
+                # < Revision 01/12/2026
+                # trf = self._transform.getInverseTransform()
+                # resampled = self._sl.applyTransformToStreamlines(trf, inplace=False)
+                resampled = self._sl.applyTransformToStreamlines(self._transform, inplace=False)
+                # Revision 01/12/2026 >
                 # Save resampled mesh
                 if save:
                     settings = SisypheFunctionsSettings()
@@ -4059,6 +4124,80 @@ class SisypheApplyTransform(object):
                         if wait is not None: wait.hide()
                 return resampled
             else: raise AttributeError('No moving SisypheStreamlines.')
+        else: raise AttributeError('No SisypheTransform.')
+
+    # noinspection unresolved-references
+    @cython.ccall
+    @cython.returns(object)
+    def resampleTool(self,
+                     save: bool = True,
+                     dialog: bool = False,
+                     prefix: str | None = None,
+                     suffix: str | None = None,
+                     wait: DialogWait | None = None) -> HandleWidget | LineWidget | None:
+        """
+        Reslice the moving tool attribute with the geometric transformation
+        attribute of the current SisypheApplyTransform instance.
+
+        Parameters
+        ----------
+        save : bool
+            save resliced moving tool if True (default)
+        dialog : bool
+            - dialog to choice the resliced moving tool file name, if True
+            - addBundle suffix/prefix to the moving tool file name, if False (default)
+        prefix : str | None
+            file name prefix of the resliced moving tool (default None)
+        suffix : str | None
+            file name suffix of the resliced moving tool (default None)
+        wait : Sisyphe.gui.dialogWait.DialogWait | None
+            progress bar dialog (default None)
+
+        Returns
+        -------
+        Sisyphe.core.sisypheTools.HandleWidget | Sisyphe.core.sisypheTools.LineWidget | None
+            resliced tool
+        """
+        if self.hasTransform():
+            if self.hasMovingTool():
+                if wait is not None:
+                    if not wait.isVisible(): wait.open()
+                    wait.buttonVisibilityOff()
+                    wait.setInformationText('Resample {}...'.format(basename(self._tool.getName())))
+                # Use forward transform to resample mesh vertices
+                # trf = self._transform.getInverseTransform()
+                resampled = self._tool.deepCopy()
+                if isinstance(resampled, HandleWidget):
+                    p = self._transform.applyToPoint(self._tool.getPosition())
+                    resampled.setPosition(p)
+                elif isinstance(resampled, LineWidget):
+                    p = self._transform.applyToPoint(self._tool.getPosition1())
+                    resampled.setPosition1(p)
+                    p = self._transform.applyToPoint(self._tool.getPosition2())
+                    resampled.setPosition2(p)
+                if save:
+                    settings = SisypheFunctionsSettings()
+                    if prefix is None: prefix = settings.getFieldValue('Resample', 'Prefix')
+                    if suffix is None: suffix = settings.getFieldValue('Resample', 'Suffix')
+                    # add always an underscore char after prefix and before suffix
+                    if len(prefix) > 0 and prefix[-1] != '_': prefix = prefix + '_'
+                    if len(suffix) > 0 and suffix[0] != '_': suffix = '_' + suffix
+                    if self._moving is not None:
+                        path = dirname(self._moving.getFilename())
+                        filename = join(path, prefix + self._tool.getName() + suffix + self._tool.getFileExt())
+                    else: filename = ''
+                    if dialog or filename == '':
+                        filename = QFileDialog.getSaveFileName(None, 'Save resampled Tool', filename,
+                                                               filter=self._tool.getFileExt())[0]
+                        if QApplication.instance() is not None: QApplication.processEvents()
+                    if filename:
+                        if wait is not None:
+                            wait.progressVisibilityOff()
+                            wait.setInformationText('Save {}...'.format(basename(filename)))
+                        resampled.saveAs(filename)
+                        if wait is not None: wait.hide()
+                return resampled
+            else: raise AttributeError('No moving HandleWidget/LineWidget.')
         else: raise AttributeError('No SisypheTransform.')
 
     @cython.ccall
@@ -4100,6 +4239,9 @@ class SisypheApplyTransform(object):
             elif self.hasMovingROI(): r = self.resampleROI(save, dialog, prefix, suffix, wait)
             elif self.hasMovingMesh(): r = self.resampleMesh(save, dialog, prefix, suffix, wait)
             elif self.hasMovingStreamlines(): r = self.resampleStreamlines(save, dialog, prefix, suffix, wait)
+            # < Revision 01/12/2026
+            elif self.hasMovingTool(): r = self.resampleTool(save, dialog, prefix, suffix, wait)
+            # Revision 01/12/2026 >
             else: raise AttributeError('Nothing to resample.')
             return r
         else: raise AttributeError('No SisypheTransform.')

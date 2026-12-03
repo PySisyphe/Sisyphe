@@ -58,6 +58,7 @@ from vtk import vtkDecimatePro
 from vtk import vtkSmoothPolyDataFilter
 from vtk import vtkWindowedSincPolyDataFilter
 from vtk import vtkPolyDataConnectivityFilter
+from vtk import vtkImageGaussianSmooth
 from vtk import vtkTubeFilter
 from vtk import vtkContourFilter
 from vtk import vtkMarchingCubes
@@ -146,7 +147,7 @@ class SisypheMesh(object):
     object -> SisypheMesh
 
     Creation: 22/03/2023
-    Last revision: 16/02/2026
+    Last revision: 03/12/2026
     """
     __slots__ = ['_name', '_filename', '_referenceID', '_polydata', '_mapper', '_actor']
     _counter: int = 0
@@ -381,6 +382,7 @@ class SisypheMesh(object):
     @staticmethod
     def _numericToStr(v: bool | int | float | list | tuple, d: int = 2) -> str:
         f = '{:.' + str(d) + 'f}'
+        # noinspection type-hints
         if isinstance(v, (int, bool)): r = str(v)
         elif isinstance(v, float): r = f.format(v)
         elif isinstance(v, (list, tuple)):
@@ -389,7 +391,9 @@ class SisypheMesh(object):
                 if isinstance(vi, (int, bool)): r.append(str(vi))
                 elif isinstance(vi, float): r.append(f.format(vi))
             r = ' '.join(r)
-        else: r = v
+        else:
+            # noinspection unreachable-code
+            r = v
         # noinspection PyTypeChecker
         return r
 
@@ -397,7 +401,6 @@ class SisypheMesh(object):
         if self._polydata is not None:
             self._mapper.SetInputData(self._polydata)
             self._mapper.UpdateInformation()
-            # noinspection PyArgumentList
             self._mapper.Update()
             self._actor.SetMapper(self._mapper)
 
@@ -411,7 +414,6 @@ class SisypheMesh(object):
             flt.SplittingOn()
             flt.ConsistencyOn()
             flt.AutoOrientNormalsOn()
-            # noinspection PyArgumentList
             flt.Update()
             self._polydata = flt.GetOutput()
             self._updatePolydata()
@@ -442,7 +444,9 @@ class SisypheMesh(object):
         """
         if isinstance(ID, str): self._referenceID = ID
         elif isinstance(ID, SisypheVolume): self._referenceID = ID.getID()
-        else: self._referenceID = None
+        else:
+            # noinspection unreachable-code
+            self._referenceID = None
 
     def hasReferenceID(self) -> bool:
         """
@@ -1425,7 +1429,6 @@ class SisypheMesh(object):
         if isinstance(v, bool): self._mapper.SetScalarVisibility(v)
         else: raise TypeError('parameter type {} is not bool'.format(type(v)))
 
-    # noinspection PyArgumentList
     def setLUT(self, lut: SisypheVolume | SisypheLut | vtkLookupTable) -> None:
         """
         Set the mesh look-up table colormap of the current SisypheMesh instance. Set the scalar color visibility mode
@@ -1446,7 +1449,6 @@ class SisypheMesh(object):
             self._mapper.SetLookupTable(lut)
             self._mapper.UseLookupTableScalarRangeOff()
             # self._mapper.UseLookupTableScalarRangeOn()
-            # noinspection PyArgumentList
             self._mapper.SetScalarRange(lut.GetRange())
             self._mapper.ScalarVisibilityOn()
             self._mapper.UpdateInformation()
@@ -1478,10 +1480,9 @@ class SisypheMesh(object):
         if self._mapper.GetScalarVisibility() > 0:
             self._mapper.SetScalarRange(vmin, vmax)
             self._mapper.UpdateInformation()
-            # noinspection PyArgumentList
             self._mapper.Update()
 
-    # noinspection PyArgumentList,PyUnresolvedReferences
+    # noinspection unresolved-references
     def setPointScalarColorFromVolume(self,
                                       vol: SisypheVolume,
                                       depth: cython.int = 0,
@@ -1529,15 +1530,11 @@ class SisypheMesh(object):
                     i: cython.int
                     c: cython.int = 0
                     vp: cython.double
-                    # noinspection PyTypeHints
                     p1: cython.double[3]
-                    # noinspection PyTypeHints
                     p2: cython.double[3]
                     if depth == 0:
                         for i in range(n):
-                            # noinspection PyTypeChecker
                             p1 = points.GetPoint(i)
-                            # noinspection PyTypeChecker
                             p2 = vol.getVoxelCoordinatesFromWorldCoordinates(p1)
                             vp = float(img[p2[0], p2[1], p2[2]])
                             scalars.SetTuple1(i, vp)
@@ -1554,23 +1551,24 @@ class SisypheMesh(object):
                         elif feature == 'max': f = 3
                         elif feature == 'sum': f = 4
                         else: f = 0
-                        # noinspection PyTypeHints
-                        v1: cython.double[3]
                         v: ndarray = zeros(10, dtype=np.double)
                         for i in range(n):
+                            # < Revision 30/11/2026
+                            p1 = list(points.GetPoint(i))
+                            v1 = normals.GetTuple(i)
                             for j in range(depth):
-                                # noinspection PyTypeChecker
-                                p1 = points.GetPoint(i)
-                                v1 = normals.GetPoint(i)
+                                # p1 = points.GetPoint(i)
+                                # v1 = normals.GetPoint(i)
                                 p1[0] -= v1[0]
                                 p1[1] -= v1[1]
                                 p1[2] -= v1[2]
-                                # noinspection PyTypeChecker
                                 p2 = vol.getVoxelCoordinatesFromWorldCoordinates(p1)
-                                v[j] = img[p2[0], p2[1], p2[2]]
+                                # v[j] = img[p2[0], p2[1], p2[2]]
+                                try: v[j] = img[p2[0], p2[1], p2[2]]
+                                except: break
+                            # Revision 30/11/2026 >
                             if f == 0: scalars.SetTuple1(i, v.mean())
                             elif f == 1:
-                                # noinspection PyTypeChecker
                                 scalars.SetTuple1(i, median(v))
                             elif f == 2: scalars.SetTuple1(i, v.min())
                             elif f == 3: scalars.SetTuple1(i, v.max())
@@ -1582,8 +1580,11 @@ class SisypheMesh(object):
                     self._polydata.GetPointData().SetScalars(scalars)
                     self._polydata.GetPointData().SetActiveScalars(vol.getName())
                     self.setLUT(vol.display.getLUT())
-                    self._actor = vtkActor()
-                    self._actor.SetMapper(self._mapper)
+                    # < Revision 01/12/2026
+                    self._actor.ForceOpaqueOn()
+                    # self._actor = vtkActor()
+                    # self._actor.SetMapper(self._mapper)
+                    # Revision 01/12/2026 >
                     vol.setOrigin(origin)
                     if wait is not None: wait.setProgressVisibility(False)
         else: raise TypeError('parameter type {} is not SisypheVolume.'.format(type(vol)))
@@ -2150,7 +2151,6 @@ class SisypheMesh(object):
         line = vtkLineSource()
         line.SetPoint1(p1[0], p1[1], p1[2])
         line.SetPoint2(p2[0], p2[1], p2[2])
-        # noinspection PyArgumentList
         line.Update()
         self.setPolyData(line.GetOutput())
         self.setLineWidth(d)
@@ -2176,14 +2176,11 @@ class SisypheMesh(object):
         line = vtkLineSource()
         line.SetPoint1(p1[0], p1[1], p1[2])
         line.SetPoint2(p2[0], p2[1], p2[2])
-        # noinspection PyArgumentList
         line.Update()
         tube = vtkTubeFilter()
-        # noinspection PyArgumentList
         tube.SetInputConnection(line.GetOutputPort())
         tube.SetRadius(r)
         tube.SetNumberOfSides(sides)
-        # noinspection PyArgumentList
         tube.Update()
         self.setPolyData(tube.GetOutput())
         self.setColor(1.0, 0.0, 0.0)
@@ -2207,7 +2204,6 @@ class SisypheMesh(object):
         sphere.SetThetaResolution(res)
         sphere.SetPhiResolution(res)
         sphere.SetRadius(r)
-        # noinspection PyArgumentList
         sphere.Update()
         polydata = sphere.GetOutput()
         if p != (0.0, 0.0, 0.0):
@@ -2242,7 +2238,6 @@ class SisypheMesh(object):
         cube.SetXLength(dx)
         cube.SetYLength(dy)
         cube.SetZLength(dz)
-        # noinspection PyArgumentList
         cube.Update()
         polydata = cube.GetOutput()
         if p != (0.0, 0.0, 0.0):
@@ -2261,12 +2256,13 @@ class SisypheMesh(object):
     def createOuterSurface(self,
                            img: SisypheVolume,
                            seg: str = 'huang',
+                           sigma: float = 0.0,
                            fill: float = 1000.0,
                            decimate: float = 1.0,
                            clean: bool = False,
                            smooth: str = 'sinc',
-                           niter: int = 10,
-                           factor: float = 0.1,
+                           niter: int = 20,
+                           factor: float = 0.01,
                            algo: str = 'flying',
                            largest: bool = True) -> None:
         """
@@ -2279,6 +2275,8 @@ class SisypheMesh(object):
         seg : str
             algorithm used for automatic object/background segmentation: 'mean', 'otsu', 'huang', 'renyi', 'yen', 'li',
             'shanbhag', 'triangle', 'intermodes','maximumentropy', 'kittler', 'isodata', 'moments'
+        sigma : float
+            sigma of the gaussian kernel used to smooth img prior to isosurface processing
         fill : float
             identify and fill holes in mesh (See docstring for the fillHoles method)
         decimate : float
@@ -2301,7 +2299,7 @@ class SisypheMesh(object):
         if isinstance(img, SisypheVolume):
             seg = seg.lower()
             roi = img.getMaskROI2(algo=seg, kernel=0)
-            self.createFromROI(roi, fill, decimate, clean, smooth, niter, factor, algo, largest)
+            self.createFromROI(roi, sigma, fill, decimate, clean, smooth, niter, factor, algo, largest)
             self._name = 'Outer surface'
             self._filename = join(img.getDirname(), self._name + self.getFileExt())
         else: raise TypeError('parameter type {} is not SisypheVolume.'.format(type(img)))
@@ -2309,12 +2307,13 @@ class SisypheMesh(object):
     def createIsosurface(self,
                          img: SisypheVolume,
                          isovalue: float,
+                         sigma: float = 0.0,
                          fill: float = 1000.0,
                          decimate: float = 1.0,
                          clean: bool = False,
                          smooth: str = 'sinc',
-                         niter: int = 10,
-                         factor: float = 0.1,
+                         niter: int = 20,
+                         factor: float = 0.01,
                          algo: str = 'flying',
                          largest: bool = False) -> None:
         """
@@ -2326,6 +2325,8 @@ class SisypheMesh(object):
             reference image used to process isosurface
         isovalue : float
             threshold used as isovalue to generate isosurface
+        sigma : float
+            sigma of the gaussian kernel used to smooth img prior to isosurface processing
         fill : float
             identify and fill holes in mesh (See docstring for the fillHoles method)
         decimate : float
@@ -2354,9 +2355,17 @@ class SisypheMesh(object):
                     f = vtkImageCast()
                     f.SetInputData(img.getVTKImage())
                     f.SetOutputScalarTypeToFloat()
-                    # noinspection PyArgumentList
                     f.Update()
                     vtkimg = f.GetOutput()
+                # < Revision 03/12/2026
+                if sigma > 0.0:
+                    f = vtkImageGaussianSmooth()
+                    f.SetInputData(vtkimg)
+                    f.SetStandardDeviations(sigma, sigma, sigma)
+                    f.SetRadiusFactors(2.0, 2.0, 2.0)
+                    f.Update()
+                    vtkimg = f.GetOutput()
+                # Revision 03/12/2026 >
                 if QApplication.instance() is not None: QApplication.processEvents()
                 # Generate isosurface
                 algo = algo.lower()
@@ -2367,7 +2376,6 @@ class SisypheMesh(object):
                 f.SetInputData(vtkimg)
                 f.ComputeNormalsOff()
                 f.SetValue(0, isovalue)
-                # noinspection PyArgumentList
                 f.Update()
                 result = f.GetOutput()
                 if QApplication.instance() is not None: QApplication.processEvents()
@@ -2378,7 +2386,6 @@ class SisypheMesh(object):
                         f.SetInputData(result)
                         f.SetExtractionModeToLargestRegion()
                         f.ScalarConnectivityOff()
-                        # noinspection PyArgumentList
                         f.Update()
                         result = f.GetOutput()
                 if QApplication.instance() is not None: QApplication.processEvents()
@@ -2388,14 +2395,12 @@ class SisypheMesh(object):
                         if result.GetCellType(0) != VTK_TRIANGLE:
                             f = vtkTriangleFilter()
                             f.SetInputData(result)
-                            # noinspection PyArgumentList
                             f.Update()
                             result = f.GetOutput()
                         f = vtkDecimatePro()
                         f.SetInputData(result)
                         f.PreserveTopologyOn()
                         f.SetTargetReduction(decimate)
-                        # noinspection PyArgumentList
                         f.Update()
                         result = f.GetOutput()
                 if QApplication.instance() is not None: QApplication.processEvents()
@@ -2413,7 +2418,6 @@ class SisypheMesh(object):
                     if clean:
                         f = vtkCleanPolyData()
                         f.SetInputData(result)
-                        # noinspection PyArgumentList
                         f.Update()
                         result = f.GetOutput()
                 if QApplication.instance() is not None: QApplication.processEvents()
@@ -2425,7 +2429,10 @@ class SisypheMesh(object):
                         f = vtkWindowedSincPolyDataFilter()
                         f.SetInputData(result)
                         f.SetNumberOfIterations(niter)
-                        f.SetFeatureEdgeSmoothing(True)
+                        # < Revision 01/12/2026
+                        # f.SetFeatureEdgeSmoothing(True)
+                        f.SetFeatureEdgeSmoothing(False)
+                        # Revision 01/12/2026 >
                         f.SetBoundarySmoothing(True)
                         f.SetPassBand(factor)
                         f.NormalizeCoordinatesOn()
@@ -2434,18 +2441,19 @@ class SisypheMesh(object):
                         f = vtkSmoothPolyDataFilter()
                         f.SetInputData(result)
                         f.SetNumberOfIterations(niter)
-                        f.SetFeatureEdgeSmoothing(True)
+                        # < Revision 01/12/2026
+                        # f.SetFeatureEdgeSmoothing(True)
+                        f.SetFeatureEdgeSmoothing(False)
+                        # Revision 01/12/2026 >
                         f.SetBoundarySmoothing(True)
                         f.SetRelaxationFactor(factor)
                     if f is not None:
-                        # noinspection PyArgumentList
                         f.Update()
                         result = f.GetOutput()
                 if QApplication.instance() is not None: QApplication.processEvents()
                 # Create triangle strips
                 f = vtkStripper()
                 f.SetInputData(result)
-                # noinspection PyArgumentList
                 f.Update()
                 result = f.GetOutput()
                 if QApplication.instance() is not None: QApplication.processEvents()
@@ -2458,7 +2466,6 @@ class SisypheMesh(object):
                 f.AutoOrientNormalsOn()
                 f.ConsistencyOn()
                 f.SplittingOn()
-                # noinspection PyArgumentList
                 f.Update()
                 result = f.GetOutput()
                 if QApplication.instance() is not None: QApplication.processEvents()
@@ -2472,12 +2479,13 @@ class SisypheMesh(object):
 
     def createFromROI(self,
                       roi: SisypheROI,
+                      sigma: float = 0.0,
                       fill: float = 1000.0,
                       decimate: float = 1.0,
                       clean: bool = False,
                       smooth: str = 'sinc',
-                      niter: int = 10,
-                      factor: float = 0.1,
+                      niter: int = 20,
+                      factor: float = 0.01,
                       algo: str = 'flying',
                       largest: bool = False) -> None:
         """
@@ -2487,6 +2495,8 @@ class SisypheMesh(object):
         ----------
         roi : Sisyphe.core.sisypheROI.SisypheROI
             image used to process isosurface
+        sigma : float
+            sigma of the gaussian kernel used to smooth img prior to isosurface processing
         fill : float
             identify and fill holes in mesh (See docstring for the fillHoles method)
         decimate : float
@@ -2521,7 +2531,10 @@ class SisypheMesh(object):
             if QApplication.instance() is not None: QApplication.processEvents()
             # Smoothing
             mask *= 100
-            mask = SmoothingRecursiveGaussian(mask, [1.0, 1.0, 1.0])
+            # < Revision 03/12/2026
+            if sigma > 0.0:
+                mask = SmoothingRecursiveGaussian(mask, [sigma, sigma, sigma])
+            # Revision 03/12/2026 >
             if QApplication.instance() is not None: QApplication.processEvents()
             img = SisypheVolume(mask)
             self.createIsosurface(img, 50, fill, decimate, clean, smooth, niter, factor, algo, largest)
@@ -2557,14 +2570,12 @@ class SisypheMesh(object):
                     if self._polydata.GetCellType(0) != VTK_TRIANGLE:
                         f = vtkTriangleFilter()
                         f.SetInputData(self._polydata)
-                        # noinspection PyArgumentList
                         f.Update()
                         self._polydata = f.GetOutput()
                     f = vtkDecimatePro()
                     f.SetInputData(self._polydata)
                     f.PreserveTopologyOn()
                     f.SetTargetReduction(v)
-                    # noinspection PyArgumentList
                     f.Update()
                     self.setPolyData(f.GetOutput())
                     if updatenormals: self._updateNormals()
@@ -2585,7 +2596,6 @@ class SisypheMesh(object):
         if self._polydata is not None:
             f = vtkCleanPolyData()
             f.SetInputData(self._polydata)
-            # noinspection PyArgumentList
             f.Update()
             self.setPolyData(f.GetOutput())
             if updatenormals: self._updateNormals()
@@ -2593,8 +2603,8 @@ class SisypheMesh(object):
 
     def sincSmooth(self,
                    niter: int = 10,
-                   passband: float = 0.1,
-                   edge: bool = True,
+                   passband: float = 0.01,
+                   edge: bool = False,
                    boundary: bool = True,
                    updatenormals: bool = True) -> None:
         """
@@ -2631,17 +2641,15 @@ class SisypheMesh(object):
             f.SetPassBand(passband)
             f.NormalizeCoordinatesOn()
             f.NonManifoldSmoothingOn()
-            # noinspection PyArgumentList
             f.Update()
             self.setPolyData(f.GetOutput())
             if updatenormals: self._updateNormals()
         else: raise ValueError('vtkPolyData is empty.')
 
-    # noinspection PyArgumentList
     def laplacianSmooth(self,
                         niter: int = 20,
-                        relax: float = 0.1,
-                        edge: bool = True,
+                        relax: float = 0.01,
+                        edge: bool = False,
                         boundary: bool = True,
                         updatenormals: bool = True) -> None:
         """
@@ -2709,7 +2717,7 @@ class SisypheMesh(object):
                clean: bool = False,
                smooth: str = 'sinc',
                niter: int = 20,
-               factor: float = 0.1) -> None:
+               factor: float = 0.01) -> None:
         """
         Mesh filtering of the current SisypheMesh instance. rocessing order: decimate, fill holes, clean and finally
         smooth.
@@ -2739,14 +2747,12 @@ class SisypheMesh(object):
                     if result.GetCellType(0) != VTK_TRIANGLE:
                         f = vtkTriangleFilter()
                         f.SetInputData(result)
-                        # noinspection PyArgumentList
                         f.Update()
                         result = f.GetOutput()
                     f = vtkDecimatePro()
                     f.SetInputData(result)
                     f.PreserveTopologyOn()
                     f.SetTargetReduction(decimate)
-                    # noinspection PyArgumentList
                     f.Update()
                     result = f.GetOutput()
             # Fill holes
@@ -2762,7 +2768,6 @@ class SisypheMesh(object):
                 if clean:
                     f = vtkCleanPolyData()
                     f.SetInputData(result)
-                    # noinspection PyArgumentList
                     f.Update()
                     result = f.GetOutput()
             # Smooth
@@ -2773,7 +2778,10 @@ class SisypheMesh(object):
                     f = vtkWindowedSincPolyDataFilter()
                     f.SetInputData(result)
                     f.SetNumberOfIterations(niter)
-                    f.SetFeatureEdgeSmoothing(True)
+                    # < Revision 01/12/2026
+                    # f.SetFeatureEdgeSmoothing(True)
+                    f.SetFeatureEdgeSmoothing(False)
+                    # Revision 01/12/2026 >
                     f.SetBoundarySmoothing(True)
                     f.SetPassBand(factor)
                     f.NormalizeCoordinatesOn()
@@ -2782,17 +2790,18 @@ class SisypheMesh(object):
                     f = vtkSmoothPolyDataFilter()
                     f.SetInputData(result)
                     f.SetNumberOfIterations(niter)
-                    f.SetFeatureEdgeSmoothing(True)
+                    # < Revision 01/12/2026
+                    # f.SetFeatureEdgeSmoothing(True)
+                    f.SetFeatureEdgeSmoothing(False)
+                    # Revision 01/12/2026 >
                     f.SetBoundarySmoothing(True)
                     f.SetRelaxationFactor(factor)
                 if f is not None:
-                    # noinspection PyArgumentList
                     f.Update()
                     result = f.GetOutput()
             # Create triangle strips
             f = vtkStripper()
             f.SetInputData(result)
-            # noinspection PyArgumentList
             f.Update()
             result = f.GetOutput()
             # Calc normals
@@ -2804,7 +2813,6 @@ class SisypheMesh(object):
             f.AutoOrientNormalsOn()
             f.ConsistencyOn()
             f.SplittingOn()
-            # noinspection PyArgumentList
             f.Update()
             result = f.GetOutput()
             # Result
@@ -2834,12 +2842,9 @@ class SisypheMesh(object):
                 fcombine = vtkAppendPolyData()
                 fcombine.AddInputData(self._polydata)
                 fcombine.AddInputData(data)
-                # noinspection PyArgumentList
                 fcombine.Update()
                 fclean = vtkCleanPolyData()
-                # noinspection PyArgumentList
                 fclean.SetInputConnection(fcombine.GetOutputPort())
-                # noinspection PyArgumentList
                 fclean.Update()
                 self.setPolyData(fclean.GetOutput())
                 self._name = 'Combine {}'.format(self._name)
@@ -2983,7 +2988,6 @@ class SisypheMesh(object):
         Update mesh rendering of the current SisypheMesh instance.
         """
         self._mapper.UpdateInformation()
-        # noinspection PyArgumentList
         self._mapper.Update()
 
     # Polydata features
@@ -3032,7 +3036,6 @@ class SisypheMesh(object):
             f = vtkCenterOfMass()
             f.SetInputData(self._polydata)
             f.SetUseScalarsAsWeights(False)
-            # noinspection PyArgumentList
             f.Update()
             return f.GetCenter()
         else: raise ValueError('Polydata attribute is None.')
@@ -3163,6 +3166,7 @@ class SisypheMesh(object):
             True if point is outside mesh
         """
         if self._polydata is not None:
+            # noinspection type-hints
             if isinstance(p, (list, tuple)):
                 if len(p) == 3 and all([isinstance(i, float) for i in p]):
                     f = vtkOBBTree()
@@ -3223,9 +3227,7 @@ class SisypheMesh(object):
             stencil = vtkPolyDataToImageStencil()
             stencil.SetTolerance(tol)
             stencil.SetInputData(self._polydata)
-            # noinspection PyArgumentList
             stencil.SetOutputOrigin(origin)
-            # noinspection PyArgumentList
             stencil.SetOutputSpacing(spacing)
             stencil.SetOutputWholeExtent(0, size[0]-1, 0, size[1]-1, 0, size[2]-1)
             stencil.Update()
@@ -3498,7 +3500,6 @@ class SisypheMesh(object):
         filename : str
             OBJ file name
         """
-        # noinspection PyArgumentList
         v = vtkVersion.GetVTKMajorVersion()
         if v >= 9:
             if self._polydata is not None:

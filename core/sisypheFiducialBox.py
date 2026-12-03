@@ -7,6 +7,7 @@ External packages/modules
     - SimpleITK, medical image processing, https://simpleitk.org/
     - vtk, visualization engine/3D rendering, https://vtk.org/
 """
+
 from os import remove
 from os.path import exists
 from os.path import splitext
@@ -27,6 +28,7 @@ from SimpleITK import BinaryErode as sitkBinaryErode
 from SimpleITK import BinaryFillhole as sitkBinaryFillhole
 from SimpleITK import ConnectedComponent as sitkConnectedComponent
 from SimpleITK import LabelShapeStatisticsImageFilter as sitkLabelShapeStatisticsImageFilter
+from SimpleITK import LabelIntensityStatisticsImageFilter as sitkLabelIntensityStatisticsImageFilter
 
 from vtk import vtkPoints
 from vtk import vtkLandmarkTransform
@@ -321,7 +323,7 @@ class SisypheFiducialBox(QObject):
     QObject -> SisypheFiducialBox
 
     Creation: 26/07/2022
-    Last revision: 26/09/2026
+    Last revision: 02/12/2026
     """
     # Class constant
 
@@ -358,6 +360,7 @@ class SisypheFiducialBox(QObject):
     ProgressValueChanged: pyqtSignal = pyqtSignal(int)
     ProgressRangeChanged: pyqtSignal = pyqtSignal(int, int)
     ProgressTextChanged: pyqtSignal = pyqtSignal(str)
+    ProgressVisibility : pyqtSignal = pyqtSignal()
 
     # Special methods
 
@@ -373,6 +376,7 @@ class SisypheFiducialBox(QObject):
     _errorstats dict, fiducial markers errors statistics
     _volume     SisypheVolume
     _trf        SisypheTransform
+    _weighted   bool, whether to use the weighted version of the centroid processing.
     """
 
     def __init__(self) -> None:
@@ -385,6 +389,9 @@ class SisypheFiducialBox(QObject):
         self._nbfid: int = 0
         self._fidtol: float = 0.0
         self._maxerror: float = 0.8
+        # < Revision 02/12/2026
+        self._weighted: bool = False
+        # Revision 02/12/2026 >
         """
         _fidlist = dict[key1: int, value1: dict[key2: int, value2: list[float, float, float]]]
                         key1 int, slice number
@@ -517,8 +524,21 @@ class SisypheFiducialBox(QObject):
         slc = sitkBinaryFillhole(slc)
         slc = sitkBinaryErode(slc, [2, 2], sitkBall)
         cc = sitkConnectedComponent(slc)
-        f = sitkLabelShapeStatisticsImageFilter()
-        f.Execute(cc)
+        # < Revision 02/12/2026
+        # f = sitkLabelShapeStatisticsImageFilter()
+        # f.Execute(cc)
+        if self._weighted:
+            f = sitkLabelIntensityStatisticsImageFilter()
+            f.ComputeFeretDiameterOff()
+            f.ComputePerimeterOff()
+            f.Execute(cc, slc)
+        else:
+            f = sitkLabelShapeStatisticsImageFilter()
+            f.ComputePerimeterOff()
+            f.ComputeFeretDiameterOff()
+            f.ComputeOrientedBoundingBoxOff()
+            f.Execute(cc)
+        # Revision 02/12/2026 >
         n = f.GetNumberOfLabels()
         if n > 5:
             labels = list(f.GetLabels())
@@ -529,9 +549,20 @@ class SisypheFiducialBox(QObject):
             head = labels[buff.index(max(buff))]
             labels.remove(head)
             coor = list()
-            for i in range(len(labels)):
-                c = f.GetCentroid(labels[i])
-                coor.append(c)
+            # < Revision 02/12/2026
+            # for i in range(len(labels)):
+            #     c = f.GetCentroid(labels[i])
+            #     coor.append(c)
+            if self._weighted:
+                for i in range(len(labels)):
+                    # noinspection unresolved-references
+                    c = f.GetCenterOfGravity(labels[i])
+                    coor.append(c)
+            else:
+                for i in range(len(labels)):
+                    c = f.GetCentroid(labels[i])
+                    coor.append(c)
+            # Revision 02/12/2026 >
             # Search for marker locations
             tol = self._fidtol * abs(idx - idx0)
             self._fidlist[idx] = dict()
@@ -543,7 +574,10 @@ class SisypheFiducialBox(QObject):
                     if v < tol:
                         self._fidlist[idx][j] = c
                         break
-            if len(self._fidlist[idx]) < self._nbfid:
+            # < Revision 02/12/2026
+            # if len(self._fidlist[idx]) < self._nbfid:
+            if len(self._fidlist[idx]) != self._nbfid:
+            # Revision 02/12/2026 >
                 del self._fidlist[idx]
                 return 1
             else: return self._nbfid
@@ -555,11 +589,23 @@ class SisypheFiducialBox(QObject):
         slc = sitkBinaryDilate(slc, [2, 2], sitkBall)
         slc = sitkBinaryFillhole(slc)
         cc = sitkConnectedComponent(slc)
-        f = sitkLabelShapeStatisticsImageFilter()
-        f.ComputePerimeterOff()
-        f.ComputeFeretDiameterOff()
-        f.ComputeOrientedBoundingBoxOff()
-        f.Execute(cc)
+        # < Revision 02/12/2026
+        # f = sitkLabelShapeStatisticsImageFilter()
+        # f.ComputePerimeterOff()
+        # f.ComputeFeretDiameterOff()
+        # f.ComputeOrientedBoundingBoxOff()
+        if self._weighted:
+            f = sitkLabelIntensityStatisticsImageFilter()
+            f.ComputeFeretDiameterOff()
+            f.ComputePerimeterOff()
+            f.Execute(cc, slc)
+        else:
+            f = sitkLabelShapeStatisticsImageFilter()
+            f.ComputePerimeterOff()
+            f.ComputeFeretDiameterOff()
+            f.ComputeOrientedBoundingBoxOff()
+            f.Execute(cc)
+        # Revision 02/12/2026 >
         labels = list(f.GetLabels())
         n = f.GetNumberOfLabels()
         # < Revision 21/05/2025
@@ -601,8 +647,16 @@ class SisypheFiducialBox(QObject):
         # Remove posterior plate fiducials
         if len(labels) == 12:
             y = np.zeros(12)
-            for i in range(self._nbfid):
-                y[i] = f.GetCentroid(labels[i])
+            # < Revision 02/12/2026
+            # for i in range(self._nbfid):
+            #     y[i] = f.GetCentroid(labels[i])
+            if self._weighted:
+                for i in range(self._nbfid):
+                    y[i] = f.GetCenterOfGravity(labels[i])
+            else:
+                for i in range(self._nbfid):
+                    y[i] = f.GetCentroid(labels[i])
+            # Revision 02/12/2026 >
             p = np.sort(np.argsort(y)[:3])[::-1]
             del labels[p[0]]
             del labels[p[1]]
@@ -659,10 +713,8 @@ class SisypheFiducialBox(QObject):
                 if len(buff1) != 2 or len(buff2) != 2: raise ValueError('Wrong fiducial markers geometry.')
                 else:
                     if buff1[0][0] > buff1[1][0]:
-                        # noinspection PyUnresolvedReferences
                         buff1[0], buff1[1] = buff1[1], buff1[0]
                     if buff2[0][0] > buff2[1][0]:
-                        # noinspection PyUnresolvedReferences
                         buff2[0], buff2[1] = buff2[1], buff2[0]
                     # < Revision 21/05/2025
                     # if 119 < buff1[1][0] < 126:  # 120 + 5%
@@ -683,6 +735,11 @@ class SisypheFiducialBox(QObject):
                     # if not (189 < d < 200): raise ValueError('Wrong fiducial markers geometry.')
                     if not (186 < d < 200): raise ValueError('Wrong fiducial markers geometry.')
                     # Revision 21/05/2025 >
+                # < Revision 02/12/2026
+                if len(self._fidlist[idx]) != self._nbfid:
+                    self._nbfid = len(self._fidlist[idx])
+                    del self._fidlist[idx]
+                # Revision 02/12/2026 >
             # Nine fiducial box
             elif self._nbfid == 9:
                 self._fidlist[idx][0] = fid1
@@ -731,14 +788,17 @@ class SisypheFiducialBox(QObject):
                     if v == 0: self._fidlist[idx][1] = coor[i]
                     elif v == 1: self._fidlist[idx][7] = coor[i]
                     else: self._fidlist[idx][4] = coor[i]
+                # < Revision 02/12/2026
+                if len(self._fidlist[idx]) != self._nbfid:
+                    self._nbfid = len(self._fidlist[idx])
+                    del self._fidlist[idx]
+                # Revision 02/12/2026 >
 
     # noinspection unresolved-references
     def _markersSearch(self, slc: int | None = None) -> None:
-        # noinspection PyUnresolvedReferences
         self.ProgressTextChanged.emit('Fiducial markers detection...')
         # noinspection PyUnresolvedReferences
         self.ProgressRangeChanged.emit(0, self._volume.getDepth())
-        # noinspection PyUnresolvedReferences
         self.ProgressValueChanged.emit(0)
         self._fidtol = self._volume.getSpacing()[2] * 2
         if self._volume.acquisition.isCT():
@@ -754,9 +814,12 @@ class SisypheFiducialBox(QObject):
         #       n = n + i
         #       break
         # Revision 04/01/2026 >
+        # < Revision 02/12/2026
         # Search first slice with 6 or 9 markers
-        step = n // 8
-        for i in range(7):
+        # step = n // 8
+        step = 5  # search fidicial every 5 slices
+        # for i in range(7):
+        for i in range(n // 5):
             idx = n + (i * step)
             # < Revision 02/06/2026
             try: self._firstSliceSearch(img, idx)
@@ -774,28 +837,28 @@ class SisypheFiducialBox(QObject):
                 if self._nbfid in (6, 9):
                     n = idx
                     break
+        # Revision 02/12/2026 >
         if self._nbfid not in (6, 9):
             raise ValueError('No fiducial box or wrong number of fiducial markers.')
+        # < Revision 02/12/2026
+        self.ProgressVisibility.emit()
+        # Revision 02/12/2026 >
         c = 1
-        # noinspection PyUnresolvedReferences
         self.ProgressValueChanged.emit(c)
-        # Next slices
+        # next slices
         idx0 = n
         for i in range(n + 1, self._volume.getDepth()):
             c += 1
-            # noinspection PyUnresolvedReferences
             self.ProgressValueChanged.emit(c)
             nb = self._sliceSearch(img, i, idx0)
             if nb == self._nbfid: idx0 = i
             elif nb == 0: break
         c = n
-        # noinspection PyUnresolvedReferences
         self.ProgressValueChanged.emit(n)
-        # Previous slices
+        # previous slices
         idx0 = n
         for i in range(n - 1, -1, -1):
             c += 1
-            # noinspection PyUnresolvedReferences
             self.ProgressValueChanged.emit(c)
             nb = self._sliceSearch(img, i, idx0)
             if nb == self._nbfid: idx0 = i
@@ -862,6 +925,20 @@ class SisypheFiducialBox(QObject):
     # Revision 26/09/2026 >
 
     # Public methods
+
+    # < Revision 02/12/2026
+    # add useWeightedCentroid method
+    def useWeightedCentroid(self, w: bool = False) -> None:
+        """
+        Whether to use the weighted version of the centroid processing.
+
+        Parameters
+        ----------
+        w : bool (optional)
+            weighted centroid if True, binary centroid if False (default False)
+        """
+        self._weighted = w
+    # Revision 02/12/2026 >
 
     def execute(self, vol: SisypheVolume) -> None:
         """
@@ -956,7 +1033,7 @@ class SisypheFiducialBox(QObject):
         return self._maxerror
     # Revision 26/09/2026 >
 
-    # noinspection PyArgumentList,unresolved-references
+    # noinspection unresolved-references
     def calcErrors(self) -> None:
         """
         Calculate errors i.e. euclidean distances between coordinates of the detected fiducial markers and their

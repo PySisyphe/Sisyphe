@@ -66,7 +66,6 @@ from vtk import vtkAppendPolyData
 
 from Sisyphe.core.sisypheVolume import SisypheVolume
 from Sisyphe.core.sisypheMesh import SisypheMesh
-from Sisyphe.core.sisypheTransform import SisypheTransform
 
 # to avoid ImportError due to circular imports
 if TYPE_CHECKING:
@@ -1918,7 +1917,6 @@ class HandleWidget(vtkHandleWidget, NamedWidget):
         self._sphere.SetRadius(self._DEFAULTSPHERERADIUS)
 
         mapper: vtkPolyDataMapper = vtkPolyDataMapper()
-        # noinspection PyArgumentList
         mapper.SetInputConnection(self._sphere.GetOutputPort())
         self._sphereActor.SetMapper(mapper)
         self._sphereActor.GetProperty().SetInterpolationToPhong()
@@ -1926,11 +1924,9 @@ class HandleWidget(vtkHandleWidget, NamedWidget):
         self._sphereActor.GetProperty().SetColor(1.0, 1.0, 1.0)
         self._sphereActor.GetProperty().SetOpacity(0.5 * _ALPHA)
 
-        # noinspection PyArgumentList
         self._cutter.SetInputConnection(self._sphere.GetOutputPort())
 
         mapper: vtkDataSetMapper = vtkDataSetMapper()
-        # noinspection PyArgumentList
         mapper.SetInputConnection(self._cutter.GetOutputPort())
         mapper.ScalarVisibilityOff()
         self._contourActor.SetMapper(mapper)
@@ -1984,13 +1980,10 @@ class HandleWidget(vtkHandleWidget, NamedWidget):
     # noinspection unused-parameter
     def _onInteractionEvent(self, widget, event) -> None:
         p = self.GetHandleRepresentation().GetWorldPosition()
-        # noinspection PyArgumentList,PyTypeChecker
+        # noinspection PyTypeChecker
         self._targetText.SetPosition(p)
-        # noinspection PyArgumentList
         self._sphere.SetCenter(p)
-        # noinspection PyArgumentList
         self._sphere.Update()
-        # noinspection PyArgumentList
         self._cutter.Update()
 
     def _onEndInteractionEvent(self, widget, event) -> None:
@@ -2005,11 +1998,9 @@ class HandleWidget(vtkHandleWidget, NamedWidget):
         self._targetText.SetVisibility(True)
         self.setVisibility(True)
         p = self.GetHandleRepresentation().GetWorldPosition()
-        # noinspection PyArgumentList,PyTypeChecker
+        # noinspection PyTypeChecker
         self._targetText.SetPosition(p)
-        # noinspection PyArgumentList
         self._sphere.SetCenter(p)
-        # noinspection PyArgumentList
         self._sphere.Update()
         # Update contour actor
         props = renderer.GetViewProps()
@@ -2047,13 +2038,10 @@ class HandleWidget(vtkHandleWidget, NamedWidget):
         """
         if isinstance(plane, vtkPlane):
             plane2 = vtkPlane()
-            # noinspection PyArgumentList
             plane2.SetNormal(plane.GetNormal())
-            # noinspection PyArgumentList
             plane2.SetOrigin(plane.GetOrigin())
             plane2.Push(0.5)
             self._cutter.SetCutFunction(plane2)
-            # noinspection PyArgumentList
             self._cutter.Update()
         else: raise TypeError('parameter type {} is not vtkPlane.'.format(type(plane)))
 
@@ -2497,7 +2485,6 @@ class HandleWidget(vtkHandleWidget, NamedWidget):
         """
         if isinstance(radius, float):
             self._sphere.SetRadius(radius)
-            # noinspection PyArgumentList
             self._sphere.Update()
         else: raise TypeError('parameter type {} is not float.'.format(type(radius)))
 
@@ -2590,11 +2577,8 @@ class HandleWidget(vtkHandleWidget, NamedWidget):
             if len(p) == 3:
                 if all([isinstance(i, (int, float)) for i in p]):
                     self.GetHandleRepresentation().SetWorldPosition(p)
-                    # noinspection PyArgumentList
                     self._targetText.SetPosition(p)
-                    # noinspection PyArgumentList
                     self._sphere.SetCenter(p)
-                    # noinspection PyArgumentList
                     self._sphere.Update()
                     # Update contour actor
                     renderer = self.GetCurrentRenderer()
@@ -2740,11 +2724,8 @@ class HandleWidget(vtkHandleWidget, NamedWidget):
             linev.SetPoint1(0.0, -self._hsize / 2, 0)
             linev.SetPoint2(0.0, self._hsize / 2, 0)
             cross = vtkAppendPolyData()
-            # noinspection PyArgumentList
             cross.AddInputConnection(lineh.GetOutputPort())
-            # noinspection PyArgumentList
             cross.AddInputConnection(linev.GetOutputPort())
-            # noinspection PyArgumentList
             cross.Update()
             # noinspection PyUnresolvedReferences
             self.GetHandleRepresentation().SetHandle(cross.GetOutput())
@@ -3109,11 +3090,8 @@ class HandleWidget(vtkHandleWidget, NamedWidget):
         linev.SetPoint1(0.0, -_HSIZE / 2, 0)
         linev.SetPoint2(0.0, _HSIZE / 2, 0)    
         cross = vtkAppendPolyData()
-        # noinspection PyArgumentList
         cross.AddInputConnection(lineh.GetOutputPort())
-        # noinspection PyArgumentList
         cross.AddInputConnection(linev.GetOutputPort())
-        # noinspection PyArgumentList
         cross.Update()
         r.SetHandle(cross.GetOutput())
         r.HandleVisibilityOn()
@@ -3702,7 +3680,6 @@ class LineWidget(vtkLineWidget2, NamedWidget):
         self._tube.SetRadius(self._DEFAULTTUBERADIUS)
         self._tube.SetNumberOfSides(self._DEFAULTTUBESIDES)
         mapper: vtkPolyDataMapper = vtkPolyDataMapper()
-        # noinspection PyArgumentList
         mapper.SetInputConnection(self._tube.GetOutputPort())
 
         self._tubeActor.SetMapper(mapper)
@@ -3712,11 +3689,9 @@ class LineWidget(vtkLineWidget2, NamedWidget):
         self._tubeActor.GetProperty().SetOpacity(0.5 * _ALPHA)
 
         self._cutter = vtkCutter()
-        # noinspection PyArgumentList
         self._cutter.SetInputConnection(self._tube.GetOutputPort())
 
         mapper: vtkDataSetMapper = vtkDataSetMapper()
-        # noinspection PyArgumentList
         mapper.SetInputConnection(self._cutter.GetOutputPort())
         mapper.ScalarVisibilityOff()
         self._contourActor.SetMapper(mapper)
@@ -3778,14 +3753,13 @@ class LineWidget(vtkLineWidget2, NamedWidget):
     def _onInteractionEvent(self, widget, event) -> None:
         p1 = self.GetLineRepresentation().GetPoint1WorldPosition()
         p2 = self.GetLineRepresentation().GetPoint2WorldPosition()
-        # noinspection PyArgumentList,PyTypeChecker
+        # noinspection PyTypeChecker
         self._entryText.SetPosition(p1)
-        # noinspection PyArgumentList,PyTypeChecker
+        # noinspection PyTypeChecker
         self._targetText.SetPosition(p2)
         data = vtkPolyData()
         self.GetLineRepresentation().GetPolyData(data)
         self._tube.SetInputData(data)
-        # noinspection PyArgumentList
         self._tube.Update()
 
     def _onEndInteractionEvent(self, widget, event) -> None:
@@ -3810,16 +3784,14 @@ class LineWidget(vtkLineWidget2, NamedWidget):
         self._tubeActor.SetVisibility(False)
         p1 = self.GetLineRepresentation().GetPoint1WorldPosition()
         p2 = self.GetLineRepresentation().GetPoint2WorldPosition()
-        # noinspection PyArgumentList,PyTypeChecker
+        # noinspection PyTypeChecker
         self._entryText.SetPosition(p1)
-        # noinspection PyArgumentList,PyTypeChecker
+        # noinspection PyTypeChecker
         self._targetText.SetPosition(p2)
         data = vtkPolyData()
         self.GetLineRepresentation().GetPolyData(data)
         self._tube.SetInputData(data)
-        # noinspection PyArgumentList
         self._tube.Update()
-        # noinspection PyArgumentList
         self._cutter.Update()
 
     # noinspection unused-parameter
@@ -3847,13 +3819,10 @@ class LineWidget(vtkLineWidget2, NamedWidget):
         """
         if isinstance(plane, vtkPlane):
             plane2 = vtkPlane()
-            # noinspection PyArgumentList
             plane2.SetNormal(plane.GetNormal())
-            # noinspection PyArgumentList
             plane2.SetOrigin(plane.GetOrigin())
             plane2.Push(0.5)
             self._cutter.SetCutFunction(plane2)
-            # noinspection PyArgumentList
             self._cutter.Update()
         else: raise TypeError('parameter type {} is not vtkPlane.'.format(type(plane)))
 
@@ -4451,12 +4420,10 @@ class LineWidget(vtkLineWidget2, NamedWidget):
                 if all([isinstance(i, float) for i in p]):
                     r = self.GetLineRepresentation()
                     r.SetPoint1WorldPosition(p)
-                    # noinspection PyArgumentList
                     self._entryText.SetPosition(p)
                     data = vtkPolyData()
                     r.GetPolyData(data)
                     self._tube.SetInputData(data)
-                    # noinspection PyArgumentList
                     self._tube.Update()
                 else: raise TypeError('parameter type is not float.')
             else: raise ValueError('list length {} is not 3.'.format(len(p)))
@@ -4487,12 +4454,10 @@ class LineWidget(vtkLineWidget2, NamedWidget):
                 if all([isinstance(i, float) for i in p]):
                     r = self.GetLineRepresentation()
                     r.SetPoint2WorldPosition(p)
-                    # noinspection PyArgumentList
                     self._targetText.SetPosition(p)
                     data = vtkPolyData()
                     r.GetPolyData(data)
                     self._tube.SetInputData(data)
-                    # noinspection PyArgumentList
                     self._tube.Update()
                 else: raise TypeError('parameter type is not float.')
             else: raise ValueError('list length {} is not 3.'.format(len(p)))
@@ -4567,6 +4532,7 @@ class LineWidget(vtkLineWidget2, NamedWidget):
         deg : bool
             angles in degrees if True (default), in radians otherwise
         """
+        from Sisyphe.core.sisypheTransform import SisypheTransform
         trf = SisypheTransform()
         trf.setCenter((0.0, 0.0, 0.0))
         trf.setTranslations((0.0, 0.0, 0.0))
@@ -5199,7 +5165,6 @@ class LineWidget(vtkLineWidget2, NamedWidget):
         """
         if isinstance(radius, float):
             self._tube.SetRadius(radius)
-            # noinspection PyArgumentList
             self._tube.Update()
         else: raise TypeError('parameter type {} is not float.'.format(type(radius)))
 
@@ -5430,12 +5395,13 @@ class LineWidget(vtkLineWidget2, NamedWidget):
         r.SetTolerance(self.GetLineRepresentation().GetTolerance())
         # < Revision 08/01/2026
         # self.GetLineRepresentation().GetLineColor()
-        # noinspection PyArgumentList
-        r.SetLineColor(self.GetLineRepresentation().GetLineProperty().GetColor())
+        # < Revision 01/12/2026
+        # r.SetLineColor(self.GetLineRepresentation().GetLineProperty().GetColor())
+        c = self.GetLineRepresentation().GetLineProperty().GetColor()
+        r.SetLineColor(c[0], c[1], c[2])
+        # Revision 01/12/2026 >
         # Revision 08/01/2026 >
-        # noinspection PyTypeChecker
         r.SetPoint1WorldPosition(self.GetLineRepresentation().GetPoint1WorldPosition())
-        # noinspection PyTypeChecker
         r.SetPoint2WorldPosition(self.GetLineRepresentation().GetPoint2WorldPosition())
         widget = LineWidget(self.getName())
         widget.SetRepresentation(r)
@@ -6469,6 +6435,7 @@ class ToolWidgetCollection(object):
             self._tools.remove(value)
         # value is NamedWidget, Name str or int index
         elif isinstance(value, (str, int)):
+            # noinspection unreachable-code
             self.pop(value)
         else: raise TypeError('parameter type {} is not int, str or NamedWidget.'.format(type(value)))
 
@@ -6652,7 +6619,9 @@ class ToolWidgetCollection(object):
         """
         if isinstance(ID, str): self._referenceID = ID
         elif isinstance(ID, SisypheVolume): self._referenceID = ID.getID()
-        else: self._referenceID = None
+        else:
+            # noinspection unreachable-code
+            self._referenceID = None
 
     def hasReferenceID(self) -> bool:
         """

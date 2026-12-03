@@ -44,7 +44,6 @@ from xml.dom import minidom
 from dipy.data import default_sphere
 # noinspection PyProtectedMember
 from dipy.data import small_sphere
-# noinspection PyProtectedMember
 # from dipy.data import get_sphere
 from dipy.io.streamline import load_tck
 from dipy.io.streamline import load_trk
@@ -372,7 +371,6 @@ class SisypheTract(object):
         if self._polydata is not None:
             self._mapper.SetInputData(self._polydata)
             self._mapper.UpdateInformation()
-            # noinspection PyArgumentList
             self._mapper.Update()
 
     # Public methods
@@ -442,7 +440,6 @@ class SisypheTract(object):
         polyline = vtkPolyLineSource()
         polyline.SetPoints(points)
         polyline.ClosedOff()
-        # noinspection PyArgumentList
         polyline.Update()
         self._polydata = polyline.GetOutput()
         if len(sl) > 1:
@@ -495,7 +492,6 @@ class SisypheTract(object):
             for name in self._scalarnames:
                 # noinspection unresolved-references
                 self._scalarnames[name] = name == 'volume'
-            # noinspection PyUnresolvedReferences
             i: cython.int
             for i in range(n):
                 p = points.GetPoint(i)
@@ -523,7 +519,6 @@ class SisypheTract(object):
             if update:
                 self._mapper.ScalarVisibilityOff()
                 self._mapper.UpdateInformation()
-                # noinspection PyArgumentList
                 self._mapper.Update()
 
     def setIntColor(self, c: vector3int, update: bool = False) -> None:
@@ -635,11 +630,9 @@ class SisypheTract(object):
                 self._mapper.SetScalarModeToUsePointData()
                 self._mapper.SetColorModeToMapScalars()
                 self._mapper.UseLookupTableScalarRangeOff()
-                # noinspection PyArgumentList
                 self._mapper.SetScalarRange(lut.GetRange())
                 self._mapper.ScalarVisibilityOn()
                 self._mapper.UpdateInformation()
-                # noinspection PyArgumentList
                 self._mapper.Update()
         else: raise TypeError('parameter type {} is not str, vtkLookupTable, SisypheLut or SisypheVolume.'.format(type(lut)))
 
@@ -691,7 +684,6 @@ class SisypheTract(object):
         elif r == self._COLOR:
             self._mapper.ScalarVisibilityOff()
         self._mapper.UpdateInformation()
-        # noinspection PyArgumentList
         self._mapper.Update()
 
     # noinspection PyTypeChecker
@@ -1154,7 +1146,6 @@ class SisypheTractCollection(object):
     def _getNewName(self, name: str) -> str:
         while name in self._bundles:
             parts = name.split('#')
-            # noinspection PyUnresolvedReferences
             suffix = parts[-1]
             if suffix.isdigit():
                 suffix = int(suffix) + 1
@@ -1314,9 +1305,7 @@ class SisypheTractCollection(object):
             c = sl.getFloatColor(bundle)
             opacity = sl.getOpacity(bundle)
             width = sl.getLineWidth(bundle)
-            # noinspection PyUnresolvedReferences
             i: cython.int
-            # noinspection PyUnresolvedReferences
             j: cython.int = 0
             n = len(sl)
             self._bundles[bundle] = list()
@@ -1405,7 +1394,6 @@ class SisypheTractCollection(object):
         bundle = sl.getName()
         if bundle in self._bundles:
             if select.count() < sl.getBundle(0).count():
-                # noinspection PyUnresolvedReferences
                 i: cython.int
                 unselect = sl.getBundle(0) - select
                 for i in range(unselect.count()-1, -1, -1):
@@ -1453,7 +1441,6 @@ class SisypheTractCollection(object):
                 if wait is not None:
                     wait.setInformationText('{} bundle union...'.format(sl.getName()))
                 r.append(sl.getStreamlines())
-                # noinspection PyUnresolvedReferences
                 i: cython.int
                 for i in range(sl.count()):
                     tract = self._bundles[sl.getName()][i].deepCopy()
@@ -1461,7 +1448,6 @@ class SisypheTractCollection(object):
                     if self._renderer is not None:
                         self._renderer.AddActor(tract.getActor())
             else: raise ValueError('invalid bundle name, {} not in current collection.'.format(sl.getName()))
-            # noinspection PyUnreachableCode
             if self._renderer is not None:
                 # < Revision 21/02/2025
                 # self._renderer.updateRender()
@@ -1543,9 +1529,7 @@ class SisypheTractCollection(object):
         if len(self._bundles) > 0:
             if bundle == '': bundle = list(self._bundles.keys())[0]
             if bundle in self._bundles:
-                # noinspection PyUnresolvedReferences
                 i: cython.int
-                # noinspection PyUnresolvedReferences
                 j: cython.int = 0
                 n = len(self._bundles[bundle])
                 if wait is not None:
@@ -2256,7 +2240,6 @@ class SisypheBundle(object):
                 - s[1] streamline count in bundles[2],
                 - s[2] step (default 1)
         """
-        # noinspection PyUnresolvedReferences
         self._index: cython.int = 0
         self._name: str = ''
         self._color: vector3float = [1.0, 1.0, 1.0]
@@ -2377,7 +2360,6 @@ class SisypheBundle(object):
         Special overloaded container called by the built-in 'iter()' python iterator method. This method initializes a
         Python iterator object.
         """
-        # noinspection PyUnresolvedReferences
         self._index: cython.int = 0
         return self
 
@@ -3015,7 +2997,6 @@ class SisypheBundleCollection(object):
         """
         SisypheBundleCollection instance constructor.
         """
-        # noinspection PyUnresolvedReferences
         self._index: cython.int = 0
         self._list: list[SisypheBundle] = list()
 
@@ -3138,7 +3119,6 @@ class SisypheBundleCollection(object):
         Special overloaded container called by the built-in 'iter()' python iterator method. This method initializes a
         Python iterator object.
         """
-        # noinspection PyUnresolvedReferences
         self._index: cython.int = 0
         return self
 
@@ -3861,7 +3841,6 @@ class SisypheStreamlines(object):
             merging is achieved by removing the point the two segments have in common. The linearization process
             ensures that every point being removed are within a certain margin of the resulting streamline.
         """
-        # noinspection PyUnresolvedReferences
         self._index: cython.int = 0
         self._ID: str = ''
         self._shape: tuple | list = [256, 256, 256]
@@ -3917,13 +3896,9 @@ class SisypheStreamlines(object):
         buff += 'Atlas: {}\n'.format(str(self._atlas))
         if self._trf is not None:
             buff += 'Affine (Atlas to native anatomy):\n'
-            # noinspection PyStringFormat
             buff += '\t{0[0]:.2f} {0[1]:.2f} {0[2]:.2f} {0[3]:.2f}\n'.format(self._trf[0])
-            # noinspection PyStringFormat
             buff += '\t{0[0]:.2f} {0[1]:.2f} {0[2]:.2f} {0[3]:.2f}\n'.format(self._trf[1])
-            # noinspection PyStringFormat
             buff += '\t{0[0]:.2f} {0[1]:.2f} {0[2]:.2f} {0[3]:.2f}\n'.format(self._trf[2])
-            # noinspection PyStringFormat
             buff += '\t{0[0]:.2f} {0[1]:.2f} {0[2]:.2f} {0[3]:.2f}\n'.format(self._trf[3])
         for bundle in self._bundles:
             buff += 'Bundle: {}\n'.format(bundle.getName())
@@ -3986,7 +3961,6 @@ class SisypheStreamlines(object):
         Special overloaded container called by the built-in 'iter()' python iterator method. This method initializes a
         Python iterator object.
         """
-        # noinspection PyUnresolvedReferences
         self._index: cython.int = 0
         return self
 
@@ -5151,7 +5125,6 @@ class SisypheStreamlines(object):
             streamline, returns None
         """
         if 0 <= index < len(self._streamlines):
-            # noinspection PyUnresolvedReferences
             i: cython.int
             # noinspection PyInconsistentReturns
             for i in range(len(self._streamlines[index])):
@@ -5287,22 +5260,16 @@ class SisypheStreamlines(object):
             data = self.streamlineScalarsFromVolume(index, vol)
             r = describe(data)
             stats = dict()
-            # noinspection PyUnresolvedReferences
             stats['min'] = r.minmax[0]
             stats['perc5'] = percentile(data, 5)
             stats['perc25'] = percentile(data, 25)
             stats['median'] = median(data)
             stats['perc75'] = percentile(data, 75)
             stats['perc95'] = percentile(data, 95)
-            # noinspection PyUnresolvedReferences
             stats['max'] = r.minmax[1]
-            # noinspection PyUnresolvedReferences
             stats['std'] = sqrt(r.variance)
-            # noinspection PyUnresolvedReferences
             stats['mean'] = r.mean
-            # noinspection PyUnresolvedReferences
             stats['skewness'] = r.skewness
-            # noinspection PyUnresolvedReferences
             stats['kurtosis'] = r.kurtosis
             return stats
         else: raise ValueError('index parameter is out of range.')
@@ -5363,9 +5330,7 @@ class SisypheStreamlines(object):
         """
         if bundle == 'all': bundle = self._bundles[0].getName()
         if bundle in self._bundles:
-            # noinspection PyUnresolvedReferences
             i: cython.int
-            # noinspection PyUnresolvedReferences,PyTypeHints
             r: list[cython.int] = list()
             bundleout = SisypheBundle()
             if include:
@@ -5420,16 +5385,12 @@ class SisypheStreamlines(object):
         """
         if bundle == 'all': bundle = self._bundles[0].getName()
         if bundle in self._bundles:
-            # noinspection PyUnresolvedReferences
             i: cython.int
-            # noinspection PyUnresolvedReferences
             j: cython.int
-            # noinspection PyUnresolvedReferences
             k: cython.int
             p = array(p)
             planes = array(planes)[:3]
             bundleout = SisypheBundle()
-            # noinspection PyUnresolvedReferences,PyTypeHints
             r: list[cython.int] = list()
             for i in range(self._bundles[bundle].count()):
                 idx = self._bundles[bundle][i]
@@ -5470,7 +5431,6 @@ class SisypheStreamlines(object):
         """
         if bundle == 'all': bundle = self._bundles[0].getName()
         if bundle in self._bundles:
-            # noinspection PyUnresolvedReferences
             i: cython.int
             r: list[float] = list()
             reg, step = self.getStepSize(self._streamlines[0])
@@ -5515,22 +5475,16 @@ class SisypheStreamlines(object):
             data = self.bundleLengths(bundle)
             r = describe(data)
             stats = dict()
-            # noinspection PyUnresolvedReferences
             stats['min'] = r.minmax[0]
             stats['perc5'] = percentile(data, 5)
             stats['perc25'] = percentile(data, 25)
             stats['median'] = median(data)
             stats['perc75'] = percentile(data, 75)
             stats['perc95'] = percentile(data, 95)
-            # noinspection PyUnresolvedReferences
             stats['max'] = r.minmax[1]
-            # noinspection PyUnresolvedReferences
             stats['std'] = sqrt(r.variance)
-            # noinspection PyUnresolvedReferences
             stats['mean'] = r.mean
-            # noinspection PyUnresolvedReferences
             stats['skewness'] = r.skewness
-            # noinspection PyUnresolvedReferences
             stats['kurtosis'] = r.kurtosis
             return stats
         else: raise ValueError('{} invalid bundle name.'.format(bundle))
@@ -5551,7 +5505,6 @@ class SisypheStreamlines(object):
         """
         if bundle == 'all': bundle = self._bundles[0].getName()
         if bundle in self._bundles:
-            # noinspection PyUnresolvedReferences
             i: cython.int
             r: list[float] = list()
             for i in range(self._bundles[bundle].count()):
@@ -5591,22 +5544,16 @@ class SisypheStreamlines(object):
             data = array(self.bundleMeanCurvatures(bundle))
             r = describe(data)
             stats = dict()
-            # noinspection PyUnresolvedReferences
             stats['min'] = r.minmax[0]
             stats['perc5'] = percentile(data, 5)
             stats['perc25'] = percentile(data, 25)
             stats['median'] = median(data)
             stats['perc75'] = percentile(data, 75)
             stats['perc95'] = percentile(data, 95)
-            # noinspection PyUnresolvedReferences
             stats['max'] = r.minmax[1]
-            # noinspection PyUnresolvedReferences
             stats['std'] = sqrt(r.variance)
-            # noinspection PyUnresolvedReferences
             stats['mean'] = r.mean
-            # noinspection PyUnresolvedReferences
             stats['skewness'] = r.skewness
-            # noinspection PyUnresolvedReferences
             stats['kurtosis'] = r.kurtosis
             return stats
         else: raise ValueError('{} invalid bundle name.'.format(bundle))
@@ -5722,22 +5669,16 @@ class SisypheStreamlines(object):
             data = self.bundleClusterConfidence(mdf, power, subsample, bundle)
             r = describe(data)
             stats = dict()
-            # noinspection PyUnresolvedReferences
             stats['min'] = r.minmax[0]
             stats['perc5'] = percentile(data, 5)
             stats['perc25'] = percentile(data, 25)
             stats['median'] = median(data)
             stats['perc75'] = percentile(data, 75)
             stats['perc95'] = percentile(data, 95)
-            # noinspection PyUnresolvedReferences
             stats['max'] = r.minmax[1]
-            # noinspection PyUnresolvedReferences
             stats['std'] = sqrt(r.variance)
-            # noinspection PyUnresolvedReferences
             stats['mean'] = r.mean
-            # noinspection PyUnresolvedReferences
             stats['skewness'] = r.skewness
-            # noinspection PyUnresolvedReferences
             stats['kurtosis'] = r.kurtosis
             return stats
         else: raise ValueError('{} invalid bundle name.'.format(bundle))
@@ -5758,7 +5699,6 @@ class SisypheStreamlines(object):
         """
         if bundle == 'all': bundle = self._bundles[0].getName()
         if bundle in self._bundles:
-            # noinspection PyUnresolvedReferences
             i: cython.int
             r: list[vector3float] = list()
             for i in range(self._bundles[bundle].count()):
@@ -5785,7 +5725,6 @@ class SisypheStreamlines(object):
         """
         if bundle == 'all': bundle = self._bundles[0].getName()
         if bundle in self._bundles:
-            # noinspection PyUnresolvedReferences
             i: cython.int
             r: list[float] = list()
             for i in range(self._bundles[bundle].count()):
@@ -5817,7 +5756,6 @@ class SisypheStreamlines(object):
         """
         if bundle == 'all': bundle = self._bundles[0].getName()
         if bundle in self._bundles:
-            # noinspection PyUnresolvedReferences
             i: cython.int
             r: list[float] = list()
             for i in range(self._bundles[bundle].count()):
@@ -5887,22 +5825,16 @@ class SisypheStreamlines(object):
         data = array(data).flatten()
         r = describe(data)
         stats = dict()
-        # noinspection PyUnresolvedReferences
         stats['min'] = r.minmax[0]
         stats['perc5'] = percentile(data, 5)
         stats['perc25'] = percentile(data, 25)
         stats['median'] = median(data)
         stats['perc75'] = percentile(data, 75)
         stats['perc95'] = percentile(data, 95)
-        # noinspection PyUnresolvedReferences
         stats['max'] = r.minmax[1]
-        # noinspection PyUnresolvedReferences
         stats['std'] = sqrt(r.variance)
-        # noinspection PyUnresolvedReferences
         stats['mean'] = r.mean
-        # noinspection PyUnresolvedReferences
         stats['skewness'] = r.skewness
-        # noinspection PyUnresolvedReferences
         stats['kurtosis'] = r.kurtosis
         return stats
 
@@ -6098,7 +6030,6 @@ class SisypheStreamlines(object):
                 else: excl.append(roi)
             tracts = list()
             bundle = self._bundles[bundle].getList()
-            # noinspection PyUnresolvedReferences
             i: cython.int
             for i in range(len(bundle)):
                 sl = self._streamlines[bundle[i]]
@@ -6164,7 +6095,6 @@ class SisypheStreamlines(object):
             cci = cluster_confidence(sl, max_mdf=mdf, subsample=subsample, power=power)
             tracts = list()
             bundle = self._bundles[bundle].getList()
-            # noinspection PyUnresolvedReferences
             i: cython.int
             for i in range(len(cci)):
                 if cci[i] >= ccithreshold: tracts.append(bundle[i])
@@ -6214,7 +6144,6 @@ class SisypheStreamlines(object):
             rfbc = fbc.get_points_rfbc_thresholded(0, emphasis=0.01)[2]
             tracts = list()
             bundle = self._bundles[bundle].getList()
-            # noinspection PyUnresolvedReferences
             i: cython.int
             for i in range(len(rfbc)):
                 if rfbc[i] >= fbcthreshold: tracts.append(bundle[i])
@@ -6364,11 +6293,8 @@ class SisypheStreamlines(object):
             centroids = list()
             r = SisypheBundleCollection()
             if select.any():
-                # noinspection PyUnresolvedReferences
                 c: cython.int = 1
-                # noinspection PyUnresolvedReferences
                 i: cython.int
-                # noinspection PyUnresolvedReferences
                 j: cython.int
                 for i in range(len(clusters)):
                     if select[i]:
@@ -6421,11 +6347,8 @@ class SisypheStreamlines(object):
             centroids = list()
             r = SisypheBundleCollection()
             if select.any():
-                # noinspection PyUnresolvedReferences
                 c: cython.int = 1
-                # noinspection PyUnresolvedReferences
                 i: cython.int
-                # noinspection PyUnresolvedReferences
                 j: cython.int
                 for i in range(len(clusters)):
                     if select[i]:
@@ -6950,7 +6873,6 @@ class SisypheStreamlines(object):
         if self._regstep:
             if 0.0 < factor < 2.0:
                 sl = list()
-                # noinspection PyUnresolvedReferences
                 i: cython.int
                 for i in range(len(self._streamlines)):
                     # noinspection unresolved-references
@@ -6987,7 +6909,6 @@ class SisypheStreamlines(object):
         if self._regstep:
             if 0.1 <= step <= 5.0:
                 sl = list()
-                # noinspection PyUnresolvedReferences
                 i: cython.int
                 for i in range(len(self._streamlines)):
                     l = length(self._streamlines[i])
@@ -7215,7 +7136,6 @@ class SisypheStreamlines(object):
             if include[i]: incl.append(roi)
             else: excl.append(roi)
         # Revision 31/07/2026 >
-        # noinspection PyUnresolvedReferences
         c: cython.int = 0
         r: list = list()
         for sl in self._streamlines:
@@ -7279,7 +7199,6 @@ class SisypheStreamlines(object):
         SisypheStreamlines
              selected streamlines
         """
-        # noinspection PyUnresolvedReferences
         i: cython.int
         slout = list()
         for i in range(self.count()):
@@ -7317,11 +7236,8 @@ class SisypheStreamlines(object):
         SisypheStreamlines
              selected streamlines
         """
-        # noinspection PyUnresolvedReferences
         i: cython.int
-        # noinspection PyUnresolvedReferences
         j: cython.int
-        # noinspection PyUnresolvedReferences
         k: cython.int
         slout = list()
         p = array(p)
@@ -7425,7 +7341,6 @@ class SisypheStreamlines(object):
                                  subsample=subsample,
                                  power=power)
         slout = list()
-        # noinspection PyUnresolvedReferences
         i: cython.int
         for i in range(len(cci)):
             if cci[i] >= ccithreshold:
@@ -8169,7 +8084,6 @@ class SisypheDiffusionModel(object):
                     line = ''
                     strdoc = ''
                     while line != '</{}>\n'.format(cls._FILEEXT[1:]):
-                        # noinspection PyUnresolvedReferences
                         line = f.readline().decode()  # Convert binary to utf-8
                         strdoc += line
                     doc = minidom.parseString(strdoc)
@@ -8459,7 +8373,6 @@ class SisypheDiffusionModel(object):
             _, ext = splitext(bvecsfile)
             if ext == '.txt':
                 try:
-                    # noinspection PyUnusedLocal
                     bvecs = loadBVec(bvecsfile, format='txtbydim', numpy=True)
                 except: bvecs = loadBVec(bvecsfile, format='txtbyvec', numpy=True)
             elif ext == '.xbvec':
@@ -12102,11 +12015,8 @@ class SisypheTracking(object):
         self._maxangle: int = 20
         # Revision 03/07/2025 >
         self._npeaks: int = 5
-        # noinspection PyUnresolvedReferences
         self._thresholdpeaks: cython.double = 0.5
-        # noinspection PyUnresolvedReferences
         self._anglepeaks: int = 30
-        # noinspection PyUnresolvedReferences
         self._minlength: cython.double = 0.0
         self._stopping = None
 
