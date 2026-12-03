@@ -86,6 +86,21 @@ Direct link to Windows standalone version:
 
 Unzip the downloaded archive into the directory of your choice. The PySisyphe folder can be placed anywhere; it does not have to be in the Program Files directory on Windows or the Applications directory on MacOS. **We recommend copying it to the user directory**. 
 
+Windows installation
+--------------------
+
+**PySisyphe may trigger false alerts from antivirus software, particularly on the Windows platform (e.g., Avast One). If this happens, be sure to add PySisyphe.exe to the list of trusted software.**
+
+On the Windows 11 platform, the terminal (i.e. console) remains visible in the taskbar. If you would prefer it to be hidden, simply change the default terminal application.
+
+	- click the Start button,
+	- open Windows Terminal application,
+	- click the dropdown arrow (▾) in the tab bar,
+	- select Settings,
+	- under Startup, locate Default terminal application,
+	- set it to Windows Console Host,
+	- save changes.
+
 MacOS installation
 ------------------
 
@@ -101,8 +116,8 @@ This is a standard macOS security feature for independent software. Follow these
 	- click Open Anyway.
 	- enter your Mac's administrator password (or use Touch ID) when prompted, then click Open Anyway again to confirm.
 
-Linux Ubuntu
-------------
+Linux Ubuntu installation
+-------------------------
 
 On the Linux Ubuntu platform, install the X11 xcb library from the terminal:
 
@@ -123,17 +138,8 @@ Launch PySisyphe from the Nautilus file manager:
 	- double-click on PySisyphe executable in the ~/PySisyphe folder, or
 	- right-click on the PySisyphe executable, and select "Run" from the popup menu.
 
-**PySisyphe may trigger false alerts from antivirus software, particularly on the Windows platform (e.g., Avast One). If this happens, be sure to add PySisyphe.exe to the list of trusted software.**
-
-On the Windows 11 platform, the terminal (i.e. console) remains visible in the taskbar. If you would prefer it to be hidden, simply change the default terminal application.
-
-	- click the Start button,
-	- open Windows Terminal application,
-	- click the dropdown arrow (▾) in the tab bar,
-	- select Settings,
-	- under Startup, locate Default terminal application,
-	- set it to Windows Console Host,
-	- save changes.
+Dark mode
+---------
 
 The PySisyphe graphical user interface has been optimized for dark mode, so we recommend using this mode for the best user experience.
 
