@@ -82,7 +82,7 @@ Direct link to frozen versions:
 - Linux Ubuntu 26.04 LTS x64, python 3.12 [PySisyphe 1.13.24 python 3.12 build 20-12-2026](https://mega.nz/file/ik8BXBqY#97oVRkna-rJGfF0mybTNQF18nNmG-Ju7zttVfoNeLlo)
 
 Direct link to Windows standalone version:
-- Windows x64, python 3.12 [PySisyphe 1.13.24 python 3.12 build 20-12-2026]()
+- Windows x64, python 3.12 [PySisyphe 1.13.24 python 3.12 build 20-12-2026](https://mega.nz/file/a8sXkCCS#Wx0aZ2oj8aATcN7HC9rOtLuGtFW5L-SDjg1UmzxMqZ8)
 
 Unzip the downloaded archive into the directory of your choice. The PySisyphe folder can be placed anywhere; it does not have to be in the Program Files directory on Windows or the Applications directory on MacOS. **We recommend copying it to the user directory**. To launch the software, double-click on PySisyphe.exe on Windows or PySisyphe.app on MacOS. PySisyphe may take more than a minute to start up when running for the first time. Subsequent starts take less than 30 seconds.
 
