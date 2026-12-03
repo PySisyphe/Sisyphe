@@ -89,7 +89,7 @@ Unzip the downloaded archive into the directory of your choice. The PySisyphe fo
 MacOS installation
 ------------------
 
-Because this application is distributed independently without an Apple Developer signature, macOS Gatekeeper will block it from opening on the first launch and display a security warning (such as "Apple could not verify [App Name] is free of malware" or "PySisyphe cannot be opened because it is from an unidentified developer").
+Because this application is distributed independently without an Apple Developer signature, macOS Gatekeeper will block it from opening on the first launch and display a security warning (such as "Apple could not verify PySisyphe is free of malware" or "PySisyphe cannot be opened because it is from an unidentified developer").
 
 This is a standard macOS security feature for independent software. Follow these steps to allow and open the app:
 
