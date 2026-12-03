@@ -77,12 +77,12 @@ Download PySisyphe
 Two portable versions are available on the Windows platform: the [PyInstaller](https://pyinstaller.org/en/stable/) frozen version and the standalone version. The standalone version features a complete Python installation isolated from the host system, to which the users can add packages using pip from the iPython console integrated into the PySisyphe interface. In contrast, the "frozen" version cannot be customized by the user. It is not possible to install new packages on it, and the pip command is disabled. The builds for macOS and Linux are currently available only as frozen versions.
 
 Direct link to frozen versions:
-- Windows x64, python 3.12 [PySisyphe 1.13.12 python 3.12 build 01-12-2026](https://mega.nz/file/O0lEzZKQ#wmbr3PYq7E1NRS2AY8Y1dwl6arxIEipwirZnHPCp8JU)
-- MacOS 11+ x64, python 3.12 [PySisyphe 1.13.12 python 3.12 build 01-12-2026](https://mega.nz/file/XllEQbYS#IjRJ8qCMwvREAXxVquV90Y029EMyTzAPAT7zYBZXVIM)
-- Linux Ubuntu 26.04 LTS x64, python 3.12 [PySisyphe 1.13.12 python 3.12 build 01-12-2026](https://mega.nz/file/a0kTRSRa#3Z51avs0BNhByDqvxY9Yfz0zowEM-3pvwZ4fwTf6jxI)
+- Windows x64, python 3.12 [PySisyphe 1.13.12 python 3.12 build 01-12-2026]()
+- MacOS 11+ x64, python 3.12 [PySisyphe 1.13.12 python 3.12 build 01-12-2026]()
+- Linux Ubuntu 26.04 LTS x64, python 3.12 [PySisyphe 1.13.12 python 3.12 build 01-12-2026]()
 
 Direct link to Windows standalone version:
-- Windows x64, python 3.12 [PySisyphe 1.13.12 python 3.12 build 01-12-2026](https://mega.nz/file/v8NxxJKR#ITinTWx6FZE-YlE-IGta2tKve40qJXIBjcPhVBE1h-U)
+- Windows x64, python 3.12 [PySisyphe 1.13.12 python 3.12 build 01-12-2026]()
 
 Unzip the downloaded archive into the directory of your choice. The PySisyphe folder can be placed anywhere; it does not have to be in the Program Files directory on Windows or the Applications directory on MacOS. **We recommend copying it to the user directory**. To launch the software, double-click on PySisyphe.exe on Windows or PySisyphe.app on MacOS. PySisyphe may take more than a minute to start up when running for the first time. Subsequent starts take less than 30 seconds.
 
