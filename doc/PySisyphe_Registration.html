@@ -93,7 +93,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Mapping.html">Mapping menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Diffusion.html">Diffusion menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Window.html">Window menu</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html">PySiSyphe file extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html">PySisyphe file extensions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySiSyphe files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API/index.html">Core API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API2/index.html">Widgets &amp; dialogs API</a></li>
@@ -148,7 +148,7 @@
 </ul>
 <section id="stereotactic-frame-detection">
 <span id="menu-section-stereo"></span><h2>Stereotactic frame detection<a class="headerlink" href="#stereotactic-frame-detection" title="Link to this heading"></a></h2>
-<p>This menu is used for detecting fiducial markers of a Leksell stereotaxic frame.</p>
+<p>This menu is used to detect the fiducial markers of a Leksell stereotaxic frame.</p>
 <p>A file selection dialog box appears first, and it allows you to choose a stereotactic PySisyphe volume (usually MR or CT modality).</p>
 <p>Then, a dialog box is displayed to control the detection of the fiducial markers. This dialog box displays the volume in a <a class="reference internal" href="PySisyphe_sliceview.html#page-sliceview"><span class="std std-ref">Slice view widget</span></a> with cross-shaped target tools located in front of each detected fiducial marker. A detection error is displayed next to each tool. If necessary, you can use the mouse to adjust the position of target tools relative to the fiducial markers.</p>
 <p>Left-click <a class="reference internal" href="_images/zoomtarget.png"><img alt="zoomtarget" src="_images/zoomtarget.png" style="width: 16.0px; height: 16.0px;" /></a> in the icon bar and select a fiducial marker in the popup menu to zoom in on it. This allows for precise adjustment of the tool’s position relative to the fiducial marker.</p>
@@ -468,6 +468,7 @@ Use the files selection widget below to select the <strong>Moving</strong> PySis
 <p>The <strong>Resample</strong> dialog box is displayed.</p>
 <p>Select the PySisyphe moving volume with the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget at the top.</p>
 <p>If you want to select a geometric transformation from the XML xtrfs file associated with the moving volume, check the <strong>Self geometric transform</strong> option. The XML xtrfs file stores all geometric transformations calculated from previous coregistration of its associated volume with other volumes used as reference (i.e. target of the coregistration), which are identified by their space/transform ID number. These ID numbers are added to the <strong>Transformations</strong> combbox. The <strong>Transformations</strong> combbox remains empty if the moving volume does not have an associated XML xtrfs file. Information regarding the geometric transformation currently selected in the combobox is displayed in a box below: reference volume of the coregistration (<em>space/transform ID</em>, <em>name</em>, <em>size</em>, <em>spacing</em>, <em>center</em>) and parameters (<em>translations</em>, <em>rotations</em>, <em>zooms</em>, <em>shears</em>, <em>matrix</em> for linear transformation; <em>displacement field file</em> for non-linear transformation).</p>
+<p>Select PySisyphe volume(s) (.xvol), ROI(s) (.xroi), mesh(es) (.xmesh), tools or streamlines (.xtracts) to resample with the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widgets. These files must have the space/transform ID as the moving volume.</p>
 <p>Left-click <strong>Get Fixed Volume</strong> button to select a volume, search for its space/transformation ID, and select it from the <strong>Transformations</strong> combobox.</p>
 <p>If you want to create a geometric transformation, check <strong>Free geometric transform</strong>. You can then edit the resampling space directly (<em>size</em>, <em>spacing</em>), the rigid geometric transformation parameters (<em>translations</em> in mm and <em>rotations</em> in degrees), or provide a displacement field file for a non-linear transformation. You can also set the resampling space from a volume selected using the <strong>From volume</strong> button.</p>
 <p>Left-click <strong>Load transforms</strong> button to open an XML xtrfs file. You can also select a PySisyphe volume to open its associated XML xtrfs file.</p>

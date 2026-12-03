@@ -82,7 +82,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Mapping.html">Mapping menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Diffusion.html">Diffusion menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Window.html">Window menu</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html">PySiSyphe file extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html">PySisyphe file extensions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySiSyphe files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API/index.html">Core API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API2/index.html">Widgets &amp; dialogs API</a></li>
@@ -132,7 +132,7 @@
 <section id="mesh-item">
 <span id="mesh-section-mesh-item"></span><h2>Mesh item<a class="headerlink" href="#mesh-item" title="Link to this heading"></a></h2>
 <p>Mesh item widgets:</p>
-<dl class="simple">
+<dl>
 <dt><strong>Check box</strong></dt><dd><p>Some processes are performed on checked mesh(es) such as removing, export, duplicate, overlay, filtering, isotropic dilatation, isotropic shrinking, set operators, and features.</p>
 </dd>
 <dt><strong>Edit box</strong></dt><dd><p>To display and edit mesh name.</p>
@@ -144,6 +144,39 @@
 <dt><a class="reference internal" href="_images/palette.png"><img alt="palette" src="_images/palette.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a mesh color dialog and change the mesh color.</p>
 </dd>
 <dt><a class="reference internal" href="_images/meshsetting.png"><img alt="meshsetting" src="_images/meshsetting.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a mesh dialog to edit mesh properties (ambient factor, diffuse factor, specular factor, specular power, metallic factor, roughness factor, algorithm of rendering i.e. Flat/Gouraud/Phong/PBR, vertex visibility, edge visibility, point size, line width, vertex color, edge color, render point as sphere, render line as tube).</p>
+<p>Lighting &amp; Material properties:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Ambient factor</strong>: controls the intensity of non-directional background light applied uniformly across the mesh’s surface, preventing shadowed areas from appearing completely black.</p></li>
+<li><p><strong>Diffuse factor</strong>: determines the intensity of light scattered evenly across matte surfaces based on the angle of incoming light.</p></li>
+<li><p><strong>Specular factor</strong>: controls the brightness of glossy highlights reflected directly toward the camera.</p></li>
+<li><p><strong>Specular power</strong>: adjusts the sharpness and concentration of specular highlights. Higher values produce smaller, sharper reflections typical of polished surfaces, while lower values create broader, softer highlights.</p></li>
+<li><p><strong>Metallic factor</strong>: defines how closely the surface behaves like a metal (ranging from 0.0 for dielectric/non-metallic materials to 1.0 for pure metals). Used when the rendering algorithm is set to PBR.</p></li>
+<li><p><strong>Roughness factor</strong>: controls the microscopic smoothness of the surface (ranging from 0.0 for a mirror-like finish to 1.0 for a completely diffuse, matte finish). Used when the rendering algorithm is set to PBR.</p></li>
+</ul>
+</div></blockquote>
+<p>Rendering algorithm that specifies the shading model used to calculate surface lighting and color interpolation:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Flat</strong>: computes lighting once per polygon face, giving the mesh a faceted appearance.</p></li>
+<li><p><strong>Gouraud</strong>: calculates lighting at each vertex and interpolates colors smoothly across polygon faces.</p></li>
+<li><p><strong>Phong</strong>: interpolates surface normals across polygon faces and computes lighting per pixel for smoother specular highlights.</p></li>
+<li><p><strong>PBR</strong> (Physically Based Rendering): simulates realistic light interaction using physical material properties such as Metallic and Roughness.</p></li>
+</ul>
+</div></blockquote>
+<p>Wireframe, Edges &amp; Vertices properties:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Vertex visibility</strong>: toggles the display of individual mesh vertices (points).</p></li>
+<li><p><strong>Edge visibility</strong>: toggles the display of polygon mesh edges over the mesh’s surface.</p></li>
+<li><p><strong>Point size</strong>: sets the display diameter (in screen pixels) of rendered vertices.</p></li>
+<li><p><strong>Line width</strong>: sets the display thickness (in screen pixels) of rendered mesh edges and wireframe lines.</p></li>
+<li><p><strong>Vertex color</strong>: sets the color used to draw visible vertices.</p></li>
+<li><p><strong>Edge color</strong>: sets the color used to draw visible mesh edges.</p></li>
+<li><p><strong>Render points as spheres</strong>: renders vertices as shaded 3D spheres rather than flat 2D screen-space squares.</p></li>
+<li><p><strong>Render lines as tubes</strong>: renders mesh edges and lines as shaded 3D cylindrical tubes rather than flat 2D screen-space lines.</p></li>
+</ul>
+</div></blockquote>
 </dd>
 <dt><a class="reference internal" href="_images/rotate.png"><img alt="rotate" src="_images/rotate.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu for applying rigid geometric transformation to the mesh:</p>
 <ul class="simple">
@@ -170,7 +203,7 @@
 <dl class="simple">
 <dt><a class="reference internal" href="_images/open1.png"><img alt="open" src="_images/open1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show mesh selection dialog (PySisyphe mesh file, .xmesh), adds selected mesh(es) to the mesh list and displays them in the orthogonal view widget. <strong>This mesh must be in the same space as the reference volume displayed in the view widget i.e. same space ID</strong>.</p>
 </dd>
-<dt><a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to add outer surface mesh to the list and displays it in the orthogonal view widget. The isosurface algorithm used to generate mesh is specified in <a class="reference internal" href="#mesh-section-mesh-settings"><span class="std std-ref">Mesh settings</span></a> (<strong>Contour</strong>, <strong>Marching Cube</strong> or <strong>Flying Edge</strong>).</p>
+<dt><a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to add outer surface mesh to the list and displays it in the orthogonal view widget. The isosurface algorithm used to generate mesh is specified in <a class="reference internal" href="#mesh-section-mesh-settings"><span class="std std-ref">Mesh settings</span></a> (<strong>Contour</strong>, <strong>Marching Cube</strong> or <strong>Flying Edge</strong>). The generated mesh is postprocessed according to the filtering parameters in <a class="reference internal" href="#mesh-section-mesh-tools"><span class="std std-ref">Mesh tools</span></a>.</p>
 </dd>
 <dt><a class="reference internal" href="_images/sphere.png"><img alt="sphere" src="_images/sphere.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show a menu to add a sphere mesh to the list. Edit the sphere radius in mm (default 10 mm). Select menu <strong>Add sphere mesh</strong> to display it at the cursor position in the orthogonal view widget.</p>
 </dd>
@@ -196,9 +229,9 @@
 </dd>
 <dt><a class="reference internal" href="_images/overlay.png"><img alt="overlay" src="_images/overlay.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu of available volume(s) in the <a class="reference internal" href="PySisyphe_thumbnailbar.html#page-thumbnailbar"><span class="std std-ref">Thumbnail bar</span></a> (reference and overlays) to paint mesh surface with scalars and LUT of this volume.</p>
 </dd>
-<dt><a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a thresholding dialog box for selecting upper and lower thresholds used to generate an isosurface mesh (see <a class="reference internal" href="PySisyphe_widgets.html#page-widgets"><span class="std std-ref">widgets</span></a>). The isosurface calculation algorithm can be selected from <a class="reference internal" href="#mesh-section-mesh-tools"><span class="std std-ref">Mesh tools</span></a>.</p>
+<dt><a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a thresholding dialog box for selecting upper and lower thresholds used to generate an isosurface mesh (see <a class="reference internal" href="PySisyphe_widgets.html#page-widgets"><span class="std std-ref">widgets</span></a>). The isosurface calculation algorithm can be selected from <a class="reference internal" href="#mesh-section-mesh-tools"><span class="std std-ref">Mesh tools</span></a>. The generated mesh is postprocessed according to the filtering parameters in <a class="reference internal" href="#mesh-section-mesh-tools"><span class="std std-ref">Mesh tools</span></a>.</p>
 </dd>
-<dt><a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show a menu for selecting the ROI(s) to be converted to mesh(es). This menu displays available ROI(s) previously loaded in the ROI list dock, and “ROI from disk” to load ROI(s) from disk. New meshes are added to the mesh list dock.</p>
+<dt><a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show a menu for selecting the ROI(s) to be converted to mesh(es). This menu displays available ROI(s) previously loaded in the ROI list dock, and “ROI from disk” to load ROI(s) from disk. New meshes are added to the mesh list dock. The generated mesh is postprocessed according to the filtering parameters in <a class="reference internal" href="#mesh-section-mesh-tools"><span class="std std-ref">Mesh tools</span></a>.</p>
 </dd>
 <dt><a class="reference internal" href="_images/mesh2roi.png"><img alt="mesh2roi" src="_images/mesh2roi.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click for ROI conversion of the checked mesh(es).</p>
 </dd>
@@ -233,7 +266,7 @@
 <p>Settings used by mesh tools.</p>
 <ul class="simple">
 <li><dl class="simple">
-<dt><strong>Segmentation algorithm</strong> combobox</dt><dd><p>Algorithm used for automatic object/background segmentation:</p>
+<dt><strong>Segmentation algorithm</strong> combobox</dt><dd><p>Choose the algorithm used for outer surface segmentation:</p>
 <ul>
 <li><p><strong>mean</strong>, threshold is the mean value of the volume.</p></li>
 <li><p><strong>otsu</strong>, see <a class="reference external" href="https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1OtsuThresholdImageFilter.html">SimpleITK OtsuThresholdImageFilter class</a>.</p></li>
@@ -253,7 +286,7 @@
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Isosurface algorithm</strong> combobox</dt><dd><p>Algorithm used to generate isosurface:</p>
+<dt><strong>Isosurface algorithm</strong> combobox</dt><dd><p>Choose the algorithm used to generate isosurface:</p>
 <ul>
 <li><p><strong>contour</strong>, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkContourFilter.html">vtkContourFilter class</a>.</p></li>
 <li><p><strong>marching</strong>, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkMarchingCubes.html">vtkMarchingCubes class</a>.</p></li>
@@ -263,37 +296,42 @@
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Decimate</strong> checkbox</dt><dd><p>Reduce the number of triangles in the mesh. See <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkDecimatePro.html">vtkDecimatePro class</a>.</p>
+<dt><strong>Gaussian kernel sigma</strong></dt><dd><p>Standard deviation, in mm (default 2.0), of the gaussian kernel used to smooth the PySisyphe volume before isosurface processing. Set it to 0.0 to avoid this preprocessing. This setting is used by the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Fill holes</strong> checkbox</dt><dd><p>Identify and fill mesh holes of the mesh. See <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkFillHolesFilter.html">vtkFillHolesFilter class</a>.</p>
+<dt><strong>Decimate</strong> checkbox</dt><dd><p>Reduce the number of triangles in the mesh. See <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkDecimatePro.html">vtkDecimatePro class</a>. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Clean</strong> checkbox</dt><dd><p>Merge duplicate points, remove unused points and remove degenerate cells in the mesh. See <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkCleanPolyData.html">vtkCleanPolyData class</a>.</p>
+<dt><strong>Fill holes</strong> checkbox</dt><dd><p>Identify and fill mesh holes of the mesh. See <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkFillHolesFilter.html">vtkFillHolesFilter class</a>. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Smooth</strong> checkbox</dt><dd><p>Adjust mesh point positions to “smooth” the mesh, making the cells better shaped and the vertices more evenly distributed.</p>
+<dt><strong>Clean</strong> checkbox</dt><dd><p>Merge duplicate points, remove unused points and remove degenerate cells in the mesh. See <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkCleanPolyData.html">vtkCleanPolyData class</a>. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Decimate percent</strong> slidebar</dt><dd><p>Reduction ratio (between 0.0 and 1.0), ex. 0.2, -20% of triangles.</p>
+<dt><strong>Smooth</strong> checkbox</dt><dd><p>Adjust mesh point positions to “smooth” the mesh, making the cells better shaped and the vertices more evenly distributed. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Fill holes size</strong> editbox</dt><dd><p>Size threshold of the hole that can be filled, radius to the bounding circumsphere containing the hole (default 1000.0).</p>
+<dt><strong>Decimate percent</strong> slidebar</dt><dd><p>Reduction ratio (between 0.0 and 1.0), e.g. 0.2, -20% of triangles. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Smooth algorithm</strong> combobox</dt><dd><p>Choose mesh smoothing algorithm:</p>
+<dt><strong>Fill holes size</strong> editbox</dt><dd><p>Size threshold of the hole that can be filled, radius to the bounding circumsphere containing the hole (default 1000.0). This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Smooth algorithm</strong> combobox</dt><dd><p>Choose the mesh smoothing algorithm:</p>
 <ul>
 <li><p><strong>Sinc</strong> windowed sinc, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkWindowedSincPolyDataFilter.html">vtkWindowedSincPolyDataFilter class</a>.</p></li>
 <li><p><strong>Laplacian</strong>, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkSmoothPolyDataFilter.html">vtkSmoothPolyDataFilter class</a>.</p></li>
@@ -302,17 +340,22 @@
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Smooth iterations</strong> editbox</dt><dd><p>Determines the maximum number of smoothing iterations (between 10 and 20, default 10).</p>
+<dt><strong>Smooth iterations</strong> editbox</dt><dd><p>Determines the maximum number of smoothing iterations (default 20). This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Smooth relaxation factor</strong> editbox</dt><dd><p>Relaxation factor of the laplacian smoothing, lower values produce more smoothing. Small relaxation factors and large numbers of iterations are more stable than larger relaxation factors and smaller numbers of iterations (between 0.0 and 1.0, default 0.1).</p>
+<dt><strong>Smooth relaxation factor</strong> editbox</dt><dd><p>Relaxation factor of the laplacian smoothing, lower values produce more smoothing. Small relaxation factors and large numbers of iterations are more stable than larger relaxation factors and smaller numbers of iterations (between 0.0 and 1.0, default 0.01). This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Smooth pass band</strong> editbox</dt><dd><p>Pass band factor of the Sinc smoothing, lower values produce more smoothing (between 0.0 and 2.0, default 0.1).</p>
+<dt><strong>Smooth pass band</strong> editbox</dt><dd><p>Pass band factor of the Sinc smoothing, lower values produce more smoothing (between 0.0 and 1.0, default 0.01). This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Keep only largest isosurface</strong></dt><dd><p>Checking this option removes all isosurfaces except for the one with the largest volume. This setting is used by the following mesh creation tools: isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
 </dd>
 </dl>
 </li>
