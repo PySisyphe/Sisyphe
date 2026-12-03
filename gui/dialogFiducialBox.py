@@ -5,6 +5,9 @@ External packages/modules
     - PyQt5, Qt GUI, https://www.riverbankcomputing.com/software/pyqt/
 """
 
+from __future__ import annotations
+from typing import TYPE_CHECKING
+
 from sys import platform
 
 from PyQt5.QtCore import Qt
@@ -18,6 +21,9 @@ from PyQt5.QtWidgets import QApplication
 from Sisyphe.core.sisypheFiducialBox import SisypheFiducialBox
 from Sisyphe.widgets.basicWidgets import LabeledDoubleSpinBox
 from Sisyphe.widgets.sliceViewFiducialBoxWidget import IconBarSliceViewFiducialBoxWidget
+
+if TYPE_CHECKING:
+    from PyQt5.QtWidgets import QWidget
 
 __all__ = ['DialogFiducialBox']
 
@@ -55,7 +61,7 @@ class DialogFiducialBox(QDialog):
     """
 
     # noinspection unresolved-references
-    def __init__(self, fid=SisypheFiducialBox, parent=None):
+    def __init__(self, fid: SisypheFiducialBox, parent: QWidget | None = None) -> None:
 
         super().__init__(parent)
 
@@ -95,7 +101,9 @@ class DialogFiducialBox(QDialog):
         self._threshold.setDecimals(1)
         if isinstance(fid, SisypheFiducialBox):
             self._threshold.setValue(fid.getMaximumFiducialError())
-        else: self._threshold.setValue(0.8)
+        else:
+            # noinspection unreachable-code
+            self._threshold.setValue(0.8)
         self._threshold.setSuffix(' mm')
         self._threshold.setToolTip('Markers with a positional error greater than this threshold are\n'
                                    'removed after clicking the “Calc geometric transform” button.')
@@ -133,25 +141,26 @@ class DialogFiducialBox(QDialog):
 
     # Private method
 
-    def _calcTransform(self):
+    def _calcTransform(self) -> None:
         self._view.getFiducialBoxDict().setMaximumFiducialError(self._threshold.value())
         self._view.calcTransform()
         self._view.showErrorStatistics()
 
-    def _removeCurrentSliceMarkers(self):
+    def _removeCurrentSliceMarkers(self) -> None:
         self._view.removeCurrentSliceMarkers()
         self._calcTransform()
 
-    def _removeFrontPlateMarkers(self):
+    def _removeFrontPlateMarkers(self) -> None:
         self._view.removeFrontPlateMarkers()
         self._calcTransform()
 
     # Qt event
 
+    # noinspection unresolved-references
     def closeEvent(self, a0: QCloseEvent | None) -> None:
-        super().closeEvent(a0)
         # < Revision 10/03/2025
         # fix vtkWin32OpenGLRenderWindow error: wglMakeCurrent failed in MakeCurrent()
+        super().closeEvent(a0)
         if platform == 'win32':
             if self._view is not None:
                 self._view.finalize()

@@ -24,7 +24,6 @@ from psutil import disk_usage
 
 import itk
 import vtk
-# noinspection PyFinal
 from numpy.version import version as vnumpy
 from matplotlib import __version__ as vmplt
 from pydicom import __version__ as vpdcm
@@ -35,7 +34,6 @@ from dipy import __version__ as vdipy
 from radiomics import __version__ as vradiomics
 from pandas import __version__ as vpandas
 from skimage import __version__ as vski
-# noinspection PyFinal
 from scipy import __version__ as vscipy
 from nibabel._version import __version__ as vnb
 from nilearn import __version__ as vnl
@@ -63,11 +61,42 @@ from Sisyphe.version import __version__ as versionSisyphe
 __all__ = ['DialogSplash']
 
 """
+Function
+~~~~~~~~
+
+- detectPythonRuntimeEnvironment
+
 Class hierarchy
 ~~~~~~~~~~~~~~~
     
 - QDialog -> DialogSplash
 """
+
+# < Revision 24/11/2026
+# add detectPythonRuntimeEnvironment function
+def detectPythonRuntimeEnvironment() -> str:
+    """
+    Detect the Python runtime environment.
+
+    Returns
+    -------
+    str
+    """
+    import sysconfig
+    from pathlib import Path
+    path = sysconfig.get_config_var('prefix') or ''
+    if path == '': path = sysconfig.get_config_var('BINDIR')
+    p = Path(path).parts
+    if len(p) > 1: path = p[-2]
+    if hasattr(sys, '_MEIPASS'): r = 'frozen standalone execution'
+    elif path == 'PySisyphe': r = 'portable standalone execution'
+    elif 'PYCHARM_HOSTED' in environ or 'JETBRAINS_IDE' in environ: r = 'PyCharm IDE execution'
+    elif 'SPYDER_ARGS' in environ or 'JPY_PARENT_PID' in environ: r = 'Spyder IDE execution'
+    elif 'VSCODE_PID' in environ or environ.get('TERM_PROGRAM'): r = 'Visual Studio Code IDE execution'
+    elif sys.prefix != sys.base_prefix or hasattr(sys, 'real_prefix'): r = 'Virtual environment execution'
+    else: r = 'Standard system execution'
+    return r
+# Revision 24/11/2026 >
 
 
 class DialogSplash(QDialog):
@@ -213,9 +242,7 @@ class DialogSplash(QDialog):
             vmachine = ''
 
         vpython = '{}.{}.{}'.format(sys.version_info.major, sys.version_info.minor, sys.version_info.micro)
-        # noinspection PyUnresolvedReferences
         vitk = itk.Version.GetITKVersion()
-        # noinspection PyArgumentList
         vvtk = vtk.vtkVersion.GetVTKVersion()
         screen = QApplication.primaryScreen()
 
@@ -245,8 +272,11 @@ class DialogSplash(QDialog):
         # from vtkmodules import vtkRenderingOpenGL2
         # print(vtkRenderingOpenGL2)
         # Revision 14/12/2025 >
-        if hasattr(sys, '_MEIPASS'): eenv = 'stand-alone frozen execution'
-        else: eenv = 'venv execution'
+        # < Revision 24/11/2026
+        # if hasattr(sys, '_MEIPASS'): eenv = 'stand-alone frozen execution'
+        # else: eenv = 'venv execution'
+        eenv = detectPythonRuntimeEnvironment()
+        # Revision 24/11/2026 >
         # < Revision 24/07/2025
         inter.hide()
         # Revision 24/07/2025 >
@@ -312,7 +342,6 @@ class DialogSplash(QDialog):
                                                          diskusage[0] / (1024 ** 3),
                                                          diskfree))
         self._message = QLabel(parent=self)
-        # noinspection PyUnresolvedReferences
         self._message.setAlignment(Qt.AlignCenter)
         self._message.setFixedWidth(1000)
         self._message.setText('Starting PySisyphe...')
@@ -320,18 +349,15 @@ class DialogSplash(QDialog):
         self._progress.setMinimum(0)
         self._progress.setMaximum(10)
         self._progress.setValue(0)
-        # noinspection PyUnresolvedReferences
         self._progress.setAlignment(Qt.AlignCenter)
         self._exit = QPushButton('Close', parent=self)
         self._exit.setFixedWidth(100)
         self._exit.setAutoDefault(True)
         self._exit.setDefault(True)
-        # noinspection PyUnresolvedReferences
         self._exit.clicked.connect(self._close)
 
         layout = QHBoxLayout()
         layout.setContentsMargins(0, 0, 0, 0)
-        # noinspection PyUnresolvedReferences
         layout.setAlignment(Qt.AlignCenter)
         layout.addWidget(self._pixmap)
         self._layout.addLayout(layout)
@@ -339,7 +365,6 @@ class DialogSplash(QDialog):
         layout = QHBoxLayout()
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(5)
-        # noinspection PyUnresolvedReferences
         layout.setAlignment(Qt.AlignCenter)
 
         dpi = QApplication.primaryScreen().logicalDotsPerInch()
@@ -459,7 +484,6 @@ class DialogSplash(QDialog):
         layout = QHBoxLayout()
         layout.setContentsMargins(40, 0, 40, 0)
         layout.setSpacing(5)
-        # noinspection PyUnresolvedReferences
         layout.setAlignment(Qt.AlignLeft)
         layout.addWidget(self._info)
         self._layout.addLayout(layout)
@@ -467,7 +491,6 @@ class DialogSplash(QDialog):
         layout = QHBoxLayout()
         layout.setContentsMargins(0, 10, 0, 0)
         layout.setSpacing(5)
-        # noinspection PyUnresolvedReferences
         layout.setAlignment(Qt.AlignCenter)
         layout.addWidget(self._message)
         self._layout.addLayout(layout)
@@ -475,7 +498,6 @@ class DialogSplash(QDialog):
         layout = QHBoxLayout()
         layout.setContentsMargins(60, 0, 60, 10)
         layout.setSpacing(5)
-        # noinspection PyUnresolvedReferences
         layout.setAlignment(Qt.AlignCenter)
         layout.addWidget(self._progress)
         self._layout.addLayout(layout)

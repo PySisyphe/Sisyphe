@@ -61,6 +61,7 @@ class DialogMeshProperties(QDialog):
     _previousproperties     vtkProperty, copy of properties before edition
     """
 
+    # noinspection unresolved-references
     def __init__(self, parent=None, properties=None):
         super().__init__(parent)
 

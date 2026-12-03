@@ -134,7 +134,7 @@ class WindowSisyphe(QMainWindow):
 
     QMainWindow ->   WindowSisyphe
 
-    Last revision: 25/10/2026
+    Last revision: 03/12/2026
     """
 
     # Class constants
@@ -2181,7 +2181,9 @@ class WindowSisyphe(QMainWindow):
                 if platform == 'win32':
                     subprocess.Popen('explorer "{}"'.format(folder))
                 elif platform == 'darwin' or platform == 'linux':
-                    folder = '~' + folder
+                    # < Revision 22/11/2026
+                    # folder = '~' + folder
+                    # Revision 22/11/2026 >
                     subprocess.call(["open", folder])
             # Revision 17/06/2025 >
 
@@ -5840,6 +5842,7 @@ class WindowSisyphe(QMainWindow):
 
     # Registration methods called from main menu
 
+    # noinspection unresolved-references
     def frameDetection(self, filename: str | SisypheVolume = '') -> None:
         v = None
         if isinstance(filename, SisypheVolume):
@@ -5870,6 +5873,12 @@ class WindowSisyphe(QMainWindow):
             # < Revision 27/09/2026
             settings = SisypheFunctionsSettings()
             threshold = settings.getFieldValue('FrameDetection', 'Threshold')
+            # < Revision 03/12/2026
+            weighted = settings.getFieldValue('FrameDetection', 'Centroid')
+            if weighted is None: fid.useWeightedCentroid(True)
+            elif weighted[0] == 'Binary': fid.useWeightedCentroid(False)
+            else: fid.useWeightedCentroid(True)
+            # Revision 03/12/2026 >
             fid.setMaximumFiducialError(threshold)
             # Revision 27/09/2026 >
             filename = v.getFilename()
@@ -5899,9 +5908,14 @@ class WindowSisyphe(QMainWindow):
                 fid.ProgressTextChanged.connect(wait.setInformationText)
                 fid.ProgressRangeChanged.connect(wait.setProgressRange)
                 fid.ProgressValueChanged.connect(wait.setCurrentProgressValue)
+                # < Revision 02/12/2026
+                fid.ProgressVisibility.connect(wait.progressVisibilityOn)
+                # Revision 02/12/2026 >
                 wait.open()
                 wait.setInformationText('Geometric transformation calculation...')
-                wait.setProgressVisibility(True)
+                # < Revision 02/12/2026
+                # wait.setProgressVisibility(True)
+                # Revision 02/12/2026 >
                 if fid.markersSearch(v):
                     fid.ProgressTextChanged.disconnect(wait.setInformationText)
                     fid.ProgressRangeChanged.disconnect(wait.setProgressRange)
@@ -5922,6 +5936,9 @@ class WindowSisyphe(QMainWindow):
                     return
             from Sisyphe.gui.dialogFiducialBox import DialogFiducialBox
             self._dialog = DialogFiducialBox(fid)
+            # < Revision 23/11/2026
+            self._dialog.setAttribute(Qt.WA_DeleteOnClose)
+            # Revision 23/11/2026 >
             if platform == 'win32': __main__.updateWindowTitleBarColor(self._dialog)
             if platform == 'darwin':
                 # < Revision 29/08/2025
@@ -5931,10 +5948,10 @@ class WindowSisyphe(QMainWindow):
                 self._menubar.setEnabled(False)
                 self.repaint()
                 self._dialog.setEnabled(True)
-                # noinspection PyUnresolvedReferences,PyTypeChecker
-                self._dialog.setAttribute(Qt.WA_DeleteOnClose)
-                # noinspection PyUnresolvedReferences,PyTypeChecker
                 self._dialog.setWindowFlag(Qt.WindowStaysOnTopHint)
+                # < Revision 23/11/2026
+                # self._dialog.setAttribute(Qt.WA_DeleteOnClose)
+                # Revision 23/11/2026 >
                 self._dialog.finished.connect(lambda: self.setEnabled(True))
                 self._dialog.finished.connect(lambda: self._menubar.setEnabled(True))
                 self._dialog.finished.connect(lambda: self._dialog.close())
@@ -6325,8 +6342,12 @@ class WindowSisyphe(QMainWindow):
         # Revision 16/04/2025 >
         if platform == 'win32': __main__.updateWindowTitleBarColor(self._dialog)
         w = self._dialog.getMovingSelectionWidget()
-        w[0].setToolbarThumbnail(self._thumbnail)
-        w[1].setToolbarThumbnail(self._thumbnail)
+        # < Revision 01/12/2026
+        # w[0].setToolbarThumbnail(self._thumbnail)
+        # w[1].setToolbarThumbnail(self._thumbnail)
+        for i in range(len(w)):
+            w[i].setToolbarThumbnail(self._thumbnail)
+        # Revision 01/12/2026 >
         try:
             # < Revision 12/10/2025
             self._tabHelp.setPage('PySisyphe_Registration.html', 'menu-section-resample')

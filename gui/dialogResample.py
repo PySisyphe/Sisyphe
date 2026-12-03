@@ -16,11 +16,13 @@ from os.path import join
 from os.path import dirname
 from os.path import basename
 from os.path import abspath
+from os.path import splitext
 
 from PyQt5.QtCore import Qt
 from PyQt5.QtWidgets import QLabel
 from PyQt5.QtWidgets import QSpinBox
 from PyQt5.QtWidgets import QDoubleSpinBox
+from PyQt5.QtWidgets import QTabWidget
 from PyQt5.QtWidgets import QDialog
 from PyQt5.QtWidgets import QRadioButton
 from PyQt5.QtWidgets import QVBoxLayout
@@ -44,6 +46,7 @@ from SimpleITK import sitkLanczosWindowedSinc
 from SimpleITK import sitkBlackmanWindowedSinc
 from SimpleITK import sitkNearestNeighbor
 
+from Sisyphe.core.sisypheConstants import addPrefixSuffixToFilename
 from Sisyphe.core.sisypheVolume import SisypheVolume
 from Sisyphe.core.sisypheTransform import SisypheTransform
 from Sisyphe.core.sisypheTransform import SisypheTransforms
@@ -97,8 +100,9 @@ class DialogResample(QDialog):
     _settings       FunctionSettingsWidget
     _list           QComboBox, list of geometric transformations
     _trfpreview     QTextEdit
-    _trf            SisypheTransform
-    _trfs           SisypheTransforms
+    _strf           SisypheTransform, self trf
+    _ftrf           SisypheTransform, free trf
+    _trfs           SisypheTransforms, trf list of moving volume
     """
 
     # noinspection unresolved-references
@@ -134,14 +138,47 @@ class DialogResample(QDialog):
         self._moving.FieldCleared.connect(self._updateMoving)
         self._layout.addWidget(self._moving)
 
+        # < Revision 01/12/2026
+        self._tab = QTabWidget()
+        # Revision 01/12/2026 >
+
         # < Revision 10/04/2026
         self._apply = FilesSelectionWidget()
         self._apply.setTextLabel('Additional moving volume(s)')
         self._apply.filterSisypheVolume()
         self._apply.setCurrentVolumeButtonVisibility(True)
         self._apply.setEnabled(False)
-        self._layout.addWidget(self._apply)
+        # self._layout.addWidget(self._apply)
+        self._tab.addTab(self._apply, 'Volume(s)')
         # Revision 10/04/2026 >
+
+        # < Revision 01/12/2026
+        self._rois = FilesSelectionWidget()
+        self._rois.setTextLabel('ROI(s) to resmaple')
+        self._rois.filterSisypheROI()
+        self._rois.setCurrentVolumeButtonVisibility(True)
+        self._rois.setEnabled(False)
+        self._tab.addTab(self._rois, 'ROI(s)')
+        self._meshes = FilesSelectionWidget()
+        self._meshes.setTextLabel('Mesh(es) to resample')
+        self._meshes.filterSisypheMesh()
+        self._meshes.setCurrentVolumeButtonVisibility(True)
+        self._meshes.setEnabled(False)
+        self._tab.addTab(self._meshes, 'Mesh(es)')
+        self._tools = FilesSelectionWidget()
+        self._tools.setTextLabel('Tool(s) to resample')
+        self._tools.filterSisypheTools()
+        self._tools.setCurrentVolumeButtonVisibility(True)
+        self._tools.setEnabled(False)
+        self._tab.addTab(self._tools, 'Tool(s)')
+        self._sls = FilesSelectionWidget()
+        self._sls.setTextLabel('Streamlines to resample')
+        self._sls.filterSisypheStreamlines()
+        self._sls.setCurrentVolumeButtonVisibility(True)
+        self._sls.setEnabled(False)
+        self._tab.addTab(self._sls, 'Streamlines')
+        self._layout.addWidget(self._tab)
+        # Revision 01/12/2026 >
 
         self._selftrf = QRadioButton('Self geometric transform')
         self._selftrf.setChecked(True)
@@ -464,10 +501,32 @@ class DialogResample(QDialog):
                     self._apply.setEnabled(True)
                     self._apply.filterSameFOV(v.getFieldOfView(1))
                     # Revision 10/04/2026 >
+                    # < Revision 01/12/2026
+                    self._rois.clearall()
+                    self._rois.setEnabled(True)
+                    self._rois.filterSameID(v.getID())
+                    self._meshes.clearall()
+                    self._meshes.setEnabled(True)
+                    self._meshes.filterSameID(v.getID())
+                    self._tools.clearall()
+                    self._tools.setEnabled(True)
+                    self._tools.filterSameID(v.getID())
+                    self._sls.clearall()
+                    self._sls.setEnabled(True)
+                    self._sls.filterSameID(v.getID())
+                    # Revision 01/12/2026 >
         else:
             # < Revision 10/04/2026
             self._apply.clearall()
             self._apply.setEnabled(False)
+            self._rois.clearall()
+            self._rois.setEnabled(False)
+            self._meshes.clearall()
+            self._meshes.setEnabled(False)
+            self._tools.clearall()
+            self._tools.setEnabled(False)
+            self._sls.clearall()
+            self._sls.setEnabled(False)
             # Revision 10/04/2026 >
         v = not self._moving.isEmpty()
         self._list.setEnabled(v)
@@ -816,7 +875,7 @@ class DialogResample(QDialog):
     # Revision 12/11/2026 >
 
     def getMovingSelectionWidget(self):
-        return [self._moving, self._apply]
+        return [self._moving, self._apply, self._rois, self._meshes, self._tools, self._sls]
 
     def getMoving(self):
         if not self._moving.isEmpty():
@@ -851,13 +910,24 @@ class DialogResample(QDialog):
             suffix = self._settings.getParameterValue('Suffix')
             wait = DialogWait(title='Resample')
             wait.open()
+            # < Revision 01/12/2026
+            nbr = (self._apply.filenamesCount() +
+                   self._rois.filenamesCount() +
+                   self._meshes.filenamesCount() +
+                   self._tools.filenamesCount() +
+                   self._sls.filenamesCount() + 1)
             if self._apply.filenamesCount() > 0:
                 filenames = self._apply.getFilenames()
                 filenames.append(self._moving.getFilename())
-                wait.setProgressRange(0, self._apply.filenamesCount() + 1)
+                # wait.setProgressRange(0, self._apply.filenamesCount() + 1)
+                # wait.setCurrentProgressValue(0)
+                # wait.progressVisibilityOn()
+            else: filenames = [self._moving.getFilename()]
+            if nbr > 1:
+                wait.setProgressRange(0, nbr)
                 wait.setCurrentProgressValue(0)
                 wait.progressVisibilityOn()
-            else: filenames = [self._moving.getFilename()]
+            # Revision 01/12/2026 >
             for filename in filenames:
                 if exists(filename):
                     v = SisypheVolume()
@@ -867,12 +937,112 @@ class DialogResample(QDialog):
                     wait.setInformationText('Resample {} ...'.format(v.getBasename()))
                     try: f.execute(fixed=None, save=True, dialog=dialog, prefix=prefix, suffix=suffix, wait=None)
                     except Exception:
-                        wait.hide()
+                        wait.close()
                         messageBox(self,
                                    title=self.windowTitle(),
                                    text='{} resampling failed.'.format(v.getBasename()))
-                        wait.show()
+                        return
                     wait.incCurrentProgressValue()
+            # < Revision 01/12/2026
+            if self._rois.filenamesCount() > 0:
+                from Sisyphe.core.sisypheROI import SisypheROI
+                filenames = self._rois.getFilenames()
+                for filename in filenames:
+                    if exists(filename):
+                        v = SisypheROI()
+                        v.load(filename)
+                        f.setMovingROI(v)
+                        f.setTransform(trf)
+                        wait.setInformationText('Resample {} ...'.format(basename(v.getFilename())))
+                        try: f.resampleROI(save=True, dialog=dialog, prefix=prefix, suffix=suffix, wait=None)
+                        except Exception:
+                            wait.close()
+                            messageBox(self,
+                                       title=self.windowTitle(),
+                                       text='{} resampling failed.'.format(basename(v.getFilename())))
+                            return
+                        wait.incCurrentProgressValue()
+            if self._meshes.filenamesCount() > 0:
+                from Sisyphe.core.sisypheMesh import SisypheMesh
+                filenames = self._meshes.getFilenames()
+                for filename in filenames:
+                    if exists(filename):
+                        v = SisypheMesh()
+                        v.load(filename)
+                        f.setMovingMesh(v)
+                        f.setTransform(trf)
+                        wait.setInformationText('Resample {} ...'.format(basename(v.getFilename())))
+                        try: f.resampleMesh(save=True, dialog=dialog, prefix=prefix, suffix=suffix, wait=None)
+                        except Exception:
+                            wait.close()
+                            messageBox(self,
+                                       title=self.windowTitle(),
+                                       text='{} resampling failed.'.format(basename(v.getFilename())))
+                            return
+                        wait.incCurrentProgressValue()
+            if self._tools.filenamesCount() > 0:
+                from Sisyphe.core.sisypheTools import HandleWidget
+                from Sisyphe.core.sisypheTools import LineWidget
+                from Sisyphe.core.sisypheTools import ToolWidgetCollection
+                filenames = self._tools.getFilenames()
+                for filename in filenames:
+                    if exists(filename):
+                        ext = splitext(filename)[1]
+                        if ext in (HandleWidget.getFileExt(), LineWidget.getFileExt()):
+                            tool = HandleWidget('')
+                            tool.load(filename)
+                            f.setMovingTool(tool)
+                            f.setTransform(trf)
+                            wait.setInformationText('Resample {} ...'.format(basename(filename)))
+                            try: resampled = f.resampleTool(save=False, dialog=dialog, prefix=prefix, suffix=suffix, wait=None)
+                            except Exception:
+                                wait.close()
+                                messageBox(self,
+                                           title=self.windowTitle(),
+                                           text='{} resampling failed.'.format(tool.getName()))
+                                return
+                            filename = addPrefixSuffixToFilename(filename, prefix, suffix)
+                            # noinspection unresolved-references
+                            resampled.saveAs(filename)
+                        elif ext == ToolWidgetCollection.getFileExt():
+                            tools = ToolWidgetCollection()
+                            resampled = ToolWidgetCollection()
+                            tools.load(filename)
+                            for tool in tools:
+                                f.setMovingTool(tool)
+                                f.setTransform(trf)
+                                wait.setInformationText('Resample {} {} ...'.format(basename(filename), tool.getName()))
+                                try: r = f.resampleTool(save=False, dialog=dialog, prefix=prefix, suffix=suffix, wait=None)
+                                except Exception:
+                                    wait.close()
+                                    messageBox(self,
+                                               title=self.windowTitle(),
+                                               text='{} {} resampling failed.'.format(basename(filename), tool.getName()))
+                                    return
+                                resampled.append(r)
+                            filename = addPrefixSuffixToFilename(filename, prefix, suffix)
+                            resampled.setReferenceID(trf.getID())
+                            # noinspection unresolved-references
+                            resampled.saveAs(filename)
+            if self._sls.filenamesCount() > 0:
+                from Sisyphe.core.sisypheTracts import SisypheStreamlines
+                filenames = self._sls.getFilenames()
+                for filename in filenames:
+                    if exists(filename):
+                        v = SisypheStreamlines()
+                        v.load(filename)
+                        f.setMovingStreamlines(v)
+                        f.setTransform(trf)
+                        wait.setInformationText('Resample {} ...'.format(basename(v.getFilename())))
+                        try: f.resampleStreamlines(save=True, dialog=dialog, prefix=prefix, suffix=suffix, wait=None)
+                        except Exception:
+                            wait.close()
+                            messageBox(self,
+                                       title=self.windowTitle(),
+                                       text='{} resampling failed.'.format(basename(v.getFilename())))
+                            return
+                        wait.incCurrentProgressValue()
+            # Revision 01/12/2026 >
             wait.close()
             """       
             Exit  
