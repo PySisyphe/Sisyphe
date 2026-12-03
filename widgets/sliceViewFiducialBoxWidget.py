@@ -19,7 +19,6 @@ from PyQt5.QtWidgets import QWidget
 from PyQt5.QtWidgets import QMenu
 
 from Sisyphe.core.sisypheSettings import SisypheSettings
-# noinspection PyCompatibility
 from Sisyphe.gui.dialogWait import DialogWait
 from Sisyphe.gui.dialogGenericResults import DialogGenericResults
 from Sisyphe.core.sisypheFiducialBox import SisypheFiducialBox
@@ -351,15 +350,13 @@ class IconBarSliceViewFiducialBoxWidget(IconBarWidget):
     Last revision: 1/10/2025
     """
 
+    # noinspection unresolved-references
     def __init__(self, fid: SisypheFiducialBox, parent: QWidget | None = None) -> None:
         super().__init__(parent)
 
         self._markermenu = QMenu()
-        # noinspection PyUnresolvedReferences
         self._markermenu.setWindowFlag(Qt.NoDropShadowWindowHint, True)
-        # noinspection PyUnresolvedReferences
         self._markermenu.setWindowFlag(Qt.FramelessWindowHint, True)
-        # noinspection PyUnresolvedReferences
         self._markermenu.setAttribute(Qt.WA_TranslucentBackground, True)
 
         if isinstance(fid, SisypheFiducialBox):
@@ -495,6 +492,5 @@ class IconBarSliceViewFiducialBoxWidget(IconBarWidget):
         p = w.cursor().pos()
         p = w.mapFromGlobal(p)
         p.setY(w.height() - p.y() - 1)
-        # noinspection PyArgumentList
         interactor.SetEventInformation(p.x(), p.y())
         interactor.MouseMoveEvent()

@@ -1546,7 +1546,6 @@ class ItemToolAttributesWidget(ItemAttributesWidget):
             r, g, b = self._color.getFloatColor()
             w = self._dialogprop.getSettingsWidget().getParameterWidget('Color')
             if w is not None:
-                # noinspection PyUnresolvedReferences
                 w.setFloatColor(r, g, b, signal=False)
             self._item.setColor((r, g, b))
             # < Revision 29/07/2026
@@ -1563,7 +1562,6 @@ class ItemToolAttributesWidget(ItemAttributesWidget):
             self._item.setOpacity(v)
             w = self._dialogprop.getSettingsWidget().getParameterWidget('Opacity')
             if w is not None:
-                # noinspection PyUnresolvedReferences
                 w.setValue(v)
             # < Revision 29/07/2026
             # self.setToolTip(str(self._item))
@@ -2336,12 +2334,18 @@ class ItemToolAttributesWidget(ItemAttributesWidget):
             elif isinstance(self._item, LineWidget):
                 view = self._views.getOrthogonalSliceTrajectoryViewWidget().getFirstSliceViewWidget()
                 if view is not None:
-                    # noinspection PyUnresolvedReferences
                     txt = 'Tool {} alignment'.format(self.getTool().getName())
                     # noinspection PyProtectedMember
                     for action in view._menuAlignGroup.actions():
                         if action.text() == txt:
                             action.trigger()
+                    # < Revision 01/12//2026
+                    view = self._views.getVolumeView()
+                    if view is not None:
+                        p = self._item.getPosition2()
+                        view.setCursorWorldPosition(p[0], p[1], p[2])
+                        self._views.updateRender()
+                    # Revision 01/12//2026 >
             # Revision 02/06/2026 >
 
     # < Revision 29/07/2026
@@ -2976,7 +2980,9 @@ class ListAttributesWidget(QWidget):
 
     def setViewCollection(self, views: IconBarViewWidgetCollection) -> None:
         if isinstance(views, IconBarViewWidgetCollection): self._views = views
-        else: self._views = None
+        else:
+            # noinspection unreachable-code
+            self._views = None
 
     def getViewCollection(self) -> IconBarViewWidgetCollection:
         return self._views
@@ -3424,7 +3430,9 @@ class ListROIAttributesWidget(ListAttributesWidget):
     def setViewCollection(self, views: IconBarViewWidgetCollection) -> None:
         super().setViewCollection(views)
         if isinstance(views, IconBarViewWidgetCollection): self._collection = views.getROICollection()
-        else: self._collection = None
+        else:
+            # noinspection unreachable-code
+            self._collection = None
 
     # noinspection unresolved-references
     def new(self, name: str = '') -> None:
@@ -3992,7 +4000,6 @@ class ListROIAttributesWidget(ListAttributesWidget):
                 wait.close()
                 main = self._getMainWindow()
                 if main is not None:
-                    # noinspection PyArgumentList
                     main.open(filenames)
             else: messageBox(self, 'Distance map from ROI(s)', 'No ROI checked.')
             mainwindow = self._getMainWindow()
@@ -4144,7 +4151,7 @@ class ListMeshAttributesWidget(ListAttributesWidget):
 
     QWidget -> ListAttributesWidget -> ListMeshAttributesWidget
 
-    Last revision: 05/10/2026
+    Last revision: 03/12/2026
     """
 
     # Special method
@@ -4382,18 +4389,15 @@ class ListMeshAttributesWidget(ListAttributesWidget):
             if len(rois) > 0:
                 for roi in rois:
                     action = QAction(roi.getName())
-                    # noinspection PyUnresolvedReferences
                     action.triggered.connect(lambda _, param=roi: self.addRoi([param]))
                     self._popupRoi.addAction(action)
                     self._ractions.append(action)
                 action = QAction('Add all ROI(s)')
-                # noinspection PyUnresolvedReferences
                 action.triggered.connect(lambda _, param=rois: self.addRoi(param.getList()))
                 self._popupRoi.addAction(action)
                 self._ractions.append(action)
                 self._popupRoi.addSeparator()
         action = QAction('Add ROI(s) from disk')
-        # noinspection PyUnresolvedReferences
         action.triggered.connect(lambda _: self.addRoi([]))
         self._popupRoi.addAction(action)
         self._ractions.append(action)
@@ -4408,7 +4412,6 @@ class ListMeshAttributesWidget(ListAttributesWidget):
         view = self._views.getOrthogonalSliceTrajectoryViewWidget()
         if view is not None:
             action = QAction(view.getVolume().getName())
-            # noinspection PyUnresolvedReferences
             action.triggered.connect(lambda dummy, v=view.getVolume(): self.addOverlay(v))
             self._popupOverlay.addAction(action)
             self._oactions.append(action)
@@ -4418,13 +4421,11 @@ class ListMeshAttributesWidget(ListAttributesWidget):
                 for i in range(n):
                     ovl = view.getOverlayFromIndex(i)
                     action = QAction(ovl.getName())
-                    # noinspection PyUnresolvedReferences
                     action.triggered.connect(lambda dummy, v=ovl: self.addOverlay(v))
                     self._popupOverlay.addAction(action)
                     self._oactions.append(action)
             self._popupOverlay.addSeparator()
         action = QAction('Add overlay from disk')
-        # noinspection PyUnresolvedReferences
         action.triggered.connect(lambda dummy, v='': self.addOverlay(v))
         self._popupOverlay.addAction(action)
         self._oactions.append(action)
@@ -4516,7 +4517,9 @@ class ListMeshAttributesWidget(ListAttributesWidget):
     def setViewCollection(self, views: IconBarViewWidgetCollection) -> None:
         super().setViewCollection(views)
         if isinstance(views, IconBarViewWidgetCollection): self._collection = views.getMeshCollection()
-        else: self._collection = None
+        else:
+            # noinspection unreachable-code
+            self._collection = None
 
     # noinspection unresolved-references
     def add(self, mesh: SisypheMesh) -> ItemMeshAttributesWidget | None:
@@ -4596,14 +4599,24 @@ class ListMeshAttributesWidget(ListAttributesWidget):
                             if smooth is None: smooth = ''
                             if smooth == 'Sinc': factor = settings.getParameterValue('SmoothPassBand')
                             else: factor = settings.getParameterValue('SmoothRelaxationFactor')
-                            if factor is None: factor = 0.1
+                            if factor is None: factor = 0.01
                             niter = settings.getParameterValue('SmoothIterations')
-                            if niter is None: niter = 10
+                            if niter is None: niter = 20
                             algo = settings.getParameterValue('IsosurfaceAlgorithm')[0]
                             if algo is None: algo = 'contour'
                             seg = settings.getParameterValue('SegmentationAlgorithm')[0]
                             if seg is None: seg = 'otsu'
-                            mesh.createOuterSurface(vol, seg, fill, decimate, clean, smooth, niter, factor, algo)
+                            # < Revision 03/12/2026
+                            sigma = settings.getParameterValue('Sigma')
+                            if sigma is None: sigma = 0.0
+                            # Revision 03/12/2026 >
+                            # < Revision 01/12/2026
+                            algo = algo.split(' ')[0].lower()
+                            largest = settings.getParameterValue('Largest')
+                            if largest is None: largest = True
+                            # mesh.createOuterSurface(vol, seg, fill, decimate, clean, smooth, niter, factor, algo)
+                            mesh.createOuterSurface(vol, seg, sigma, fill, decimate, clean, smooth, niter, factor, algo, largest)
+                            # Revision 01/12/2026 >
                         else: mesh.createOuterSurface(vol)
                         self.add(mesh)
                         self._logger.info('Add outer surface Mesh {}'.format(mesh.getName()))
@@ -4660,7 +4673,17 @@ class ListMeshAttributesWidget(ListAttributesWidget):
                                 if niter is None: niter = 10
                                 algo = settings.getParameterValue('IsosurfaceAlgorithm')[0]
                                 if algo is None: algo = 'contour'
-                                mesh.createIsosurface(vol, value, fill, decimate, clean, smooth, niter, factor, algo)
+                                # < Revision 03/12/2026
+                                sigma = settings.getParameterValue('Sigma')
+                                if sigma is None: sigma = 0.0
+                                # Revision 03/12/2026 >
+                                # < Revision 01/12/2026
+                                algo = algo.split(' ')[0].lower()
+                                largest = settings.getParameterValue('Largest')
+                                if largest is None: largest = True
+                                # mesh.createIsosurface(vol, value, fill, decimate, clean, smooth, niter, factor, algo)
+                                mesh.createIsosurface(vol, value, sigma, fill, decimate, clean, smooth, niter, factor, algo, largest)
+                                # Revision 01/12/2026 >
                             else: mesh.createIsosurface(vol, value)
                             self.add(mesh)
                             self._logger.info('Add isosurface {} Mesh {}'.format(value, mesh.getName()))
@@ -4679,6 +4702,7 @@ class ListMeshAttributesWidget(ListAttributesWidget):
                 title = 'Mesh(es) from ROI(s)'
                 if self.count() < self.getMaxCount():
                     vol = self._views.getVolume()
+                    # noinspection type-hints
                     if isinstance(rois, (list, tuple)):
                         if len(rois) == 0:
                             # from disk
@@ -4742,7 +4766,17 @@ class ListMeshAttributesWidget(ListAttributesWidget):
                                             if niter is None: niter = 10
                                             algo = settings.getParameterValue('IsosurfaceAlgorithm')[0]
                                             if algo is None: algo = 'contour'
-                                            mesh.createFromROI(roi, fill, decimate, clean, smooth, niter, factor, algo)
+                                            # < Revision 03/12/2026
+                                            sigma = settings.getParameterValue('Sigma')
+                                            if sigma is None: sigma = 0.0
+                                            # Revision 03/12/2026 >
+                                            # < Revision 01/12/2026
+                                            algo = algo.split(' ')[0].lower()
+                                            largest = settings.getParameterValue('Largest')
+                                            if largest is None: largest = True
+                                            # mesh.createFromROI(roi, fill, decimate, clean, smooth, niter, factor, algo)
+                                            mesh.createFromROI(roi, sigma, fill, decimate, clean, smooth, niter, factor, algo, largest)
+                                            # Revision 01/12/2026 >
                                         else: mesh.createFromROI(roi)
                                         self.add(mesh)
                                         self._logger.info('Add Mesh {} from ROI {}'.format(mesh.getName(), roi.getFilename()))
@@ -4923,7 +4957,6 @@ class ListMeshAttributesWidget(ListAttributesWidget):
                                                                         feature=self._feature.currentText().lower(),
                                                                         wait=wait)
                                     mesh2.setName(vol.getName() + ' ' + mesh.getName())
-                                    # noinspection PyTypeChecker
                                     mesh2.setFilename(join(mesh.getDirname(), mesh2.getName() + mesh2.getFileExt()))
                                     widget = self.add(mesh2)
                                     self._logger.info('Add overlay Mesh {}'.format(mesh2.getName()))
@@ -5541,7 +5574,7 @@ class ListToolAttributesWidget(ListAttributesWidget):
 
     QWidget -> ListAttributesWidget -> ListToolAttributesWidget
 
-    Last revision: 14/10/2026
+    Last revision: 02/12/2026
     """
 
     # Special method
@@ -5734,6 +5767,30 @@ class ListToolAttributesWidget(ListAttributesWidget):
                             elif isinstance(itool, LineWidget):
                                 self._views.getVolumeView().moveTool(itool, target=r['target'], entry=r['entry'])
 
+    # < Revision 02/12/2026
+    # add _loackAll method
+    # noinspection unresolved-references
+    def _loackAll(self):
+        if self.isEnabled():
+            if self.hasViewCollection():
+                if len(self._collection) > 0:
+                    i: cython.int
+                    for i in range(0, self._list.count()):
+                        widget = self._list.itemWidget(self._list.item(i))
+                        widget.setLock(True)
+    # Revision 02/12/2026 >
+
+    # < Revision 02/12/2026
+    # add _defaultOrientation method
+    # noinspection unresolved-references
+    def _defaultOrientation(self):
+        if self.hasViewCollection():
+            view1 = self._views.getOrthogonalSliceTrajectoryViewWidget()
+            if view1:
+                view2 = view1.getFirstSliceViewWidget()
+                if view2: view2.setTrajectoryToDefault(signal=True)
+    # Revision 02/12/2026 >
+
     # Public methods
 
     def setIconSize(self, size: int = ListAttributesWidget._VSIZE) -> None:
@@ -5814,13 +5871,19 @@ class ListToolAttributesWidget(ListAttributesWidget):
                 view[1, 0].InteractiveClicked.connect(self._synchroniseInteractiveClicked)
                 view[1, 1].InteractiveClicked.connect(self._synchroniseInteractiveClicked)
             # Revision 14/10/2026 >
-        else: self._collection = None
+        else:
+            # noinspection unreachable-code
+            self._collection = None
 
     # noinspection unresolved-references
     def newHandle(self, interactive: bool = False) -> None:
         if self.isEnabled():
             if self.hasViewCollection():
                 if self.count() < self.getMaxCount():
+                    # < Revision 01/12/2026
+                    self._loackAll()
+                    self._defaultOrientation()
+                    # Revision 01/12/2026 >
                     self._dialogtarget.hideTrajectoryFields()
                     self._dialogtarget.clear()
                     self._dialogtarget.setDefaultPosition()
@@ -5885,6 +5948,10 @@ class ListToolAttributesWidget(ListAttributesWidget):
         if self.isEnabled():
             if self.hasViewCollection():
                 if self.count() < self.getMaxCount():
+                    # < Revision 01/12/2026
+                    self._loackAll()
+                    self._defaultOrientation()
+                    # Revision 01/12/2026 >
                     self._dialogtarget.showTrajectoryFields()
                     self._dialogtarget.clear()
                     self._dialogtarget.setDefaultPosition()
@@ -5919,7 +5986,7 @@ class ListToolAttributesWidget(ListAttributesWidget):
                         # < Revision 14/10/2026
                         # widget.setDefaultAttributesFromSettings()
                         n = self.count()
-                        if n > 0:
+                        if n > 1:
                             widget.copyAttributesFromWidget(self.getWidget(n - 2))
                         else: widget.setDefaultAttributesFromSettings()
                         # Revision 14/10/2026 >
@@ -6424,7 +6491,9 @@ class ListToolAttributesWidget(ListAttributesWidget):
                             dr = None
                             if isinstance(toolr, HandleWidget): nr = 1
                             elif isinstance(toolr, LineWidget): nr = 3
-                            else: nr = 0
+                            else:
+                                # noinspection unreachable-code
+                                nr = 0
                             for subi in range(nr):
                                 if nr == 1: r = [toolr.getName()]
                                 else:
@@ -6437,7 +6506,9 @@ class ListToolAttributesWidget(ListAttributesWidget):
                                         dc = None
                                         if isinstance(toolc, HandleWidget): nc = 1
                                         elif isinstance(toolc, LineWidget): nc = 3
-                                        else: nc = 0
+                                        else:
+                                            # noinspection unreachable-code
+                                            nc = 0
                                         for subj in range(nc):
                                             if toolc == toolr: r.append('')
                                             else:
@@ -7301,7 +7372,6 @@ class ListBundleAttributesWidget(ListAttributesWidget):
         if name in ('', 'all', 'tractogram'): name = 'bundle#1'
         while name in self._collection:
             parts = name.split('#')
-            # noinspection PyUnresolvedReferences
             suffix = parts[-1]
             if suffix.isdigit():
                 suffix = int(suffix) + 1

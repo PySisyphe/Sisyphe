@@ -764,6 +764,14 @@ class RichJupyterWidget2(RichJupyterWidget):
             elif self.input_buffer[:5] == '%open':
                 self._open()
                 return
+            # < Revision 24/11/2026
+            elif self.input_buffer[:4] == '%pip':
+                if hasattr(sys, '_MEIPASS'):
+                    nb = self._previous_prompt_obj.number + 1
+                    self._append_plain_text('\nThe %pip command is not allowed in a frozen runtime.')
+                    self._show_interpreter_prompt(nb)
+                    return
+            # Revision 24/11/2026 >
         super().execute(source, hidden, interactive)
     # Revision 09/12/2025 >
 

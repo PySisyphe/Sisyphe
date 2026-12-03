@@ -64,7 +64,6 @@ if TYPE_CHECKING:
     from Sisyphe.widgets.sliceViewWidgets import SliceViewWidget
     from Sisyphe.widgets.multiComponentViewWidget import MultiComponentViewWidget
     from Sisyphe.widgets.projectionViewWidget import MultiProjectionViewWidget
-    from Sisyphe.widgets.multiViewWidgets import SliceTrajectoryViewWidget
     from Sisyphe.core.sisypheROI import SisypheROIDraw
     from Sisyphe.core.sisypheROI import SisypheROICollection
     from Sisyphe.core.sisypheMesh import SisypheMeshCollection
@@ -4169,6 +4168,7 @@ class IconBarViewWidgetCollection(QObject):
         """
         if self.count() > 0:
             for widget in self:
+                # noinspection type-hints
                 if isinstance(widget, (IconBarMultiSliceGridViewWidget, IconBarSynchronisedGridViewWidget)):
                     # noinspection calling-non-callable
                     sliceview = widget().getFirstSliceViewWidget()
@@ -5068,6 +5068,7 @@ class IconBarViewWidgetCollection(QObject):
         """
         if self.count() > 0:
             for widget in self:
+                # noinspection type-hints
                 if isinstance(widget, (IconBarMultiSliceGridViewWidget, IconBarSynchronisedGridViewWidget)):
                     # noinspection calling-non-callable
                     sliceview = widget().getFirstSliceViewWidget()
@@ -5399,14 +5400,14 @@ class IconBarViewWidgetCollection(QObject):
                     return widget().getFirstSliceViewWidget()
         return None
 
-    def getOrthogonalSliceTrajectoryViewWidget(self) -> SliceTrajectoryViewWidget | None:
+    def getOrthogonalSliceTrajectoryViewWidget(self) -> OrthogonalTrajectoryViewWidget | None:
         """
         Find and return the first trajectory view widget in the collection.
 
         Returns
         -------
-        SliceTrajectoryViewWidget | None
-            trajectory view widget, or None if not found.
+        OrthogonalTrajectoryViewWidget | None
+            trajectory multiview widget, or None if not found.
         """
         if self.count() > 0:
             for widget in self:
@@ -5534,6 +5535,7 @@ class IconBarViewWidgetCollection(QObject):
         """
         if self.count() > 0:
             for widget in self:
+                # noinspection type-hints
                 if isinstance(widget, (IconBarOrthogonalSliceVolumeViewWidget,
                                        IconBarOrthogonalSliceTrajectoryViewWidget)):
                     view = widget().getFirstVolumeViewWidget()

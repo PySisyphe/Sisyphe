@@ -195,7 +195,6 @@ class SliceTrajectoryViewWidget(SliceOverlayViewWidget):
             self._cursorpos = p
             plane = vtkPlane()
             plane.SetOrigin(p[0], p[1], p[2])  # Plane center on cursor coordinates
-            # noinspection PyArgumentList
             plane.SetNormal(self.getVtkPlane().GetNormal())  # Plane normal from camera
             plane.Push(-0.1)
             r = [0, 0, 0]
@@ -220,7 +219,6 @@ class SliceTrajectoryViewWidget(SliceOverlayViewWidget):
                 p = self.getCursorWorldPosition()
                 plane = vtkPlane()
                 plane.SetOrigin(f[0], f[1], f[2])
-                # noinspection PyArgumentList
                 plane.SetNormal(camera.GetViewPlaneNormal())
                 r = [0, 0, 0]
                 plane.ProjectPoint(p, r)
@@ -318,7 +316,6 @@ class SliceTrajectoryViewWidget(SliceOverlayViewWidget):
         t.setCheckable(True)
         if checked is None: t.setChecked(True)
         else: t.setChecked(t.text() == checked)
-        # noinspection PyUnresolvedReferences
         t.triggered.connect(lambda: self.setTrajectoryToDefault(signal=True))
         self._menuAlign.addAction(t)
         # 3D view Camera axis alignment
@@ -335,7 +332,6 @@ class SliceTrajectoryViewWidget(SliceOverlayViewWidget):
             self._menuAlignGroup.addAction(t)
             t.setCheckable(True)
             t.setChecked(t.text() == checked)
-            # noinspection PyUnresolvedReferences
             t.triggered.connect(lambda state: self.setTrajectoryFromACPC(signal=True))
             self._menuAlign.addAction(t)
         # Tool alignment
@@ -348,7 +344,6 @@ class SliceTrajectoryViewWidget(SliceOverlayViewWidget):
                     self._menuAlignGroup.addAction(t)
                     t.setCheckable(True)
                     t.setChecked(t.text() == checked)
-                    # noinspection PyUnresolvedReferences
                     t.triggered.connect(lambda state, x=tool.getName():
                                         self.setTrajectoryFromLineWidget(x, signal=True))
                     self._menuAlign.addAction(t)
@@ -890,10 +885,8 @@ class SliceTrajectoryViewWidget(SliceOverlayViewWidget):
         if isinstance(t, ndarray): t = t.tolist()
         if isinstance(t, list):
             plane = vtkPlane()
-            # noinspection PyArgumentList
             plane.SetNormal(t)
             c = self._volume.getCenter()
-            # noinspection PyArgumentList
             plane.SetOrigin(c)
             camera = self._renderer.GetActiveCamera()
             camera.SetFocalPoint(c)

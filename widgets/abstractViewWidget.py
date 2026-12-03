@@ -1687,7 +1687,6 @@ class AbstractViewWidget(QFrame):
     def synchroniseFocusChanged(self, obj: QWidget) -> None:
         if obj != self:
             self._focus = False
-            print('{} focus {} showinfo {}'.format(self.getName(), self._focus, self._action['showinfo']))
             if self._action['showinfo'].isChecked:
                 self._info['bottomright'].SetVisibility(False)
                 self._renderwindow.Render()

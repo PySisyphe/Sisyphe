@@ -1380,7 +1380,6 @@ class FileSelectionWidget(QWidget, SelectionFilter):
         if isinstance(w, FileSelectionWidget):
             fm = QFontMetrics(self._label.font())
             w1 = fm.horizontalAdvance(self._label.text())
-            # noinspection PyProtectedMember
             w2 = fm.horizontalAdvance(w._label.text())
             w1 = max(w1, w2)
             # noinspection PyUnresolvedReferences
@@ -3218,7 +3217,7 @@ class FilesSelectionWidget(QWidget, SelectionFilter):
             return self._list.item(i).data(256)
         else: raise TypeError('parameter type {} is not int.'.format(type(i)))
 
-    # noinspection PyUnboundLocalVariable,unresolved-references
+    # noinspection unresolved-references
     def add(self,
             filenames: str | list[str] = '',
             label: str = '',
@@ -8165,6 +8164,7 @@ class SynchronizedFilesSelectionWidget(QWidget):
         r['multiple'] = r2
         return r
 
+    # noinspection unbound-local-variable
     def setPrefixFilters(self, filters: dict[str, list[str] | None]) -> None:
         """
         Set prefix filters to the contained single (FileSelectionWidget) and multiple file selection
