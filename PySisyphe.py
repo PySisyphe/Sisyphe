@@ -40,7 +40,23 @@ if sys.platform == 'darwin':
     os.environ['QT_MAC_WANTS_LAYER'] = '1'
     # Fix matplotlib crash when scanning X11 fonts
     os.environ['X11_PREFERENCE'] = '0'
+    """
+    from Foundation import NSBundle
+    # Fix application name in menubar
+    sys.argv[0] = 'PySisyphe'
+    bundle = NSBundle.mainBundle()
+    if bundle:
+        info = bundle.localizedInfoDictionary() or bundle.infoDictionary()
+        if info and 'CFBundleName' in info:
+            info['CFBundleName'] = 'PySisyphe'
+    """
 elif sys.platform == 'win32':
+    # < Revision 24/11/2026
+    # replace the default Python icon with pysisyphe.ico
+    import ctypes
+    pysispheid = "PySisyphe.App.Desktop.1"
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(pysispheid)
+    # Revision 24/11/2026 >
     # Fix PyTorch DLL loading issue on Windows
     # < Revision 23/04/2026
     from importlib.util import find_spec
@@ -340,7 +356,6 @@ if __name__ == "__main__":
     """
     Create application
     """
-
     from Sisyphe.gui.windowSisyphe import WindowSisyphe
 
     # < Revision 22/07/2025
@@ -357,9 +372,9 @@ if __name__ == "__main__":
     QLocale.setDefault(QLocale(QLocale.English, QLocale.UnitedStates))
     # Revision 07/12/2024 >
 
-    # noinspection PyTypeChecker,PyUnresolvedReferences
+    # noinspection unresolved-references
     QApplication.setAttribute(Qt.AA_DontShowIconsInMenus, True)
-    # noinspection PyTypeChecker,PyUnresolvedReferences
+    # noinspection unresolved-references
     QApplication.setAttribute(Qt.AA_DontUseNativeMenuBar, False)
 
     if sys.platform == 'win32':
@@ -464,7 +479,7 @@ if __name__ == "__main__":
     main = WindowSisyphe(splash)
     if sys.platform == 'win32': updateWindowTitleBarColor(main)
     elif sys.platform == 'darwin':
-        # noinspection PyUnresolvedReferences
+        # noinspection unresolved-references
         app.openFileRequest.connect(main.open)
     # < Revision 17/02/2026
     # use a persistent DialogSplash to avoid further creation
