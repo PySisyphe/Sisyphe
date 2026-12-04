@@ -516,8 +516,7 @@ B0 map
 ------
 
 This menu is used to process the static magnetic field map B0 (in Hz) based on the phase difference between two echoes in a gradient echo sequence.
-The PySisyphe code was adapted from the `erwin package <https://github.com/lamyj/erwin>`_.
-See https://qmrlab.org/mooc/b0-mapping/ for theory.
+The PySisyphe code was adapted from the `erwin package <https://github.com/lamyj/erwin>`_. See https://qmrlab.org/mooc/b0-mapping/ for theory.
 
 .. admonition:: Reference
 
@@ -544,8 +543,7 @@ B1 map
 ------
 
 This menu is used to process B1 radiofrequency (RF) coil map from two gradient echo images using the double angle method (actual flip angle imaging AFI).
-The PySisyphe code was adapted from the `MyRelax package <https://github.com/fragrussu/MyRelax>`_.
-See https://qmrlab.org/mooc/b1-mapping/ for theory.
+The PySisyphe code was adapted from the `MyRelax package <https://github.com/fragrussu/MyRelax>`_. See https://qmrlab.org/mooc/b1-mapping/ for theory.
 
 .. admonition:: Reference
 
@@ -571,8 +569,7 @@ T1 map
 ------
 
 This menu is used to process voxel-wise mono-exponential T1 fitting for variable flip angle (VFA) gradient echo images.
-The PySisyphe code was adapted from the `MyRelax package <https://github.com/fragrussu/MyRelax>`_.
-See https://qmrlab.org/mooc/t1-mapping/ for theory.
+The PySisyphe code was adapted from the `MyRelax package <https://github.com/fragrussu/MyRelax>`_. See https://qmrlab.org/mooc/t1-mapping/ for theory.
 
 .. admonition:: Reference
 
@@ -602,8 +599,7 @@ T2 map
 ------
 
 This menu is used to process voxel-wise mono-exponential or bi-exponential T2/T2* fitting on gradient echo images at variable echo times.
-The PySisyphe code was adapted from the `MyRelax package <https://github.com/fragrussu/MyRelax>`_.
-See https://qmrlab.org/mooc/t2-mapping/ for theory.
+The PySisyphe code was adapted from the `MyRelax package <https://github.com/fragrussu/MyRelax>`_. See https://qmrlab.org/mooc/t2-mapping/ for theory.
 
 .. admonition:: Reference
 
@@ -679,8 +675,7 @@ MTR map
 -------
 
 This menu is used to process Magnetization Transfer Ratio (MTR) from MT "on" and MT "off" acquisitions.
-The PySisyphe code was adapted from the `MyRelax package <https://github.com/fragrussu/MyRelax>`_.
-See https://qmrlab.org/mooc/magnetization-transfer-imaging/ for theory.
+The PySisyphe code was adapted from the `MyRelax package <https://github.com/fragrussu/MyRelax>`_. See https://qmrlab.org/mooc/magnetization-transfer-imaging/ for theory.
 
 .. admonition:: Reference
 

@@ -15,7 +15,41 @@ Download the binary zip archive for MS Windows, MacOS or Linux Ubuntu platforms 
 
 Two portable versions are available on the Windows platform: the [PyInstaller](https://pyinstaller.org/en/stable/) frozen version and the standalone version. The standalone version features a complete Python installation isolated from the host system, to which the users can add packages using pip from the iPython console integrated into the PySisyphe interface. In contrast, the "frozen" version cannot be customized by the user. It is not possible to install new packages on it, and the pip command is disabled. The builds for macOS and Linux are currently available only as frozen versions.
 
-Unzip the downloaded archive into the directory of your choice. The PySisyphe folder can be placed anywhere; it does not have to be in the Program Files directory on Windows or the Applications directory on MacOS. We recommend copying it to the user directory. To launch the software, double-click on PySisyphe.exe on Windows, PySisyphe.app on MacOS. PySisyphe may take more than a minute to start up when running for the first time. Subsequent starts take less than 30 seconds.
+Unzip the downloaded archive into the directory of your choice. The PySisyphe folder can be placed anywhere; it does not have to be in the Program Files directory on Windows or the Applications directory on MacOS. We recommend copying it to the user directory. PySisyphe may take more than a minute to start up when running for the first time. Subsequent starts take less than 30 seconds.
+
+Windows installation
+~~~~~~~~~~~~~~~~~~~~
+
+**PySisyphe may trigger false alerts from antivirus software, particularly on the Windows platform (e.g., Avast One). If this happens, be sure to add PySisyphe.exe to the list of trusted software.**
+
+On the Windows 11 platform, the terminal (i.e. console) remains visible in the taskbar. If you would prefer it to be hidden, simply change the default terminal application :
+
+	- click the Start button,
+	- open Windows Terminal application,
+	- click the dropdown arrow (▾) in the tab bar,
+	- select Settings,
+	- under Startup, locate Default terminal application,
+	- set it to Windows Console Host,
+	- save changes.
+
+MacOS installation
+~~~~~~~~~~~~~~~~~~
+
+Because this application is distributed independently without an Apple Developer signature, macOS Gatekeeper will block it from opening on the first launch and display a security warning (such as "Apple could not verify PySisyphe is free of malware" or "PySisyphe cannot be opened because it is from an unidentified developer").
+
+This is a standard macOS security feature for independent software. Follow these steps to allow and open the app:
+
+	- attempt to open the app by double-clicking it,
+	- when the security pop-up appears, click Done (or OK),
+	- open System Settings (click the Apple menu in the top-left corner and select System Settings),
+	- go to Privacy & Security,
+	- scroll down to the Security section. You will see a message stating that "PySisyphe was blocked to protect your Mac.",
+	- click Open Anyway,
+	- enter your Mac's administrator password (or use Touch ID) when prompted, then click Open Anyway again to confirm.
+
+
+Linux Ubuntu installation
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 On the Linux Ubuntu platform, install the X11 xcb library from the terminal:
 
@@ -42,17 +76,8 @@ Launch PySisyphe from the Nautilus file manager:
 	- double-click on PySisyphe executable in the ~/PySisyphe folder, or
 	- right-click on the PySisyphe executable, and select "Run" from the popup menu.
 
-**PySisyphe may trigger false alerts from antivirus software, particularly on the Windows platform (e.g., Avast One). If this happens, be sure to add PySisyphe.exe to the list of trusted software.**
-
-On the Windows 11 platform, the terminal (i.e. the console) remains visible in the taskbar. If you would prefer it to be hidden, simply change the default terminal application.
-
-	- click the **Start button**,
-	- open **Windows Terminal** application,
-	- click the dropdown arrow (▾) in the tab bar,
-	- select **Settings**,
-	- under **Startup**, locate **Default terminal application**,
-	- set it to **Windows Console Host**,
-	- **save** changes.
+Dark mode
+~~~~~~~~~
 
 The PySisyphe graphical user interface has been optimized for dark mode, so we recommend using this mode for the best user experience.
 

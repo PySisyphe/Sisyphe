@@ -210,8 +210,16 @@ Settings used by mesh tools.
 	Choose the algorithm used to generate isosurface:
 
 	- **contour**, see `vtkContourFilter class <https://vtk.org/doc/nightly/html/classvtkContourFilter.html>`_.
+
+		This is general-purpose, wrapper-style filter that automatically selects the most appropriate underlying contouring algorithm ("Marching Cube" or "Flying Edges") based on the input dataset type.
+
 	- **marching**, see `vtkMarchingCubes class <https://vtk.org/doc/nightly/html/classvtkMarchingCubes.html>`_.
+
+		This is the classic industry-standard algorithm. It processes the volume voxel-by-voxel, lookups edge intersections using a 256-case table, and generates triangles to form the isosurface. It is inherently single-threaded in its standard implementation.
+
 	- **flying**, see `vtkFlyingEdges3D class <https://vtk.org/doc/nightly/html/classvtkFlyingEdges3D.html>`_.
+
+		This is the modern successor to Marching Cubes, specifically for large 3D image datasets. It uses a multi-pass approach that processes data along row edges ("flying edges") rather than voxels. This significantly reduces redundant gradient and intersection computations. Most importantly, it's faster because it's fully multithreaded.
 
 - **Gaussian kernel sigma**
 	Standard deviation, in mm (default 2.0), of the gaussian kernel used to smooth the PySisyphe volume before isosurface processing. Set it to 0.0 to avoid this preprocessing. This setting is used by the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
@@ -220,7 +228,7 @@ Settings used by mesh tools.
 	Reduce the number of triangles in the mesh. See `vtkDecimatePro class <https://vtk.org/doc/nightly/html/classvtkDecimatePro.html>`_. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
 
 - **Fill holes** checkbox
-	Identify and fill mesh holes of the mesh. See `vtkFillHolesFilter class <https://vtk.org/doc/nightly/html/classvtkFillHolesFilter.html>`_. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
+	Identify and fill holes of the mesh. See `vtkFillHolesFilter class <https://vtk.org/doc/nightly/html/classvtkFillHolesFilter.html>`_. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.
 
 - **Clean** checkbox
 	Merge duplicate points, remove unused points and remove degenerate cells in the mesh. See `vtkCleanPolyData class <https://vtk.org/doc/nightly/html/classvtkCleanPolyData.html>`_. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh |head|, isosurface mesh |vol2mesh|, mesh from ROI |roi2mesh|.

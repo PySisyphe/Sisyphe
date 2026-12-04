@@ -237,7 +237,7 @@ Left-click **Close** button to exit dialog box.
 
 .. _menu-section-tractogram:
 
-tractogram generation
+Tractogram generation
 ---------------------
 
 This menu is used to generate tractogram. This set of streamlines is generated from seeds distributed over the whole brain. This usually represents more than 200,000 lines for typical diffusion-weighted images. PySisyphe uses the `Dipy <https://dipy.org/>`_ library implemenentation.

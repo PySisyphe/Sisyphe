@@ -99,6 +99,7 @@ This popup menu with autocomplete suggestions also appears automatically after t
 
 **%gemini**
    Send a request to the Gemini AI model. Images or pdfs can be analyzed. The result is stored in the 'r' variable.
+   The Gemini AI model and API key are configured in the "General" section of the :ref:`menu-section-preferences` dialog box.
 
    args:
    
@@ -131,7 +132,7 @@ This popup menu with autocomplete suggestions also appears automatically after t
          - .vtk, .vti: VTK volume, SisypheVolume instance
          - .dcm, .dicom, .ima, .nema: DICOM image, PyDicom Dataset instance
 
-      - Volume attributes files
+      - Volume attribute files
 
          - .xacpc: PySisyphe AC-PC attributes, SisypheACPC instance
          - .xacq: PySisyphe acquisition attributes, SisypheAcquisition instance
@@ -198,6 +199,19 @@ This popup menu with autocomplete suggestions also appears automatically after t
 
          - .pdf: PDF format, PyMuPDF document instance
          - .txt: Text format, list[str]
+
+**%pip**
+   This command is disabled in a frozen runtime environment.
+
+   The %pip magic command installs Python packages directly into the PySisyphe python environment. Unlike running standard shell commands, it guarantees that packages are installed in the exact same Python environment that is currently executing PySisyphe. We strongly advise against updating or changing the version of packages that are already installed and used by PySisyphe, as this may render the application unusable.
+
+   Common usage examples:
+
+      - **Install a package**, run %pip install package_name to download and install the package_name library.
+      - **Install a specific version**, run %pip install package_name==1.26.4 to install an exact version of a package when your project requires strict compatibility.
+      - **Upgrade a package**, run %pip install --upgrade package_name to update an already installed library to its latest version.
+      - **Install from a file**, run %pip install -r requirements.txt to install multiple dependencies listed in a text file.
+      - **Uninstall a package**, run %pip uninstall -y package_name to remove an existing library without triggering an interactive confirmation prompt.
 
 **%pwd**
    Return the current working directory path.

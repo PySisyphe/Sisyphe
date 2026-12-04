@@ -25,7 +25,7 @@ Registration menu
 Stereotactic frame detection
 ----------------------------
 
-This menu is used to detect the fiducial markers of a Leksell stereotaxic frame.
+This menu is used to detect the fiducial markers of a Leksell stereotactic frame.
 
 A file selection dialog box appears first, and it allows you to choose a stereotactic PySisyphe volume (usually MR or CT modality).
 
@@ -217,7 +217,7 @@ Left-click **Cancel** button to close dialog box without coregistration.
 Displacement field registration
 -------------------------------
 
-This menu is used for displacement field coregistration of a moving volume onto a fixed volume using ANTs registration methods. This non linear method provides local/dense/high-dimensionaltiy transformation via a a displacement field. The displacement field stores 3D vectors of displacements. Transformation is performed at a given point by adding the displacement at that point to the input point. The ANTs toolkit provides a hierarchy of transformations with adjustable levels of complexity, regularization, degrees of freedom and behavior as optimizers. ANTs provides 4 similarity metrics optimized by the displacement field coregistration algorithm: *mean squares*, *cross-correlation*, *mutual information* and and *demons*.
+This menu is used for displacement field coregistration of a moving volume onto a fixed volume using ANTs registration methods. This non linear method provides local/dense/high-dimensionaltiy transformation via a displacement field. The displacement field stores 3D vectors of displacements. Transformation is performed at a given point by adding the displacement at that point to the input point. The ANTs toolkit provides a hierarchy of transformations with adjustable levels of complexity, regularization, degrees of freedom and behavior as optimizers. ANTs provides 4 similarity metrics optimized by the displacement field coregistration algorithm: *mean squares*, *cross-correlation*, *mutual information* and and *demons*.
 
 .. admonition:: Reference
 
