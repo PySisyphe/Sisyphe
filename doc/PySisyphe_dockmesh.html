@@ -264,10 +264,10 @@
 <section id="mesh-settings">
 <span id="mesh-section-mesh-settings"></span><h2>Mesh settings<a class="headerlink" href="#mesh-settings" title="Link to this heading"></a></h2>
 <p>Settings used by mesh tools.</p>
-<ul class="simple">
+<ul>
 <li><dl class="simple">
 <dt><strong>Segmentation algorithm</strong> combobox</dt><dd><p>Choose the algorithm used for outer surface segmentation:</p>
-<ul>
+<ul class="simple">
 <li><p><strong>mean</strong>, threshold is the mean value of the volume.</p></li>
 <li><p><strong>otsu</strong>, see <a class="reference external" href="https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1OtsuThresholdImageFilter.html">SimpleITK OtsuThresholdImageFilter class</a>.</p></li>
 <li><p><strong>huang</strong>, see <a class="reference external" href="https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1HuangThresholdImageFilter.html">SimpleITK HuangThresholdImageFilter class</a>.</p></li>
@@ -285,12 +285,24 @@
 </dd>
 </dl>
 </li>
-<li><dl class="simple">
+<li><dl>
 <dt><strong>Isosurface algorithm</strong> combobox</dt><dd><p>Choose the algorithm used to generate isosurface:</p>
 <ul>
-<li><p><strong>contour</strong>, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkContourFilter.html">vtkContourFilter class</a>.</p></li>
-<li><p><strong>marching</strong>, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkMarchingCubes.html">vtkMarchingCubes class</a>.</p></li>
-<li><p><strong>flying</strong>, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkFlyingEdges3D.html">vtkFlyingEdges3D class</a>.</p></li>
+<li><p><strong>contour</strong>, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkContourFilter.html">vtkContourFilter class</a>.</p>
+<blockquote>
+<div><p>This is general-purpose, wrapper-style filter that automatically selects the most appropriate underlying contouring algorithm (“Marching Cube” or “Flying Edges”) based on the input dataset type.</p>
+</div></blockquote>
+</li>
+<li><p><strong>marching</strong>, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkMarchingCubes.html">vtkMarchingCubes class</a>.</p>
+<blockquote>
+<div><p>This is the classic industry-standard algorithm. It processes the volume voxel-by-voxel, lookups edge intersections using a 256-case table, and generates triangles to form the isosurface. It is inherently single-threaded in its standard implementation.</p>
+</div></blockquote>
+</li>
+<li><p><strong>flying</strong>, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkFlyingEdges3D.html">vtkFlyingEdges3D class</a>.</p>
+<blockquote>
+<div><p>This is the modern successor to Marching Cubes, specifically for large 3D image datasets. It uses a multi-pass approach that processes data along row edges (“flying edges”) rather than voxels. This significantly reduces redundant gradient and intersection computations. Most importantly, it’s faster because it’s fully multithreaded.</p>
+</div></blockquote>
+</li>
 </ul>
 </dd>
 </dl>
@@ -306,7 +318,7 @@
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Fill holes</strong> checkbox</dt><dd><p>Identify and fill mesh holes of the mesh. See <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkFillHolesFilter.html">vtkFillHolesFilter class</a>. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
+<dt><strong>Fill holes</strong> checkbox</dt><dd><p>Identify and fill holes of the mesh. See <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkFillHolesFilter.html">vtkFillHolesFilter class</a>. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
 </dd>
 </dl>
 </li>
@@ -332,7 +344,7 @@
 </li>
 <li><dl class="simple">
 <dt><strong>Smooth algorithm</strong> combobox</dt><dd><p>Choose the mesh smoothing algorithm:</p>
-<ul>
+<ul class="simple">
 <li><p><strong>Sinc</strong> windowed sinc, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkWindowedSincPolyDataFilter.html">vtkWindowedSincPolyDataFilter class</a>.</p></li>
 <li><p><strong>Laplacian</strong>, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkSmoothPolyDataFilter.html">vtkSmoothPolyDataFilter class</a>.</p></li>
 </ul>

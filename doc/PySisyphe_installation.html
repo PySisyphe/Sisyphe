@@ -48,7 +48,13 @@
 <li class="toctree-l1"><a class="reference internal" href="home.html">PySisyphe documentation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_overview.html">Overview</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#from-binary-archive">From binary archive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#from-binary-archive">From binary archive</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#windows-installation">Windows installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#macos-installation">MacOS installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#linux-ubuntu-installation">Linux Ubuntu installation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dark-mode">Dark mode</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#from-source">From source</a></li>
 </ul>
 </li>
@@ -122,7 +128,41 @@
 <span id="install-section-from-binary"></span><h2>From binary archive<a class="headerlink" href="#from-binary-archive" title="Link to this heading"></a></h2>
 <p>Download the binary zip archive for MS Windows, MacOS or Linux Ubuntu platforms from <a class="reference external" href="https://github.com/PySisyphe/Sisyphe">https://github.com/PySisyphe/Sisyphe</a> (<a class="reference external" href="https://mega.nz/folder/Kt8hzbSa#AUkLH1WH0zoawYolT8Ep0w">PySisyphe binaries</a>).</p>
 <p>Two portable versions are available on the Windows platform: the [PyInstaller](<a class="reference external" href="https://pyinstaller.org/en/stable/">https://pyinstaller.org/en/stable/</a>) frozen version and the standalone version. The standalone version features a complete Python installation isolated from the host system, to which the users can add packages using pip from the iPython console integrated into the PySisyphe interface. In contrast, the “frozen” version cannot be customized by the user. It is not possible to install new packages on it, and the pip command is disabled. The builds for macOS and Linux are currently available only as frozen versions.</p>
-<p>Unzip the downloaded archive into the directory of your choice. The PySisyphe folder can be placed anywhere; it does not have to be in the Program Files directory on Windows or the Applications directory on MacOS. We recommend copying it to the user directory. To launch the software, double-click on PySisyphe.exe on Windows, PySisyphe.app on MacOS. PySisyphe may take more than a minute to start up when running for the first time. Subsequent starts take less than 30 seconds.</p>
+<p>Unzip the downloaded archive into the directory of your choice. The PySisyphe folder can be placed anywhere; it does not have to be in the Program Files directory on Windows or the Applications directory on MacOS. We recommend copying it to the user directory. PySisyphe may take more than a minute to start up when running for the first time. Subsequent starts take less than 30 seconds.</p>
+<section id="windows-installation">
+<h3>Windows installation<a class="headerlink" href="#windows-installation" title="Link to this heading"></a></h3>
+<p><strong>PySisyphe may trigger false alerts from antivirus software, particularly on the Windows platform (e.g., Avast One). If this happens, be sure to add PySisyphe.exe to the list of trusted software.</strong></p>
+<p>On the Windows 11 platform, the terminal (i.e. console) remains visible in the taskbar. If you would prefer it to be hidden, simply change the default terminal application :</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>click the Start button,</p></li>
+<li><p>open Windows Terminal application,</p></li>
+<li><p>click the dropdown arrow (▾) in the tab bar,</p></li>
+<li><p>select Settings,</p></li>
+<li><p>under Startup, locate Default terminal application,</p></li>
+<li><p>set it to Windows Console Host,</p></li>
+<li><p>save changes.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="macos-installation">
+<h3>MacOS installation<a class="headerlink" href="#macos-installation" title="Link to this heading"></a></h3>
+<p>Because this application is distributed independently without an Apple Developer signature, macOS Gatekeeper will block it from opening on the first launch and display a security warning (such as “Apple could not verify PySisyphe is free of malware” or “PySisyphe cannot be opened because it is from an unidentified developer”).</p>
+<p>This is a standard macOS security feature for independent software. Follow these steps to allow and open the app:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>attempt to open the app by double-clicking it,</p></li>
+<li><p>when the security pop-up appears, click Done (or OK),</p></li>
+<li><p>open System Settings (click the Apple menu in the top-left corner and select System Settings),</p></li>
+<li><p>go to Privacy &amp; Security,</p></li>
+<li><p>scroll down to the Security section. You will see a message stating that “PySisyphe was blocked to protect your Mac.”,</p></li>
+<li><p>click Open Anyway,</p></li>
+<li><p>enter your Mac’s administrator password (or use Touch ID) when prompted, then click Open Anyway again to confirm.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="linux-ubuntu-installation">
+<h3>Linux Ubuntu installation<a class="headerlink" href="#linux-ubuntu-installation" title="Link to this heading"></a></h3>
 <p>On the Linux Ubuntu platform, install the X11 xcb library from the terminal:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>libxcb-cursor0<span class="w"> </span>libxcb-icccm4<span class="w"> </span>libxcb-image0<span class="w"> </span>libxcb-keysyms1<span class="w"> </span>libxcb-render-util0<span class="w"> </span>libxcb-xinerama0<span class="w"> </span>libxcb-xinput0<span class="w"> </span>libxcb-randr0<span class="w"> </span>libxcb-shape0<span class="w"> </span>libxcb-xfixes0<span class="w"> </span>libxkbcommon-x11-0
 </pre></div>
@@ -144,19 +184,9 @@ unzip<span class="w"> </span>PySisyphe_release_cp312_x-xx-xx_xx-xx-20xx_linux_ub
 <li><p>right-click on the PySisyphe executable, and select “Run” from the popup menu.</p></li>
 </ul>
 </div></blockquote>
-<p><strong>PySisyphe may trigger false alerts from antivirus software, particularly on the Windows platform (e.g., Avast One). If this happens, be sure to add PySisyphe.exe to the list of trusted software.</strong></p>
-<p>On the Windows 11 platform, the terminal (i.e. the console) remains visible in the taskbar. If you would prefer it to be hidden, simply change the default terminal application.</p>
-<blockquote>
-<div><ul class="simple">
-<li><p>click the <strong>Start button</strong>,</p></li>
-<li><p>open <strong>Windows Terminal</strong> application,</p></li>
-<li><p>click the dropdown arrow (▾) in the tab bar,</p></li>
-<li><p>select <strong>Settings</strong>,</p></li>
-<li><p>under <strong>Startup</strong>, locate <strong>Default terminal application</strong>,</p></li>
-<li><p>set it to <strong>Windows Console Host</strong>,</p></li>
-<li><p><strong>save</strong> changes.</p></li>
-</ul>
-</div></blockquote>
+</section>
+<section id="dark-mode">
+<h3>Dark mode<a class="headerlink" href="#dark-mode" title="Link to this heading"></a></h3>
 <p>The PySisyphe graphical user interface has been optimized for dark mode, so we recommend using this mode for the best user experience.</p>
 <p>Enabling dark mode on the Windows 11 platform:</p>
 <blockquote>
@@ -186,6 +216,7 @@ unzip<span class="w"> </span>PySisyphe_release_cp312_x-xx-xx_xx-xx-20xx_linux_ub
 </ul>
 </div></blockquote>
 <p>Additional content, such as templates, atlases, samples, and various modality scans from volunteer groups, can be retrieved directly from the download manager integrated into the PySisyphe interface. To access the download manager, select <strong>File &gt; Download Manager</strong>.</p>
+</section>
 </section>
 <section id="from-source">
 <span id="install-section-from-source"></span><h2>From source<a class="headerlink" href="#from-source" title="Link to this heading"></a></h2>

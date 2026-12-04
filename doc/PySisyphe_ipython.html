@@ -201,7 +201,8 @@
 <li><p>%env &lt;var&gt; &lt;value&gt; set &lt;value&gt; for &lt;var&gt;.</p></li>
 </ul>
 </dd>
-<dt><strong>%gemini</strong></dt><dd><p>Send a request to the Gemini AI model. Images or pdfs can be analyzed. The result is stored in the ‘r’ variable.</p>
+<dt><strong>%gemini</strong></dt><dd><p>Send a request to the Gemini AI model. Images or pdfs can be analyzed. The result is stored in the ‘r’ variable.
+The Gemini AI model and API key are configured in the “General” section of the <a class="reference internal" href="PySisyphe_File.html#menu-section-preferences"><span class="std std-ref">Preferences</span></a> dialog box.</p>
 <p>args:</p>
 <ul class="simple">
 <li><p><strong>-p</strong> prompt, str</p></li>
@@ -234,7 +235,7 @@
 </ul>
 </div></blockquote>
 </li>
-<li><p>Volume attributes files</p>
+<li><p>Volume attribute files</p>
 <blockquote>
 <div><ul class="simple">
 <li><p>.xacpc: PySisyphe AC-PC attributes, SisypheACPC instance</p></li>
@@ -329,6 +330,19 @@
 </ul>
 </div></blockquote>
 </li>
+</ul>
+</div></blockquote>
+</dd>
+<dt><strong>%pip</strong></dt><dd><p>This command is disabled in a frozen runtime environment.</p>
+<p>The %pip magic command installs Python packages directly into the PySisyphe python environment. Unlike running standard shell commands, it guarantees that packages are installed in the exact same Python environment that is currently executing PySisyphe. We strongly advise against updating or changing the version of packages that are already installed and used by PySisyphe, as this may render the application unusable.</p>
+<p>Common usage examples:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Install a package</strong>, run %pip install package_name to download and install the package_name library.</p></li>
+<li><p><strong>Install a specific version</strong>, run %pip install package_name==1.26.4 to install an exact version of a package when your project requires strict compatibility.</p></li>
+<li><p><strong>Upgrade a package</strong>, run %pip install –upgrade package_name to update an already installed library to its latest version.</p></li>
+<li><p><strong>Install from a file</strong>, run %pip install -r requirements.txt to install multiple dependencies listed in a text file.</p></li>
+<li><p><strong>Uninstall a package</strong>, run %pip uninstall -y package_name to remove an existing library without triggering an interactive confirmation prompt.</p></li>
 </ul>
 </div></blockquote>
 </dd>
