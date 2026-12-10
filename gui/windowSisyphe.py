@@ -122,6 +122,7 @@ Class hierarchy
 """
 
 
+# noinspection non-overlapping-comparison
 class WindowSisyphe(QMainWindow):
     """
     Description
@@ -649,6 +650,7 @@ class WindowSisyphe(QMainWindow):
 
     # Private methods
 
+    # noinspection unresolved-references
     def _initMenuBar(self) -> None:
 
         # Icons
@@ -669,11 +671,8 @@ class WindowSisyphe(QMainWindow):
 
         # MacOS
         if platform == 'darwin':
-            # noinspection PyUnresolvedReferences
             self._action['about'].setMenuRole(QAction.AboutRole)
-            # noinspection PyUnresolvedReferences
             self._action['pref'].setMenuRole(QAction.PreferencesRole)
-            # noinspection PyUnresolvedReferences
             self._action['exit'].setMenuRole(QAction.QuitRole)
 
         # Init Menus
@@ -811,9 +810,9 @@ class WindowSisyphe(QMainWindow):
         submenu.setWindowFlag(Qt.NoDropShadowWindowHint, True)
         submenu.setWindowFlag(Qt.FramelessWindowHint, True)
         submenu.setAttribute(Qt.WA_TranslucentBackground, True)
-        self._action['opennii'] = submenu.addAction(icopennii, 'Open Nifti...')
-        self._action['opennrrd'] = submenu.addAction(icopennrrd, 'Open Nrrd...')
-        self._action['openmnc'] = submenu.addAction(icopenmnc, 'Open Minc...')
+        self._action['opennii'] = submenu.addAction(icopennii, 'Open NIfTI...')
+        self._action['opennrrd'] = submenu.addAction(icopennrrd, 'Open NRRD...')
+        self._action['openmnc'] = submenu.addAction(icopenmnc, 'Open MINC...')
         self._action['openmgh'] = submenu.addAction(icopenmgh, 'Open FreeSurfer MGH...')
         self._action['openvol'] = submenu.addAction(icopenvol, 'Open Sisyphe (*.vol)...')
         self._action['openvmr'] = submenu.addAction(icopenvmr, 'Open BrainVoyager VMR...')
@@ -838,10 +837,10 @@ class WindowSisyphe(QMainWindow):
         submenu.setWindowFlag(Qt.NoDropShadowWindowHint, True)
         submenu.setWindowFlag(Qt.FramelessWindowHint, True)
         submenu.setAttribute(Qt.WA_TranslucentBackground, True)
-        self._action['savenii'] = submenu.addAction(icosavenii, 'Save Nifti...')
-        self._action['savenpy'] = submenu.addAction(icosavenpy, 'Save Numpy...')
-        self._action['savenrrd'] = submenu.addAction(icosavenrrd, 'Save Nrrd...')
-        self._action['savemnc'] = submenu.addAction(icosavemnc, 'Save Minc...')
+        self._action['savenii'] = submenu.addAction(icosavenii, 'Save NIfTI...')
+        self._action['savenpy'] = submenu.addAction(icosavenpy, 'Save NumPy...')
+        self._action['savenrrd'] = submenu.addAction(icosavenrrd, 'Save NRRD...')
+        self._action['savemnc'] = submenu.addAction(icosavemnc, 'Save MINC...')
         self._action['savevtk'] = submenu.addAction(icosavevtk, 'Save VTK...')
 
         self._action['close'] = self._menu['file'].addAction(icclose, 'Close')
@@ -879,20 +878,20 @@ class WindowSisyphe(QMainWindow):
         submenu.setWindowFlag(Qt.NoDropShadowWindowHint, True)
         submenu.setWindowFlag(Qt.FramelessWindowHint, True)
         submenu.setAttribute(Qt.WA_TranslucentBackground, True)
-        self._action['importnifti'] = submenu.addAction(icimportnii, 'Import Nifti...')
-        self._action['importminc'] = submenu.addAction(icimportmnc, 'Import Minc...')
-        self._action['importnrrd'] = submenu.addAction(icimportnrrd, 'Import Nrrd...')
-        self._action['importvtk'] = submenu.addAction(icimportvtk, 'Import Vtk...')
+        self._action['importnifti'] = submenu.addAction(icimportnii, 'Import NIfTI...')
+        self._action['importminc'] = submenu.addAction(icimportmnc, 'Import MINC...')
+        self._action['importnrrd'] = submenu.addAction(icimportnrrd, 'Import NRRD...')
+        self._action['importvtk'] = submenu.addAction(icimportvtk, 'Import VVT...')
         self._action['importsis'] = submenu.addAction(icimportvol, 'Import Sisyphe (*.vol)...')
         submenu = self._menu['file'].addMenu('Export')
         submenu.setWindowFlag(Qt.NoDropShadowWindowHint, True)
         submenu.setWindowFlag(Qt.FramelessWindowHint, True)
         submenu.setAttribute(Qt.WA_TranslucentBackground, True)
-        self._action['exportnifti'] = submenu.addAction(icexport, 'Export Nifti...')
-        self._action['exportminc'] = submenu.addAction(icexport, 'Export Minc...')
-        self._action['exportnrrd'] = submenu.addAction(icexport, 'Export Nrrd...')
-        self._action['exportvtk'] = submenu.addAction(icexport, 'Export Vtk...')
-        self._action['exportnpy'] = submenu.addAction(icexport, 'Export Numpy...')
+        self._action['exportnifti'] = submenu.addAction(icexport, 'Export NIfTI...')
+        self._action['exportminc'] = submenu.addAction(icexport, 'Export MINC...')
+        self._action['exportnrrd'] = submenu.addAction(icexport, 'Export NRRD...')
+        self._action['exportvtk'] = submenu.addAction(icexport, 'Export VTK...')
+        self._action['exportnpy'] = submenu.addAction(icexport, 'Export NumPy...')
         submenu = self._menu['file'].addMenu('DICOM')
         submenu.setWindowFlag(Qt.NoDropShadowWindowHint, True)
         submenu.setWindowFlag(Qt.FramelessWindowHint, True)
@@ -1372,7 +1371,7 @@ class WindowSisyphe(QMainWindow):
         self._action['thickness'] = self._menu['seg'].addAction('Cortical thickness...')
 
         self._menu['seg'].addSeparator()
-        self._action['regseg'] = self._menu['seg'].addAction('Registration based segmentation...')
+        self._action['regseg'] = self._menu['seg'].addAction('Registration-based segmentation...')
         self._menu['regseg'] = self._menu['seg'].addMenu('Structs')
         # noinspection PyUnresolvedReferences
         self._menu['regseg'].setWindowFlag(Qt.NoDropShadowWindowHint, True)
@@ -1651,9 +1650,9 @@ class WindowSisyphe(QMainWindow):
         # self._action['roisel'] = submenu.addAction('ROI based streamlines selection...')
         # self._action['filtsel'] = submenu.addAction('Filter based streamlines selection...')
         # self._action['tplsel'] = submenu.addAction('Template based streamlines selection...')
-        self._action['roisel'] = submenu.addAction('ROI based streamline selection...')
-        self._action['filtsel'] = submenu.addAction('Filter based streamline selection...')
-        self._action['tplsel'] = submenu.addAction('Template based streamline selection...')
+        self._action['roisel'] = submenu.addAction('ROI-based streamline selection...')
+        self._action['filtsel'] = submenu.addAction('Filter-based streamline selection...')
+        self._action['tplsel'] = submenu.addAction('Template-based streamline selection...')
         # Revision 26/08/2026 >
         submenu.addSeparator()
         self._action['density'] = submenu.addAction('Density map...')
