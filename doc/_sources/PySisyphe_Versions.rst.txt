@@ -9106,10 +9106,14 @@ Version 1.16.08, build 20/12/2026
 	- core.sisypheTransform
 	- core.sisypheTool
 	- core.sisypheFiducialBox
+	- core.sisypheSettings
 	- gui.dialogSplash
 	- gui.dialogResample
 	- gui.windowSisyphe
 	- widgets.attributeWidgets
+	- widgets.sliceViewWidgets
+	- widgets.projectionViewWidget
+	- widgets.volumeViewWidget
 
 - **new function**
 
@@ -9155,6 +9159,13 @@ Version 1.16.08, build 20/12/2026
 		- update _firstSliceSearch() method
 		- update _markersSearch() method
 
+	- core.sisypheSettings.SisypheTooltips
+
+		- new setTooltipWidth() method
+		- new getTooltipWidth() method
+		- new getFieldValue() method
+		- update __init__() method
+
 	- gui.dialogSplash.DialogSplash
 
 		- update __init__()
@@ -9194,6 +9205,15 @@ Version 1.16.08, build 20/12/2026
 		- update newHandle() method
 		- update newLine() method
 
+	- widgets.sliceViewWidgets.SliceViewWidget
+	- widgets.sliceViewWidgets.SliceReorientViewWidget
+	- widgets.sliceViewWidgets.SliceRegistrationViewWidget
+	- widgets.sliceViewWidgets.SliceROIViewWidget
+	- widgets.projectionViewWidget.ProjectionViewWidget
+	- widgets.volumeViewWidget.VolumeViewWidget
+
+		- update __init__() method
+
 - **new methods**
 
 	- core.sisypheTransform.SisypheApplyTransform.setMovingTool()
@@ -9207,6 +9227,15 @@ Version 1.16.08, build 20/12/2026
 	- core.sisypheFiducialBox.SisypheFiducialBox.useWeightedCentroid()
 
 		- setter method for self._weighted
+
+	- core.sisypheSettings.SisypheTooltips.setTooltipWidth()
+	- core.sisypheSettings.SisypheTooltips.getTooltipWidth()
+
+		- getter and setter methods for the _nbchar attribute (maximum tooltip width in characters, default 80)
+
+	- core.sisypheSettings.SisypheTooltips.getFieldValue()
+
+		- formats the tooltip width to the maximum number of characters specified by the self.__nbchar attribute
 
 	- widgets.attributeWidgets.ListToolAttributesWidget._lockAll()
 
@@ -9286,6 +9315,10 @@ Version 1.16.08, build 20/12/2026
 
 		- add self.ProgressVisibility.emit()
 
+	- core.sisypheSettings.SisypheTooltips.__init__()
+
+		- add self._nbchar attribute, maximum tooltip width in characters (default 80)
+
 	- gui.dialogSplash.DialogSplash.__init__()
 
 		- display the Python runtime environment
@@ -9328,3 +9361,12 @@ Version 1.16.08, build 20/12/2026
 
 		- add self._lockAll(), to lock all tools before interaction
 		- bug fix, replace n > 0 with n > 1
+
+	- widgets.sliceViewWidgets.SliceViewWidget.__init__()
+	- widgets.sliceViewWidgets.SliceReorientViewWidget.__init__()
+	- widgets.sliceViewWidgets.SliceRegistrationViewWidget.__init__()
+	- widgets.sliceViewWidgets.SliceROIViewWidget.__init__()
+	- widgets.projectionViewWidget.ProjectionViewWidget.__init__()
+	- widgets.volumeViewWidget.VolumeViewWidget.__init__()
+
+		- tooltip correction (self._tooltipstr)
