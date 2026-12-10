@@ -3,20 +3,20 @@
 Documentation tab of the dock
 =============================
 
-An HTML client for viewing PySisyphe documentation.
+An HTML client for viewing the PySisyphe documentation.
 
-A button bar at the top:
+The top toolbar includes the following buttons:
 
 |home|
-	Return to start page.
+	Return to the home page.
 
 |left| 
-	Go to previous page.
+	Go to the previous page.
 
 |right| 
-	Go to next page.
+	Go to the next page.
 	
-**Search** edit box: edit keyword(s) to be searched in the documentation. The results are displayed as links in the HTML client.
+**Search** box: enter keyword(s) to be search for in the documentation. Results are displayed as links in the HTML client.
 
 .. |home| image:: /GUI/dock/home.png
    :scale: 50 %

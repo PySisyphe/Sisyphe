@@ -8,15 +8,15 @@ Thumbnail bar
 - :ref:`thumb-section-lut`
 - :ref:`thumb-section-overlay`
 
-The thumbnail bar is displayed below toolbar. Volumes opened in PySisyphe are displayed as thumbnails in this bar.
+The thumbnail bar is displayed below the toolbar. Volumes opened in PySisyphe are displayed as thumbnails in this bar.
 
 To open a volume, double-click on an empty space in the thumbnail bar.
 
 Right-click on an empty space in the thumbnail bar to display a popup menu:
 
-- **Open volume**, to open a volume in the thumbnail bar.
-- **Save all volume(s)**, to save all volumes opened in the thumbnail bar.
-- **Close all volume(s)**, to close all volumes opened in the thumbnail bar.
+- **Open volume**: open a volume in the thumbnail bar.
+- **Save all volume(s)**: save all volumes opened in the thumbnail bar.
+- **Close all volume(s)**: close all volumes opened in the thumbnail bar.
 
 .. _thumb-section-thumbnail:
 
@@ -28,63 +28,63 @@ Thumbnails
    :scale: 75%
 |
 
-Thumbnail volume has three possible states:
+A thumbnail volume has three possible states:
 
-- **No color border**: volume of the current thumbnail is neither displayed as a reference nor as an overlay in the central viewing area (slice view, orthogonal view, synchronized view, projection vien or multi-component view)
-- **Blue border**: volume of the current thumbnail is displayed as reference in the central viewing area (slice view, orthogonal view, synchronized view, projection view or multi-component view)
-- **White border**: volume of the current thumbnail is displayed as overlay in the central viewing area (slice view, orthogonal view, synchronized view, projection view or multi-component view)
+- **No color border**: the volume of the current thumbnail is neither displayed as a reference nor as an overlay in the central viewing area (slice view, orthogonal view, synchronized view, projection view, or multi-component view).
+- **Blue border**: the volume of the current thumbnail is displayed as a reference in the central viewing area (slice view, orthogonal view, synchronized view, projection view, or multi-component view).
+- **White border**: the volume of the current thumbnail is displayed as an overlay in the central viewing area (slice view, orthogonal view, synchronized view, projection view, or multi-component view).
 
-A tooltip pops when mouse pointer remains over a thumbnail. It shows all the thumbnail's volume attributes.
+A tooltip appears when the mouse pointer remains over a thumbnail. It shows all of the thumbnail's volume attributes.
 
 .. _thumb-section-popup:
 
-Popup menu
-----------
+Context menu
+------------
 
-Left-Click on the lower right of the thumbnail (on the three dots "..."), or right-click on any part of the thumbnail to show a popup menu:
+Left-click on the lower right of the thumbnail (on the three dots "..."), or right-click on any part of the thumbnail to show a context menu:
 
-- **Display in slice view**, display the thumbnail volume as reference in the slice view. Select the thumbnail volume (blue border) if it is not.
-- **Display in orthogonal view**, display the thumbnail volume as reference in the orthogonal view. Select the thumbnail volume (blue border) if it is not.
-- **Display in synchronized view**, display the thumbnail volume as reference in the synchronized view. Select the thumbnail volume (blue border) if it is not.
-- **Display in projection view**, display the thumbnail volume as reference in the projection view. Select the thumbnail volume (blue border) if it is not.
-- **Display in multi-component view**, display the thumbnail volume as reference in the multi-component view. Select the thumbnail volume (blue border) if it is not.
-- **Display in all views**, display the thumbnail volume as reference in all views (slice view, orthogonal view, synchronized view, projection view, multi-component view). Select the thumbnail volume (blue border) if it is not.
-- **Remove from all views**, close all views and unselect the thumbnail volume.
-- **Display as overlay**, display the thumbnail volume as overlay in views.
-- **Save**, save the thumbnail volume.
-- **Save as...**, display a dialog box to save thumbnail volume with a new file name.
-- **Save current component**, save the current component of the thumbnail volume. This menu is displayed only for multi-component thumbnail volume.
-- **Save current component as...**, display a dialog box to save the current component of the thumbnail volume. This menu is displayed only for multi-component thumbnail volume.
-- **Save RGP copy as...**, convert the current thumbnail volume to RGB format, then display a dialog box to save it. This menu is displayed only for single-component thumbnail volume.
-- **Save lightness copy as...**, convert the current thumbnail volume to lightness scalar format, then display a dialog box to save it. This menu is displayed only for thumbnail volume in RGB format.
-- **Save luminance copy as...**, convert the current thumbnail volume to luminance scalar format (RGB to HSL conversion), then display a dialog box to save it. This menu is displayed only for humbnail volume in RGB format.
-- **Copy to console**, to copy the thumbnail volume as a variable in the PySisyhe console. One of the following formats is selected in the submenu: SisypheVolume (variable name 'vol'), SimpleITKImage (variable name 'sitkv'), ITKImage (variable name 'itkv'), VTKImageData (variable name 'vtkv'), ANTsImage (antsv), NibabelImage (variable name 'nibv'), or numpy ndarray (transposed or not, variable name 'npv').
-- **Split multi-component...**, to create single-component volumes from the current multi-component thumbnail volume. This menu is displayed only for multi-component thumbnail volume.
-- **Close**, close the thumbnail volume.
+- **Display in slice view**: display the thumbnail volume as a reference in the slice view. Select the thumbnail volume (blue border) if it is not already selected.
+- **Display in orthogonal view**: display the thumbnail volume as a reference in the orthogonal view. Select the thumbnail volume (blue border) if it is not already selected.
+- **Display in synchronized view**: display the thumbnail volume as a reference in the synchronized view. Select the thumbnail volume (blue border) if it is not already selected.
+- **Display in projection view**: display the thumbnail volume as a reference in the projection view. Select the thumbnail volume (blue border) if it is not already selected.
+- **Display in multi-component view**: display the thumbnail volume as a reference in the multi-component view. Select the thumbnail volume (blue border) if it is not already selected.
+- **Display in all views**: display the thumbnail volume as a reference in all views (slice view, orthogonal view, synchronized view, projection view, multi-component view). Select the thumbnail volume (blue border) if it is not already selected.
+- **Remove from all views**: close all views and unselect the thumbnail volume.
+- **Display as overlay**: display the thumbnail volume as an overlay in views.
+- **Save**: save the thumbnail volume.
+- **Save as...**: display a dialog box to save the thumbnail volume with a new file name.
+- **Save current component**: save the current component of the thumbnail volume. This menu is displayed only for a multi-component thumbnail volume.
+- **Save current component as...**: display a dialog box to save the current component of the thumbnail volume. This menu is displayed only for a multi-component thumbnail volume.
+- **Save RGP copy as...**: convert the current thumbnail volume to RGB format, then display a dialog box to save it. This menu is displayed only for a single-component thumbnail volume.
+- **Save lightness copy as...**: convert the current thumbnail volume to lightness scalar format, then display a dialog box to save it. This menu is displayed only for a thumbnail volume in RGB format.
+- **Save luminance copy as...**: convert the current thumbnail volume to luminance scalar format (RGB to HSL conversion), then display a dialog box to save it. This menu is displayed only for a thumbnail volume in RGB format.
+- **Copy to console**: copy the thumbnail volume as a variable in the PySisyphe console. One of the following formats is selected in the submenu: SisypheVolume (variable name 'vol'), SimpleITKImage (variable name 'sitkv'), ITKImage (variable name 'itkv'), VTKImageData (variable name 'vtkv'), ANTsImage (antsv), NibabelImage (variable name 'nibv'), or NumPy ndarray (transposed or not, variable name 'npv').
+- **Split multi-component...**: create single-component volumes from the current multi-component thumbnail volume. This menu is displayed only for a multi-component thumbnail volume.
+- **Close**: close the thumbnail volume.
 - **Windowing >**
 
-	- **Automatic window...**, automatic windowing of the Look-Up-Table colormap.
-	- **Default window...**, set windowing of the Look-Up-Table colormap to default (lower window = minimum array value and upper window = maximum array value)
-	- **Brain window**, reserved to CT modality. Set windowing to enhance brain contrast.
-	- **Bone window**, reserved to CT modality. Set windowing to enhance bone contrast.
-	- **Metallic window**, reserved to CT modality. Set windowing to enhance metallic contrast.
+	- **Automatic window...**: automatic windowing of the Lookup table colormap.
+	- **Default window...**: set windowing of the Lookup table colormap to default (lower window = minimum array value and upper window = maximum array value).
+	- **Brain window**: reserved for the CT modality. Set windowing to enhance brain contrast.
+	- **Bone window**: reserved for the CT modality. Set windowing to enhance bone contrast.
+	- **Metallic window**: reserved for the CT modality. Set windowing to enhance metallic contrast.
 
-- **Anonymize**, Anonymize the thumbnail volume.
-- **Edit attributes...**, display a :ref:`menu-section-attributes` dialog box to edit attributes (identity, acquisition, image) of the thumbnail volume.
-- **Edit labels...**, display a :ref:`menu-section-editlabels` dialog box to edit the labels of the current thumbnail volume. This menu is displayed only for thumbnail label volume (LB modality).
-- **Set Origin to default**, set origin attribute of the thumbnail volume to default i.e. (0.0, 0.0, 0.0).
-- **Set Directions to default**, Set directions attribute of the thumbnail volume to default i.e. (0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0).
-- **Set Modality**, change modality attribute of the thumbnail volume (**CT** computed tomography, **LB** label volume, **MR** magnetic Resonance, **NM** single photon emission tomography, **PT** positon emission tomography, **TP** template).
-- **Datatype conversion**, change array value datatype of the thumbnail volume (**int8**, **int16**, **int32**, **int64**, **unit8**, **uint16**, **uint32**, **uint64**, **float32**, **float64**).
-- **Descriptive statistics**, display a dialog box giving descriptive statistics of the thumbnail volume (minimum, 5th percentile, 25th percentile, median, 75th percentile, 95th percentile, std, mean, skewness, kurtosis).
-- **View Dicom attributes...**, display a :ref:`menu-section-xmldcm` dialog box.
-- **Add to database**, add the thumbnail volume to the patient database.
-- **AC-PC selection...**, display a :ref:`menu-section-acpc` dialog box to select anterior and posterior commissure of the thumbnail volume.
-- **Reorientation...**, display a :ref:`menu-section-reorient` dialog box to reorient the thumbnail volume and/or change the field-of-view.
-- **Stereotactic frame detection...**, display a :ref:`menu-section-frame` dialog box for detecting fiducial markers of a Leksell stereotaxic frame of the thumbnail volume.
-- **Flip**, flip axes of the thumbnail volume (left/right axis, anterior/posterior axis, or cranial/caudal axis).
-- **Swap axis**, permute volume axes (swap axis order to **y-z-x**, **z-x-y**, **x-z-y**, **y-z-x**, or **z-y-x**).
-- **Remove neck slices**, Remove the lowest slices of the neck, typically for 3D MR acquired with a sagittal orientation
+- **Anonymize**: anonymize the thumbnail volume.
+- **Edit attributes...**: display the :ref:`menu-section-attributes` dialog box to edit attributes (identity, acquisition, image) of the thumbnail volume.
+- **Edit labels...**: display the :ref:`menu-section-editlabels` dialog box to edit the labels of the current thumbnail volume. This menu is displayed only for a thumbnail label volume (LB modality).
+- **Set Origin to default**: set the origin attribute of the thumbnail volume to default, i.e., (0.0, 0.0, 0.0).
+- **Set Directions to default**: Set the directions attribute of the thumbnail volume to default, i.e., (0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0).
+- **Set Modality**: change the modality attribute of the thumbnail volume (**CT** computed tomography, **LB** label volume, **MR** magnetic resonance, **NM** single photon emission tomography, **PT** positron emission tomography, **TP** template).
+- **Datatype conversion**: change the array value data type of the thumbnail volume (**int8**, **int16**, **int32**, **int64**, **unit8**, **uint16**, **uint32**, **uint64**, **float32**, **float64**).
+- **Descriptive statistics**: display a dialog box giving descriptive statistics of the thumbnail volume (minimum, 5th percentile, 25th percentile, median, 75th percentile, 95th percentile, std, mean, skewness, kurtosis).
+- **View Dicom attributes...**: display the :ref:`menu-section-xmldcm` dialog box.
+- **Add to database**: add the thumbnail volume to the patient database.
+- **AC-PC selection...**: display the :ref:`menu-section-acpc` dialog box to select theanterior and posterior commissures of the thumbnail volume.
+- **Reorientation...**: display the :ref:`menu-section-reorient` dialog box to reorient the thumbnail volume and/or change the field-of-view.
+- **Stereotactic frame detection...**: display the :ref:`menu-section-frame` dialog box for detecting fiducial markers of a Leksell stereotactic frame of the thumbnail volume.
+- **Flip**: flip axes of the thumbnail volume (left/right axis, anterior/posterior axis, or cranial/caudal axis).
+- **Swap axis**: permute volume axes (swap axis order to **y-z-x**, **z-x-y**, **x-z-y**, **y-z-x**, or **z-y-x**).
+- **Remove neck slices**: remove the lowest slices of the neck, typically for 3D MR acquired with a sagittal orientation.
 
 .. _thumb-section-lut:
 
@@ -96,21 +96,21 @@ LUT widget
    :scale: 75%
 |
 
-A Look-Up-Table (LUT) colormap widget is displayed last in the popup menu.
+A lookup table (LUT) colormap widget is displayed last in the context menu.
 
-The upper part of the widget shows the extent of the windowing as a yellow frame (1) overlaid on the volume histogram. The left edge of the frame represents the lower threshold, the right edge the upper threshold. Threshold values are written vertically in the center of each edge. The frame can be moved by pressing the left mouse button and dragging. Press the left mouse button and drag to move the left or right border (2, click inner part inside the frame).
+The upper part of the widget shows the extent of the windowing as a yellow frame (1) overlaid on the volume histogram. The left edge of the frame represents the lower threshold, and the right edge represents the upper threshold. Threshold values are written vertically in the center of each edge. The frame can be moved by pressing the left mouse button and dragging. Press the left mouse button and drag to move the left or right border (2, click the inner part inside the frame).
 
-At the bottom of the widget, there are two boxes to the left and right (4, 5). They display and modify the range of volume values, from minimum (left box) to maximum (right box). The combobox in the middle (3) allows you to change the LUT colormap. Left-click the "Default" button to reset the windowing of the Look-Up-Table colormap. Left-click the "Auto" button to perform an automatic windowing of the Look-Up-Table colormap (window inf. = first percentile & window sup. = the 99th percentile of the image's grayscale distribution). The order of colors in the colormap can be reversed with the "Reverse" check box.
+At the bottom of the widget, there are two boxes on the left and right (4, 5). They display and modify the range of volume values, from minimum (left box) to maximum (right box). The combo box in the middle (3) allows you to change the LUT colormap. Left-click the "Default" button to reset the windowing of the lookup table. Left-click the "Auto" button to perform automatic windowing of the lookup table colormap (lower window = 1st percentile & upper window = 99th percentile of the image's grayscale distribution). The order of colors in the colormap can be reversed with the "Reverse" checkbox.
 
 .. _thumb-section-overlay:
 
 Overlay widget
 --------------
 
-When the thumbnail volume is displayed as overlay, new widgets are displayed above the LUT widget:
+When the thumbnail volume is displayed as an overlay, new widgets are displayed above the LUT widget:
 
-- |view| show/hide overlay.
-- horizontal slide bar to change overlay opacity (from 0 to 100%).
+- |view| show/hide the overlay.
+- horizontal slider to change the overlay opacity (from 0 to 100%).
 
 .. |view| image:: /GUI/dock/view.png
    :scale: 50 %

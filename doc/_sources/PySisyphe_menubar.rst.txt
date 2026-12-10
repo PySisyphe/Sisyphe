@@ -22,9 +22,9 @@ File
 	- :ref:`Open template <menu-section-opentemplate>`
 	- :ref:`Open from format <menu-section-openformat>` >
 
-		- Open Nifti...
-		- Open Nrrd...
-		- Open Minc...
+		- Open NIfTI...
+		- Open NRRD...
+		- Open MINC...
 		- Open FreeSurfer MGH...
 		- Open Sisyphe...
 		- Open BrainVoyager VMR...
@@ -37,10 +37,10 @@ File
 	- :ref:`Save as... <menu-section-saveas>`
 	- :ref:`Save to format <menu-section-saveformat>` >
 
-		- Save Nifti...
-		- Save Numpy...
-		- Save Nrrd...
-		- Save Minc...
+		- Save NIfTI...
+		- Save NumPy...
+		- Save NRRD...
+		- Save MINC...
 		- Save VTK...
 
 	- :ref:`Close <menu-section-close>`
@@ -50,7 +50,7 @@ File
 	- :ref:`Check for update... <menu-section-update>`
 	- :ref:`Edit attributes... <menu-section-attributes>`
 	- :ref:`ID replacement... <menu-section-id>`
-	- :ref:`Anomynize... <menu-section-anonymize>`
+	- :ref:`Anonymize... <menu-section-anonymize>`
 	- :ref:`Edit volume labels... <menu-section-editlabels>`
 	- :ref:`ROIs to label volume... <menu-section-roitolabels>`
 	- :ref:`Volumes to label volume... <menu-section-volumetolabels>`
@@ -59,19 +59,19 @@ File
 	- :ref:`Remap label volume... <menu-section-labelsremap>`
 	- :ref:`Import <menu-section-import>` >
 
-		- Import Nifti...
-		- Import Minc...
-		- Import Nrrd...
-		- Import Vtk...
+		- Import NIfTI...
+		- Import MINC...
+		- Import NRRD...
+		- Import VTK...
 		- Import Sisyphe (*.vol)...
 
 	- :ref:`Export <menu-section-export>` >
 
-		- Export Nifti...
-		- Export Minc...
-		- Export Nrrd..
-		- Export Vtk...
-		- Export Numpy...
+		- Export NIfTI...
+		- Export MINC...
+		- Export NRRD..
+		- Export VTK...
+		- Export NumPy...
 
 	- DICOM >
 
@@ -94,7 +94,7 @@ Functions
 	- :ref:`Split multi component volume(s) <menu-section-split>`
 	- :ref:`Flip axis... <menu-section-flip>`
 	- :ref:`Permute axis... <menu-section-permute>`
-	- :ref:`Remove neck slilces... <menu-section-neck>`
+	- :ref:`Remove neck slices... <menu-section-neck>`
 	- :ref:`Datatype conversion... <menu-section-datatype>`
 	- :ref:`Attributes conversion... <menu-section-attributes>`
 	- Filters > 
@@ -104,7 +104,7 @@ Functions
 		- :ref:`Gaussian... <menu-section-filter-gaussian>`
 		- :ref:`Gradient magnitude... <menu-section-filter-gradient>`
 		- :ref:`Laplacian... <menu-section-filter-laplacian>`
-		- :ref:`Anistropic diffusion... <menu-section-filter-anisodiff>`
+		- :ref:`Anisotropic diffusion... <menu-section-filter-anisodiff>`
 
 	- Intensity processing >
 
@@ -165,10 +165,10 @@ Segmentation
 
 	- :ref:`KMeans clustering... <menu-section-kmclustering>`
 	- :ref:`KMeans segmentation... <menu-section-kmsegmentation>`
-	- :ref:`Skull striping... <menu-section-skull>`
+	- :ref:`Skull stripping... <menu-section-skull>`
 	- :ref:`Tissue segmentation... <menu-section-atropos>`
 	- :ref:`Cortical thickness... <menu-section-thickness>`
-	- :ref:`Registration based segmentation... <menu-section-regsegmentation>`
+	- :ref:`Registration-based segmentation... <menu-section-regsegmentation>`
 	- :ref:`Structs <menu-section-structs>`
 	- Deep learning segmentation >
 
@@ -224,7 +224,7 @@ Mapping
 		- :ref:`QSM map... <menu-section-qsmmap>`
 
 	- :ref:`ASL perfusion... <menu-section-asl>`
-	- :ref:`Dynamic suceptibility contrast... <menu-section-dsc>`
+	- :ref:`Dynamic susceptibility contrast... <menu-section-dsc>`
 
 .. _menu-section-diffusion:
 
@@ -238,9 +238,9 @@ Diffusion
 	- :ref:`Tractogram generation... <menu-section-tractogram>`
 	- Bundle >
  
-		- :ref:`ROI based streamlines selection... <menu-section-roisel>`
-		- :ref:`Filter based streamlines selection... <menu-section-filtersel>`
-		- :ref:`Template based streamlines selection... <menu-section-templatesel>`
+		- :ref:`ROI-based streamlines selection... <menu-section-roisel>`
+		- :ref:`Filter-based streamlines selection... <menu-section-filtersel>`
+		- :ref:`Template-based streamlines selection... <menu-section-templatesel>`
 		- :ref:`Density map... <menu-section-density>`
 		- :ref:`Path length map... <menu-section-path>`
 		- :ref:`Connectivity matrix... <menu-section-connectivity>`
@@ -276,7 +276,7 @@ Window
 	- :ref:`Previous tab <menu-section-previoustab>`
 	- :ref:`Slice view <menu-section-sliceview>`
 	- :ref:`Orthogonal view <menu-section-orthogonalview>`
-	- :ref:`Synchornized view <menu-section-synchronizedview>`
+	- :ref:`Synchronized view <menu-section-synchronizedview>`
 	- :ref:`Projection view <menu-section-projectionview>`
 	- :ref:`Multi-component view <menu-section-multiview>`
 	- :ref:`Database <menu-section-database>`
@@ -300,7 +300,7 @@ Keyboard Shortcuts
 - Tab 			:ref:`Show/Hide Dock <menu-section-showdock>`
 - F1 			:ref:`Slice view <menu-section-sliceview>`
 - F2			:ref:`Orthogonal view <menu-section-orthogonalview>`
-- F3			:ref:`Synchornized view <menu-section-synchronizedview>`
+- F3			:ref:`Synchronized view <menu-section-synchronizedview>`
 - F4			:ref:`Projection view <menu-section-projectionview>`
 - F5			:ref:`Multi-component view <menu-section-multiview>`
 - F6			:ref:`Database <menu-section-database>`
