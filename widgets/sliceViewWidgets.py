@@ -356,18 +356,18 @@ class SliceViewWidget(AbstractViewWidget):
 
         # Viewport tooltip
 
-        self._tooltipstr = 'View controls:\n' \
-                           '\tMouseWheel slices through image,\n' \
-                           '\tUp or Left key to previous slice,\n' \
-                           '\tDown or Right key to next slice,\n' \
-                           '\tMouseWheel + CTRL key (CMD key MacOS) to change zoom,\n' \
-                           '\tUp or Left + CTRL key (CMD key MacOS) to zoom out,\n' \
-                           '\tDown or Right + CTRL key (CMD key MacOS) to zoom in,\n' \
-                           '\tLeft-click to move cursor position,\n' \
-                           '\tLeft-click + CTRL key (CMD key MacOS) and drag to change zoom,\n' \
-                           '\tLeft-click + ALT key and drag to pan,\n' \
-                           '\tLeft-click + SHIFT key and drag to change window/level,\n' \
-                           '\tRight-click to show a popup menu.'
+        self._tooltipstr = ('View controls:\n'
+                            '\tMouse wheel to scroll through slices,\n'
+                            '\tUp or Left key to display the previous slice,\n'
+                            '\tDown or Right key to display the next slice,\n'
+                            '\tMouseWheel + CTRL key (CMD key MacOS) to change the zoom,\n'
+                            '\tUp or Left + CTRL key (CMD key MacOS) to zoom out,\n'
+                            '\tDown or Right + CTRL key (CMD key MacOS) to zoom in,\n'
+                            '\tLeft-click to move the cursor position,\n'
+                            '\tLeft-click + CTRL key (CMD key MacOS) and drag to change the zoom,\n'
+                            '\tLeft-click + ALT key and drag to move the viewpoint,\n'
+                            '\tLeft-click + SHIFT key and drag to change window/level,\n'
+                            '\tRight-click to show a popup menu.')
         if self._action['showtooltip'].isChecked(): self.setToolTip(self._tooltipstr)
         else: self.setToolTip('')
 
@@ -2499,11 +2499,11 @@ class SliceReorientViewWidget(SliceViewWidget):
         self._menuActions.addAction(self._action['resliceflag'])
         self._action['resliceflag'].setChecked(True)
 
-        self._tooltipstr = 'Reorient controls:\n' \
-                           '\tPress left mouse button on reslicing cursor and move mouse,\n' \
-                           '\tIf the mouse is close to center of the reslicing cursor,\n' \
-                           '\ttranslations are applied by dragging, otherwise rotations\n' \
-                           '\tare applied.\n' + self._tooltipstr
+        self._tooltipstr = ('Reorient controls:\n'
+                            '\tPress the left mouse button on the reslicing cursor and move the mouse,\n'
+                            '\tIf the mouse is close to the center of the reslicing cursor,\n'
+                            '\ttranslations are applied by dragging; otherwise, rotations are applied.\n'
+                            + self._tooltipstr)
         self._trftooltip = 'Translations:\tX {:.1f} mm Y {:.1f} mm Z {:.1f} mm\n' \
                            'Rotations:\tX {:.1f}° Y {:.1f}° Z {:.1f}°\n\n' + self._tooltipstr
         self._tooltipstr = self._trftooltip.format(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
@@ -5713,14 +5713,14 @@ class SliceRegistrationViewWidget(SliceOverlayViewWidget):
 
         # Viewport tooltip
 
-        self._tooltipstr = 'Coregistration controls:\n' \
-                           '\tPress left mouse button and move mouse,\n' \
-                           '\tIf the mouse is close to center of the image,\n' \
-                           '\ttranslations are applied by dragging, otherwise\n' \
-                           '\trotations are applied.\n' \
-                           'Crop box and registration area controls:\n' \
-                           '\tPress right mouse button inside crop box and move mouse to drag it,\n' \
-                           '\tPress left mouse button on crop box edge and move mouse to change its size.\n' + self._tooltipstr
+        self._tooltipstr = ('Coregistration controls:\n'
+                            '\tPress the left mouse button and move the mouse,\n'
+                            '\tIf the mouse is close to the center of the image,\n'
+                            '\ttranslations are applied by dragging; otherwise, rotations are applied.\n'
+                            'Crop box and registration area controls:\n'
+                            '\tPress the right mouse button inside the crop box and move the mouse to drag it,\n'
+                            '\tPress the left mouse button on the crop box edge and move the mouse to reize it.\n'
+                            + self._tooltipstr)
         self._trftooltip = 'Translations:\tX {:.1f} mm Y {:.1f} mm Z {:.1f} mm\n' \
                            'Rotations:\tX {:.1f}° Y {:.1f}° Z {:.1f}°\n\n' + self._tooltipstr
         self._tooltipstr = self._trftooltip.format(0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
@@ -7129,9 +7129,9 @@ class SliceROIViewWidget(SliceOverlayViewWidget):
 
         # Viewport tooltip
 
-        self._tooltipstr += '\n\nBrush control:\n' \
-                            '\tLeft-click to brush, Right-click to erase in draw mode,\n' \
-                            '\tMouseWheel + SHIFT key to change brush size.'
+        self._tooltipstr += ('\n\nBrush controls:\n'
+                             '\tLeft-click to brush, right-click to erase in draw mode,\n'
+                             '\tMouse wheel + SHIFT key to change the brush size.')
         if self._action['showtooltip'].isChecked(): self.setToolTip(self._tooltipstr)
         else: self.setToolTip('')
 

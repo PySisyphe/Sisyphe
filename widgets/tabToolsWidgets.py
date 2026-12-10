@@ -586,11 +586,10 @@ class TabROIToolsWidget(TabWidget):
         self._brushtype.addItem('Full ball')
         self._brushtype.addItem('Thresholded ball')
         # Revision 20/03/2025
-        # noinspection PyUnresolvedReferences
         self._brushtype.currentIndexChanged.connect(self._brushTypeChanged)
         self._brushtype.setToolTip('Brush shape and behavior.')
 
-        # noinspection PyTypeChecker,PyUnresolvedReferences
+        # noinspection PyTypeChecker
         self._brushsize = LabeledSlider(Qt.Horizontal, title='Radius', fontsize=12)
         self._brushsize.setRange(1, 20)
         self._brushsize.setValue(10)

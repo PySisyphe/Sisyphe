@@ -405,22 +405,22 @@ class VolumeViewWidget(AbstractViewWidget):
 
         # Viewport tooltip
 
-        self._tooltipstr = 'View control:\n' \
-                           '\tMouseWheel slices through selected orientation,\n' \
-                           '\tUp or Left key to previous slice in selected orientation,\n' \
-                           '\tDown or Right key to next slice in selected orientation,\n' \
-                           '\tMouseWheel + CTRL key (CMD key MacOS) to change zoom,\n' \
-                           '\tUp or Left + CTRL Key (CMD key MacOS) to zoom out,\n' \
-                           '\tDown or Right + CTRL key (CMD key MacOS) to zoom in,\n' \
-                           '\tLeft-click to select slice,\n' \
-                           '\tLeft-click to select a streamline,\n'\
-                           '\tand then use mousewheel to move cursor position along the streamline,\n' \
-                           '\tLeft-click + CTRL key to move cursor position,\n' \
-                           '\tLeft-click and drag to rotate view,\n' \
-                           '\tLeft-click + CTRL key (CMD key MacOS) and drag to change zoom,\n' \
-                           '\tLeft-click + ALT key and drag to pan,\n' \
-                           '\tLeft-click + SHIFT key and drag to change window/level,\n' \
-                           '\tRight-click to display popup menu.'
+        self._tooltipstr = ('View controls:\n'
+                            '\tMouse wheel scroll through slices in the selected orientation,\n'
+                            '\tUp or Left key to display the previous slice in the selected orientation,\n'
+                            '\tDown or Right key to display the next slice in the selected orientation,\n'
+                            '\tMouse Wweel + CTRL key (CMD key MacOS) to change the zoom,\n'
+                            '\tUp or Left + CTRL Key (CMD key MacOS) to zoom out,\n'
+                            '\tDown or Right + CTRL key (CMD key MacOS) to zoom in,\n'
+                            '\tLeft-click to select a slice,\n'
+                            '\tLeft-click to select a streamline,\n'
+                            '\tand then use mouse the wheel to move the cursor position along the streamline,\n'
+                            '\tLeft-click + CTRL key to move the cursor position,\n'
+                            '\tLeft-click and drag to rotate the view,\n'
+                            '\tLeft-click + CTRL key (CMD key MacOS) and drag to change the zoom,\n'
+                            '\tLeft-click + ALT key and drag to move the viewpoint,\n'
+                            '\tLeft-click + SHIFT key and drag to change window/level,\n'
+                            '\tRight-click to display a popup menu.')
         if self._action['showtooltip'].isChecked(): self.setToolTip(self._tooltipstr)
         else: self.setToolTip('')
 
@@ -581,6 +581,7 @@ class VolumeViewWidget(AbstractViewWidget):
         self._renderer.AddViewProp(mesh.getActor())
         wait.close()
 
+    # noinspection unreachable-code
     def _initCursor(self) -> None:
         """
         Initializes the 3D cross-shaped cursor and its spherical representation.
@@ -603,7 +604,6 @@ class VolumeViewWidget(AbstractViewWidget):
             cursor.SetModelBounds(-500, 500, -500, 500, -500, 500)
             cursor.Update()
             mapper = vtkPolyDataMapper()
-            # noinspection PyArgumentList
             mapper.SetInputConnection(cursor.GetOutputPort())
             self._cursor = vtkActor()
             self._cursor.SetMapper(mapper)
@@ -616,10 +616,8 @@ class VolumeViewWidget(AbstractViewWidget):
             self._sph.SetCenter(0.0, 0.0, 0.0)
             self._sph.SetThetaResolution(30)
             self._sph.SetPhiResolution(30)
-            # noinspection PyArgumentList
             self._sph.Update()
             mapper = vtkPolyDataMapper()
-            # noinspection PyArgumentList
             mapper.SetInputConnection(self._sph.GetOutputPort())
             self._cursorsph = vtkActor()
             self._cursorsph.SetMapper(mapper)
@@ -1049,7 +1047,6 @@ class VolumeViewWidget(AbstractViewWidget):
             c = vtkWindowToImageFilter()
             c.SetInput(self._renderwindow)
             r = vtkImageExportToArray()
-            # noinspection PyArgumentList
             r.SetInputConnection(c.GetOutputPort())
             cap = r.GetArray()
             d, h, w, ch = cap.shape
@@ -1084,7 +1081,6 @@ class VolumeViewWidget(AbstractViewWidget):
                 c = vtkWindowToImageFilter()
                 c.SetInput(self._renderwindow)
                 r = vtkImageExportToArray()
-                # noinspection PyArgumentList
                 r.SetInputConnection(c.GetOutputPort())
                 cap = r.GetArray()
                 cap = flip(cap.reshape(cap.shape[1:]), axis=0)
@@ -1134,7 +1130,6 @@ class VolumeViewWidget(AbstractViewWidget):
                         c = vtkWindowToImageFilter()
                         c.SetInput(self._renderwindow)
                         # Save current camera position capture
-                        # noinspection PyArgumentList
                         w.SetInputConnection(c.GetOutputPort())
                         w.SetFileName(slicename)
                         w.Write()
@@ -1895,7 +1890,7 @@ class VolumeViewWidget(AbstractViewWidget):
         """
         return not self._tract.isEmpty()
 
-    # Public openGL actor methods
+    # Public OpenGL actor methods
 
     def hasSurfaceMesh(self) -> bool:
         """

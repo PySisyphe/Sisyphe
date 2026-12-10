@@ -397,16 +397,16 @@ class ProjectionViewWidget(SliceOverlayViewWidget):
 
         # Viewport tooltip
 
-        self._tooltipstr = 'View controls:\n' \
-                           '\tMouseWheel + CTRL key (CMD key MacOS) to change zoom,\n' \
-                           '\tUp or Left + CTRL key (CMD key MacOS) to zoom out,\n' \
-                           '\tDown or Right + CTRL key (CMD key MacOS) to zoom in,\n' \
-                           '\tLeft-click to move cursor position,\n' \
-                           '\tLeft-click + CTRL key (CMD key MacOS) and drag to change zoom,\n' \
-                           '\tLeft-click + ALT key and drag to pan,\n' \
-                           '\tLeft-click + SHIFT key and drag to change window/level,\n' \
-                           '\tRight-click + CTRL key (CMD key MacOS)\n' \
-                           '\tor Middle-click to display popup menu.'
+        self._tooltipstr = ('View controls:\n'
+                            '\tMouse wheel + CTRL key (CMD key MacOS) to change the zoom,\n'
+                            '\tUp or Left + CTRL key (CMD key MacOS) to zoom out,\n'
+                            '\tDown or Right + CTRL key (CMD key MacOS) to zoom in,\n'
+                            '\tLeft-click to move the cursor position,\n'
+                            '\tLeft-click + CTRL key (CMD key MacOS) and drag to change the zoom,\n'
+                            '\tLeft-click + ALT key and drag to move the viewpoint,\n'
+                            '\tLeft-click + SHIFT key and drag to change window/level,\n'
+                            '\tRight-click + CTRL key (CMD key MacOS)\n'
+                            '\tor Middle-click to display a popup menu.')
         if self._action['showtooltip'].isChecked(): self.setToolTip(self._tooltipstr)
         else: self.setToolTip('')
 
