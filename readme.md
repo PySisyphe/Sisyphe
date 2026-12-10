@@ -74,7 +74,7 @@ Download PySisyphe
 
 [Download folder](https://mega.nz/folder/Kt8hzbSa#AUkLH1WH0zoawYolT8Ep0w)
 
-Two portable versions are available on the Windows platform: the [PyInstaller](https://pyinstaller.org/en/stable/) frozen version and the standalone version. The standalone version features a complete Python installation isolated from the host system, to which the users can add packages using pip from the iPython console integrated into the PySisyphe interface. In contrast, the "frozen" version cannot be customized by the user. It is not possible to install new packages on it, and the pip command is disabled. The builds for macOS and Linux are currently available only as frozen versions.
+Two portable versions are available on the Windows platform: the [PyInstaller](https://pyinstaller.org/en/stable/) frozen version and the standalone version. The standalone version features a complete Python installation isolated from the host system, to which users can add packages using pip from the IPython console integrated into the PySisyphe interface. In contrast, the "frozen" version cannot be customized by the user. It is not possible to install new packages on it, and the pip command is disabled. The builds for MacOS and Linux are currently available only as frozen versions.
 
 Direct link to frozen versions:
 - Windows x64, python 3.12 [PySisyphe 1.13.24 python 3.12 build 20-12-2026](https://mega.nz/file/LsEiEKjL#2ouvANT2oqa4ycRnadaR-hlYX00lH2yv5qjs6o9u7bI)
@@ -84,14 +84,14 @@ Direct link to frozen versions:
 Direct link to Windows standalone version:
 - Windows x64, python 3.12 [PySisyphe 1.13.24 python 3.12 build 20-12-2026](https://mega.nz/file/a8sXkCCS#Wx0aZ2oj8aATcN7HC9rOtLuGtFW5L-SDjg1UmzxMqZ8)
 
-Unzip the downloaded archive into the directory of your choice. The PySisyphe folder can be placed anywhere; it does not have to be in the Program Files directory on Windows or the Applications directory on MacOS. **We recommend copying it to the user directory**. PySisyphe may take more than a minute to start up when running for the first time. Subsequent starts take less than 30 seconds.
+Unzip the downloaded archive into the directory of your choice. The PySisyphe folder can be placed anywhere; it does not have to be in the Program Files directory on Windows or the Applications directory on MacOS. We recommend copying it to the user directory. PySisyphe may take more than a minute to start up when running for the first time. Subsequent starts take less than 30 seconds.
 
 Windows installation
 --------------------
 
 **PySisyphe may trigger false alerts from antivirus software, particularly on the Windows platform (e.g., Avast One). If this happens, be sure to add PySisyphe.exe to the list of trusted software.**
 
-On the Windows 11 platform, the terminal (i.e. console) remains visible in the taskbar. If you would prefer it to be hidden, simply change the default terminal application.
+On the Windows 11 platform, the terminal (i.e., console) remains visible in the taskbar. If you would prefer it to be hidden, simply change the default terminal application:
 
 	- click the Start button,
 	- open Windows Terminal application,
@@ -135,8 +135,8 @@ Launch PySisyphe from the terminal:
 
 Launch PySisyphe from the Nautilus file manager:
 
-	- double-click on PySisyphe executable in the ~/PySisyphe folder, or
-	- right-click on the PySisyphe executable, and select "Run" from the popup menu.
+	- Double-click on PySisyphe executable in the ~/PySisyphe folder, or
+	- Right-click on the PySisyphe executable, and select "Run" from the popup menu.
 
 Dark mode
 ---------
@@ -164,7 +164,7 @@ Enabling dark mode on the Linux Ubuntu 26.04 platform:
 	- in the dialog box that opens, in the left side pane, scroll down and click on Appearance,
 	- in the center pane, in the Style section, click on Dark.
 
-Additional content, such as templates, atlases, samples, plugins, and various modality scans from healthy volunteer groups, can be retrieved directly from the download manager integrated into the PySisyphe interface. To access the download manager, select **File > Download Manager**.
+Additional content, such as templates, atlases, samples, and various modality scans from volunteer groups, can be retrieved directly from the download manager integrated into the PySisyphe interface. To access the download manager, select **File > Download Manager**.
 
 Download atlases converted to PySisyphe format (*.xvol)
 =======================================================
