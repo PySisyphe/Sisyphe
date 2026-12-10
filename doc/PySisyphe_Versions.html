@@ -14311,10 +14311,14 @@
 <li><p>core.sisypheTransform</p></li>
 <li><p>core.sisypheTool</p></li>
 <li><p>core.sisypheFiducialBox</p></li>
+<li><p>core.sisypheSettings</p></li>
 <li><p>gui.dialogSplash</p></li>
 <li><p>gui.dialogResample</p></li>
 <li><p>gui.windowSisyphe</p></li>
 <li><p>widgets.attributeWidgets</p></li>
+<li><p>widgets.sliceViewWidgets</p></li>
+<li><p>widgets.projectionViewWidget</p></li>
+<li><p>widgets.volumeViewWidget</p></li>
 </ul>
 </div></blockquote>
 </li>
@@ -14382,6 +14386,16 @@
 </ul>
 </div></blockquote>
 </li>
+<li><p>core.sisypheSettings.SisypheTooltips</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>new setTooltipWidth() method</p></li>
+<li><p>new getTooltipWidth() method</p></li>
+<li><p>new getFieldValue() method</p></li>
+<li><p>update __init__() method</p></li>
+</ul>
+</div></blockquote>
+</li>
 <li><p>gui.dialogSplash.DialogSplash</p>
 <blockquote>
 <div><ul class="simple">
@@ -14443,6 +14457,18 @@
 </ul>
 </div></blockquote>
 </li>
+<li><p>widgets.sliceViewWidgets.SliceViewWidget</p></li>
+<li><p>widgets.sliceViewWidgets.SliceReorientViewWidget</p></li>
+<li><p>widgets.sliceViewWidgets.SliceRegistrationViewWidget</p></li>
+<li><p>widgets.sliceViewWidgets.SliceROIViewWidget</p></li>
+<li><p>widgets.projectionViewWidget.ProjectionViewWidget</p></li>
+<li><p>widgets.volumeViewWidget.VolumeViewWidget</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>update __init__() method</p></li>
+</ul>
+</div></blockquote>
+</li>
 </ul>
 </div></blockquote>
 </li>
@@ -14464,6 +14490,21 @@
 <blockquote>
 <div><ul class="simple">
 <li><p>setter method for self._weighted</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>core.sisypheSettings.SisypheTooltips.setTooltipWidth()</p></li>
+<li><p>core.sisypheSettings.SisypheTooltips.getTooltipWidth()</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>getter and setter methods for the _nbchar attribute (maximum tooltip width in characters, default 80)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>core.sisypheSettings.SisypheTooltips.getFieldValue()</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>formats the tooltip width to the maximum number of characters specified by the self.__nbchar attribute</p></li>
 </ul>
 </div></blockquote>
 </li>
@@ -14594,6 +14635,13 @@
 </ul>
 </div></blockquote>
 </li>
+<li><p>core.sisypheSettings.SisypheTooltips.__init__()</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>add self._nbchar attribute, maximum tooltip width in characters (default 80)</p></li>
+</ul>
+</div></blockquote>
+</li>
 <li><p>gui.dialogSplash.DialogSplash.__init__()</p>
 <blockquote>
 <div><ul class="simple">
@@ -14661,6 +14709,18 @@
 <div><ul class="simple">
 <li><p>add self._lockAll(), to lock all tools before interaction</p></li>
 <li><p>bug fix, replace n &gt; 0 with n &gt; 1</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>widgets.sliceViewWidgets.SliceViewWidget.__init__()</p></li>
+<li><p>widgets.sliceViewWidgets.SliceReorientViewWidget.__init__()</p></li>
+<li><p>widgets.sliceViewWidgets.SliceRegistrationViewWidget.__init__()</p></li>
+<li><p>widgets.sliceViewWidgets.SliceROIViewWidget.__init__()</p></li>
+<li><p>widgets.projectionViewWidget.ProjectionViewWidget.__init__()</p></li>
+<li><p>widgets.volumeViewWidget.VolumeViewWidget.__init__()</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>tooltip correction (self._tooltipstr)</p></li>
 </ul>
 </div></blockquote>
 </li>
