@@ -77,7 +77,7 @@ Download PySisyphe
 Two portable versions are available on the Windows platform: the [PyInstaller](https://pyinstaller.org/en/stable/) frozen version and the standalone version. The standalone version features a complete Python installation isolated from the host system, to which users can add packages using pip from the IPython console integrated into the PySisyphe interface. In contrast, the "frozen" version cannot be customized by the user. It is not possible to install new packages on it, and the pip command is disabled. The builds for MacOS and Linux are currently available only as frozen versions.
 
 Direct link to frozen versions:
-- Windows x64, python 3.12 [PySisyphe 1.16.08 python 3.12 build 20-12-2026]()
+- Windows x64, python 3.12 [PySisyphe 1.16.08 python 3.12 build 20-12-2026](https://mega.nz/file/Kw1QxQ7L#smlkYb5ECXVXDSOopVkaE_0qi101R_PM3k2RFEOxUEI)
 - MacOS 11+ x64, python 3.12 [PySisyphe 1.13.24 python 3.12 build 20-12-2026](https://mega.nz/file/LtVSybzK#ZHNs9fW6EazbdfzZ9nGYMwT2aa2Kfsq8a1mkxkH-P1s)
 - Linux Ubuntu 26.04 LTS x64, python 3.12 [PySisyphe 1.13.24 python 3.12 build 20-12-2026](https://mega.nz/file/ik8BXBqY#97oVRkna-rJGfF0mybTNQF18nNmG-Ju7zttVfoNeLlo)
 
