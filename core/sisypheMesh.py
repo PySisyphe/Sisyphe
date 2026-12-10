@@ -2537,7 +2537,7 @@ class SisypheMesh(object):
             # Revision 03/12/2026 >
             if QApplication.instance() is not None: QApplication.processEvents()
             img = SisypheVolume(mask)
-            self.createIsosurface(img, 50, fill, decimate, clean, smooth, niter, factor, algo, largest)
+            self.createIsosurface(img, 50, sigma, fill, decimate, clean, smooth, niter, factor, algo, largest)
             c = roi.getColor()
             self._name = roi.getName()
             self.setColor(c[0], c[1], c[2])

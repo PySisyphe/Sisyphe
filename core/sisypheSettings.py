@@ -1541,6 +1541,7 @@ class SisypheTooltips(SisypheSettings):
     object -> SisypheSettings -> SisypheTooltips
 
     Creation: 05/10/2024
+    Last revision: 10/12/2026
     """
     # Class method
 
@@ -1576,3 +1577,30 @@ class SisypheTooltips(SisypheSettings):
         SisypheTooltips instance constructor.
         """
         super().__init__()
+        # < Revision 10/12/2026
+        self._nbchar: int = 80
+        # Revision 10/12/2026 >
+
+    # Public method
+
+    # < Revision 10/12/2026
+    # add setTooltipWidth method
+    def setTooltipWidth(self, v: int = 80) -> None:
+        self._nbchar = v
+    # Revision 10/12/2026 >
+
+    # < Revision 10/12/2026
+    # add getTooltipWidth method
+    def getTooltipWidht(self) -> int:
+        return self._nbchar
+    # Revision 10/12/2026 >
+
+    # < Revision 10/12/2026
+    # add getFieldValue metho
+    def getFieldValue(self, section: str, field: str) -> str:
+        r = super().getFieldValue(section, field)
+        if isinstance(r, str):
+            r = "<div style='width: 80ch;'>{}</div>".format(r)
+        else: r =''
+        return r
+    # Revision 10/12/2026 >
