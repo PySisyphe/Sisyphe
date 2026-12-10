@@ -52,7 +52,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_toolbar.html">Toolbar</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Thumbnail bar</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#thumbnails">Thumbnails</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#popup-menu">Popup menu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#context-menu">Context menu</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#lut-widget">LUT widget</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#overlay-widget">Overlay widget</a></li>
 </ul>
@@ -65,7 +65,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_multicomponentview.html">Multi-component view widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_database.html">Database Manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_browser.html">File browser</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshots manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshot manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_ipython.html">IPython console</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroi.html">ROI tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroitools.html">ROI Tools tab of the dock</a></li>
@@ -82,7 +82,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Diffusion.html">Diffusion menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Window.html">Window menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html">PySisyphe file extensions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySiSyphe files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySisyphe files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API/index.html">Core API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API2/index.html">Widgets &amp; dialogs API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_license.html">License</a></li>
@@ -118,17 +118,17 @@
 <span id="page-thumbnailbar"></span><h1>Thumbnail bar<a class="headerlink" href="#thumbnail-bar" title="Link to this heading"></a></h1>
 <ul class="simple">
 <li><p><a class="reference internal" href="#thumb-section-thumbnail"><span class="std std-ref">Thumbnails</span></a></p></li>
-<li><p><a class="reference internal" href="#thumb-section-popup"><span class="std std-ref">Popup menu</span></a></p></li>
+<li><p><a class="reference internal" href="#thumb-section-popup"><span class="std std-ref">Context menu</span></a></p></li>
 <li><p><a class="reference internal" href="#thumb-section-lut"><span class="std std-ref">LUT widget</span></a></p></li>
 <li><p><a class="reference internal" href="#thumb-section-overlay"><span class="std std-ref">Overlay widget</span></a></p></li>
 </ul>
-<p>The thumbnail bar is displayed below toolbar. Volumes opened in PySisyphe are displayed as thumbnails in this bar.</p>
+<p>The thumbnail bar is displayed below the toolbar. Volumes opened in PySisyphe are displayed as thumbnails in this bar.</p>
 <p>To open a volume, double-click on an empty space in the thumbnail bar.</p>
 <p>Right-click on an empty space in the thumbnail bar to display a popup menu:</p>
 <ul class="simple">
-<li><p><strong>Open volume</strong>, to open a volume in the thumbnail bar.</p></li>
-<li><p><strong>Save all volume(s)</strong>, to save all volumes opened in the thumbnail bar.</p></li>
-<li><p><strong>Close all volume(s)</strong>, to close all volumes opened in the thumbnail bar.</p></li>
+<li><p><strong>Open volume</strong>: open a volume in the thumbnail bar.</p></li>
+<li><p><strong>Save all volume(s)</strong>: save all volumes opened in the thumbnail bar.</p></li>
+<li><p><strong>Close all volume(s)</strong>: close all volumes opened in the thumbnail bar.</p></li>
 </ul>
 <section id="thumbnails">
 <span id="thumb-section-thumbnail"></span><h2>Thumbnails<a class="headerlink" href="#thumbnails" title="Link to this heading"></a></h2>
@@ -137,63 +137,63 @@
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p>Thumbnail volume has three possible states:</p>
+<p>A thumbnail volume has three possible states:</p>
 <ul class="simple">
-<li><p><strong>No color border</strong>: volume of the current thumbnail is neither displayed as a reference nor as an overlay in the central viewing area (slice view, orthogonal view, synchronized view, projection vien or multi-component view)</p></li>
-<li><p><strong>Blue border</strong>: volume of the current thumbnail is displayed as reference in the central viewing area (slice view, orthogonal view, synchronized view, projection view or multi-component view)</p></li>
-<li><p><strong>White border</strong>: volume of the current thumbnail is displayed as overlay in the central viewing area (slice view, orthogonal view, synchronized view, projection view or multi-component view)</p></li>
+<li><p><strong>No color border</strong>: the volume of the current thumbnail is neither displayed as a reference nor as an overlay in the central viewing area (slice view, orthogonal view, synchronized view, projection view, or multi-component view).</p></li>
+<li><p><strong>Blue border</strong>: the volume of the current thumbnail is displayed as a reference in the central viewing area (slice view, orthogonal view, synchronized view, projection view, or multi-component view).</p></li>
+<li><p><strong>White border</strong>: the volume of the current thumbnail is displayed as an overlay in the central viewing area (slice view, orthogonal view, synchronized view, projection view, or multi-component view).</p></li>
 </ul>
-<p>A tooltip pops when mouse pointer remains over a thumbnail. It shows all the thumbnail’s volume attributes.</p>
+<p>A tooltip appears when the mouse pointer remains over a thumbnail. It shows all of the thumbnail’s volume attributes.</p>
 </section>
-<section id="popup-menu">
-<span id="thumb-section-popup"></span><h2>Popup menu<a class="headerlink" href="#popup-menu" title="Link to this heading"></a></h2>
-<p>Left-Click on the lower right of the thumbnail (on the three dots “…”), or right-click on any part of the thumbnail to show a popup menu:</p>
+<section id="context-menu">
+<span id="thumb-section-popup"></span><h2>Context menu<a class="headerlink" href="#context-menu" title="Link to this heading"></a></h2>
+<p>Left-click on the lower right of the thumbnail (on the three dots “…”), or right-click on any part of the thumbnail to show a context menu:</p>
 <ul>
-<li><p><strong>Display in slice view</strong>, display the thumbnail volume as reference in the slice view. Select the thumbnail volume (blue border) if it is not.</p></li>
-<li><p><strong>Display in orthogonal view</strong>, display the thumbnail volume as reference in the orthogonal view. Select the thumbnail volume (blue border) if it is not.</p></li>
-<li><p><strong>Display in synchronized view</strong>, display the thumbnail volume as reference in the synchronized view. Select the thumbnail volume (blue border) if it is not.</p></li>
-<li><p><strong>Display in projection view</strong>, display the thumbnail volume as reference in the projection view. Select the thumbnail volume (blue border) if it is not.</p></li>
-<li><p><strong>Display in multi-component view</strong>, display the thumbnail volume as reference in the multi-component view. Select the thumbnail volume (blue border) if it is not.</p></li>
-<li><p><strong>Display in all views</strong>, display the thumbnail volume as reference in all views (slice view, orthogonal view, synchronized view, projection view, multi-component view). Select the thumbnail volume (blue border) if it is not.</p></li>
-<li><p><strong>Remove from all views</strong>, close all views and unselect the thumbnail volume.</p></li>
-<li><p><strong>Display as overlay</strong>, display the thumbnail volume as overlay in views.</p></li>
-<li><p><strong>Save</strong>, save the thumbnail volume.</p></li>
-<li><p><strong>Save as…</strong>, display a dialog box to save thumbnail volume with a new file name.</p></li>
-<li><p><strong>Save current component</strong>, save the current component of the thumbnail volume. This menu is displayed only for multi-component thumbnail volume.</p></li>
-<li><p><strong>Save current component as…</strong>, display a dialog box to save the current component of the thumbnail volume. This menu is displayed only for multi-component thumbnail volume.</p></li>
-<li><p><strong>Save RGP copy as…</strong>, convert the current thumbnail volume to RGB format, then display a dialog box to save it. This menu is displayed only for single-component thumbnail volume.</p></li>
-<li><p><strong>Save lightness copy as…</strong>, convert the current thumbnail volume to lightness scalar format, then display a dialog box to save it. This menu is displayed only for thumbnail volume in RGB format.</p></li>
-<li><p><strong>Save luminance copy as…</strong>, convert the current thumbnail volume to luminance scalar format (RGB to HSL conversion), then display a dialog box to save it. This menu is displayed only for humbnail volume in RGB format.</p></li>
-<li><p><strong>Copy to console</strong>, to copy the thumbnail volume as a variable in the PySisyhe console. One of the following formats is selected in the submenu: SisypheVolume (variable name ‘vol’), SimpleITKImage (variable name ‘sitkv’), ITKImage (variable name ‘itkv’), VTKImageData (variable name ‘vtkv’), ANTsImage (antsv), NibabelImage (variable name ‘nibv’), or numpy ndarray (transposed or not, variable name ‘npv’).</p></li>
-<li><p><strong>Split multi-component…</strong>, to create single-component volumes from the current multi-component thumbnail volume. This menu is displayed only for multi-component thumbnail volume.</p></li>
-<li><p><strong>Close</strong>, close the thumbnail volume.</p></li>
+<li><p><strong>Display in slice view</strong>: display the thumbnail volume as a reference in the slice view. Select the thumbnail volume (blue border) if it is not already selected.</p></li>
+<li><p><strong>Display in orthogonal view</strong>: display the thumbnail volume as a reference in the orthogonal view. Select the thumbnail volume (blue border) if it is not already selected.</p></li>
+<li><p><strong>Display in synchronized view</strong>: display the thumbnail volume as a reference in the synchronized view. Select the thumbnail volume (blue border) if it is not already selected.</p></li>
+<li><p><strong>Display in projection view</strong>: display the thumbnail volume as a reference in the projection view. Select the thumbnail volume (blue border) if it is not already selected.</p></li>
+<li><p><strong>Display in multi-component view</strong>: display the thumbnail volume as a reference in the multi-component view. Select the thumbnail volume (blue border) if it is not already selected.</p></li>
+<li><p><strong>Display in all views</strong>: display the thumbnail volume as a reference in all views (slice view, orthogonal view, synchronized view, projection view, multi-component view). Select the thumbnail volume (blue border) if it is not already selected.</p></li>
+<li><p><strong>Remove from all views</strong>: close all views and unselect the thumbnail volume.</p></li>
+<li><p><strong>Display as overlay</strong>: display the thumbnail volume as an overlay in views.</p></li>
+<li><p><strong>Save</strong>: save the thumbnail volume.</p></li>
+<li><p><strong>Save as…</strong>: display a dialog box to save the thumbnail volume with a new file name.</p></li>
+<li><p><strong>Save current component</strong>: save the current component of the thumbnail volume. This menu is displayed only for a multi-component thumbnail volume.</p></li>
+<li><p><strong>Save current component as…</strong>: display a dialog box to save the current component of the thumbnail volume. This menu is displayed only for a multi-component thumbnail volume.</p></li>
+<li><p><strong>Save RGP copy as…</strong>: convert the current thumbnail volume to RGB format, then display a dialog box to save it. This menu is displayed only for a single-component thumbnail volume.</p></li>
+<li><p><strong>Save lightness copy as…</strong>: convert the current thumbnail volume to lightness scalar format, then display a dialog box to save it. This menu is displayed only for a thumbnail volume in RGB format.</p></li>
+<li><p><strong>Save luminance copy as…</strong>: convert the current thumbnail volume to luminance scalar format (RGB to HSL conversion), then display a dialog box to save it. This menu is displayed only for a thumbnail volume in RGB format.</p></li>
+<li><p><strong>Copy to console</strong>: copy the thumbnail volume as a variable in the PySisyphe console. One of the following formats is selected in the submenu: SisypheVolume (variable name ‘vol’), SimpleITKImage (variable name ‘sitkv’), ITKImage (variable name ‘itkv’), VTKImageData (variable name ‘vtkv’), ANTsImage (antsv), NibabelImage (variable name ‘nibv’), or NumPy ndarray (transposed or not, variable name ‘npv’).</p></li>
+<li><p><strong>Split multi-component…</strong>: create single-component volumes from the current multi-component thumbnail volume. This menu is displayed only for a multi-component thumbnail volume.</p></li>
+<li><p><strong>Close</strong>: close the thumbnail volume.</p></li>
 <li><p><strong>Windowing &gt;</strong></p>
 <blockquote>
 <div><ul class="simple">
-<li><p><strong>Automatic window…</strong>, automatic windowing of the Look-Up-Table colormap.</p></li>
-<li><p><strong>Default window…</strong>, set windowing of the Look-Up-Table colormap to default (lower window = minimum array value and upper window = maximum array value)</p></li>
-<li><p><strong>Brain window</strong>, reserved to CT modality. Set windowing to enhance brain contrast.</p></li>
-<li><p><strong>Bone window</strong>, reserved to CT modality. Set windowing to enhance bone contrast.</p></li>
-<li><p><strong>Metallic window</strong>, reserved to CT modality. Set windowing to enhance metallic contrast.</p></li>
+<li><p><strong>Automatic window…</strong>: automatic windowing of the Lookup table colormap.</p></li>
+<li><p><strong>Default window…</strong>: set windowing of the Lookup table colormap to default (lower window = minimum array value and upper window = maximum array value).</p></li>
+<li><p><strong>Brain window</strong>: reserved for the CT modality. Set windowing to enhance brain contrast.</p></li>
+<li><p><strong>Bone window</strong>: reserved for the CT modality. Set windowing to enhance bone contrast.</p></li>
+<li><p><strong>Metallic window</strong>: reserved for the CT modality. Set windowing to enhance metallic contrast.</p></li>
 </ul>
 </div></blockquote>
 </li>
-<li><p><strong>Anonymize</strong>, Anonymize the thumbnail volume.</p></li>
-<li><p><strong>Edit attributes…</strong>, display a <a class="reference internal" href="PySisyphe_File.html#menu-section-attributes"><span class="std std-ref">Edit attributes</span></a> dialog box to edit attributes (identity, acquisition, image) of the thumbnail volume.</p></li>
-<li><p><strong>Edit labels…</strong>, display a <a class="reference internal" href="PySisyphe_File.html#menu-section-editlabels"><span class="std std-ref">Edit volume labels</span></a> dialog box to edit the labels of the current thumbnail volume. This menu is displayed only for thumbnail label volume (LB modality).</p></li>
-<li><p><strong>Set Origin to default</strong>, set origin attribute of the thumbnail volume to default i.e. (0.0, 0.0, 0.0).</p></li>
-<li><p><strong>Set Directions to default</strong>, Set directions attribute of the thumbnail volume to default i.e. (0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0).</p></li>
-<li><p><strong>Set Modality</strong>, change modality attribute of the thumbnail volume (<strong>CT</strong> computed tomography, <strong>LB</strong> label volume, <strong>MR</strong> magnetic Resonance, <strong>NM</strong> single photon emission tomography, <strong>PT</strong> positon emission tomography, <strong>TP</strong> template).</p></li>
-<li><p><strong>Datatype conversion</strong>, change array value datatype of the thumbnail volume (<strong>int8</strong>, <strong>int16</strong>, <strong>int32</strong>, <strong>int64</strong>, <strong>unit8</strong>, <strong>uint16</strong>, <strong>uint32</strong>, <strong>uint64</strong>, <strong>float32</strong>, <strong>float64</strong>).</p></li>
-<li><p><strong>Descriptive statistics</strong>, display a dialog box giving descriptive statistics of the thumbnail volume (minimum, 5th percentile, 25th percentile, median, 75th percentile, 95th percentile, std, mean, skewness, kurtosis).</p></li>
-<li><p><strong>View Dicom attributes…</strong>, display a <a class="reference internal" href="PySisyphe_File.html#menu-section-xmldcm"><span class="std std-ref">XML Dicom attributes</span></a> dialog box.</p></li>
-<li><p><strong>Add to database</strong>, add the thumbnail volume to the patient database.</p></li>
-<li><p><strong>AC-PC selection…</strong>, display a <a class="reference internal" href="PySisyphe_Registration.html#menu-section-acpc"><span class="std std-ref">AC-PC selection</span></a> dialog box to select anterior and posterior commissure of the thumbnail volume.</p></li>
-<li><p><strong>Reorientation…</strong>, display a <a class="reference internal" href="PySisyphe_Registration.html#menu-section-reorient"><span class="std std-ref">Volume reorientation</span></a> dialog box to reorient the thumbnail volume and/or change the field-of-view.</p></li>
-<li><p><strong>Stereotactic frame detection…</strong>, display a <a class="reference internal" href="PySisyphe_Registration.html#menu-section-frame"><span class="std std-ref">Frame-based registration</span></a> dialog box for detecting fiducial markers of a Leksell stereotaxic frame of the thumbnail volume.</p></li>
-<li><p><strong>Flip</strong>, flip axes of the thumbnail volume (left/right axis, anterior/posterior axis, or cranial/caudal axis).</p></li>
-<li><p><strong>Swap axis</strong>, permute volume axes (swap axis order to <strong>y-z-x</strong>, <strong>z-x-y</strong>, <strong>x-z-y</strong>, <strong>y-z-x</strong>, or <strong>z-y-x</strong>).</p></li>
-<li><p><strong>Remove neck slices</strong>, Remove the lowest slices of the neck, typically for 3D MR acquired with a sagittal orientation</p></li>
+<li><p><strong>Anonymize</strong>: anonymize the thumbnail volume.</p></li>
+<li><p><strong>Edit attributes…</strong>: display the <a class="reference internal" href="PySisyphe_File.html#menu-section-attributes"><span class="std std-ref">Edit attributes</span></a> dialog box to edit attributes (identity, acquisition, image) of the thumbnail volume.</p></li>
+<li><p><strong>Edit labels…</strong>: display the <a class="reference internal" href="PySisyphe_File.html#menu-section-editlabels"><span class="std std-ref">Edit volume labels</span></a> dialog box to edit the labels of the current thumbnail volume. This menu is displayed only for a thumbnail label volume (LB modality).</p></li>
+<li><p><strong>Set Origin to default</strong>: set the origin attribute of the thumbnail volume to default, i.e., (0.0, 0.0, 0.0).</p></li>
+<li><p><strong>Set Directions to default</strong>: Set the directions attribute of the thumbnail volume to default, i.e., (0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0).</p></li>
+<li><p><strong>Set Modality</strong>: change the modality attribute of the thumbnail volume (<strong>CT</strong> computed tomography, <strong>LB</strong> label volume, <strong>MR</strong> magnetic resonance, <strong>NM</strong> single photon emission tomography, <strong>PT</strong> positron emission tomography, <strong>TP</strong> template).</p></li>
+<li><p><strong>Datatype conversion</strong>: change the array value data type of the thumbnail volume (<strong>int8</strong>, <strong>int16</strong>, <strong>int32</strong>, <strong>int64</strong>, <strong>unit8</strong>, <strong>uint16</strong>, <strong>uint32</strong>, <strong>uint64</strong>, <strong>float32</strong>, <strong>float64</strong>).</p></li>
+<li><p><strong>Descriptive statistics</strong>: display a dialog box giving descriptive statistics of the thumbnail volume (minimum, 5th percentile, 25th percentile, median, 75th percentile, 95th percentile, std, mean, skewness, kurtosis).</p></li>
+<li><p><strong>View Dicom attributes…</strong>: display the <a class="reference internal" href="PySisyphe_File.html#menu-section-xmldcm"><span class="std std-ref">XML Dicom attributes</span></a> dialog box.</p></li>
+<li><p><strong>Add to database</strong>: add the thumbnail volume to the patient database.</p></li>
+<li><p><strong>AC-PC selection…</strong>: display the <a class="reference internal" href="PySisyphe_Registration.html#menu-section-acpc"><span class="std std-ref">AC-PC selection</span></a> dialog box to select theanterior and posterior commissures of the thumbnail volume.</p></li>
+<li><p><strong>Reorientation…</strong>: display the <a class="reference internal" href="PySisyphe_Registration.html#menu-section-reorient"><span class="std std-ref">Volume reorientation</span></a> dialog box to reorient the thumbnail volume and/or change the field-of-view.</p></li>
+<li><p><strong>Stereotactic frame detection…</strong>: display the <a class="reference internal" href="PySisyphe_Registration.html#menu-section-frame"><span class="std std-ref">Frame-based registration</span></a> dialog box for detecting fiducial markers of a Leksell stereotactic frame of the thumbnail volume.</p></li>
+<li><p><strong>Flip</strong>: flip axes of the thumbnail volume (left/right axis, anterior/posterior axis, or cranial/caudal axis).</p></li>
+<li><p><strong>Swap axis</strong>: permute volume axes (swap axis order to <strong>y-z-x</strong>, <strong>z-x-y</strong>, <strong>x-z-y</strong>, <strong>y-z-x</strong>, or <strong>z-y-x</strong>).</p></li>
+<li><p><strong>Remove neck slices</strong>: remove the lowest slices of the neck, typically for 3D MR acquired with a sagittal orientation.</p></li>
 </ul>
 </section>
 <section id="lut-widget">
@@ -203,16 +203,16 @@
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p>A Look-Up-Table (LUT) colormap widget is displayed last in the popup menu.</p>
-<p>The upper part of the widget shows the extent of the windowing as a yellow frame (1) overlaid on the volume histogram. The left edge of the frame represents the lower threshold, the right edge the upper threshold. Threshold values are written vertically in the center of each edge. The frame can be moved by pressing the left mouse button and dragging. Press the left mouse button and drag to move the left or right border (2, click inner part inside the frame).</p>
-<p>At the bottom of the widget, there are two boxes to the left and right (4, 5). They display and modify the range of volume values, from minimum (left box) to maximum (right box). The combobox in the middle (3) allows you to change the LUT colormap. Left-click the “Default” button to reset the windowing of the Look-Up-Table colormap. Left-click the “Auto” button to perform an automatic windowing of the Look-Up-Table colormap (window inf. = first percentile &amp; window sup. = the 99th percentile of the image’s grayscale distribution). The order of colors in the colormap can be reversed with the “Reverse” check box.</p>
+<p>A lookup table (LUT) colormap widget is displayed last in the context menu.</p>
+<p>The upper part of the widget shows the extent of the windowing as a yellow frame (1) overlaid on the volume histogram. The left edge of the frame represents the lower threshold, and the right edge represents the upper threshold. Threshold values are written vertically in the center of each edge. The frame can be moved by pressing the left mouse button and dragging. Press the left mouse button and drag to move the left or right border (2, click the inner part inside the frame).</p>
+<p>At the bottom of the widget, there are two boxes on the left and right (4, 5). They display and modify the range of volume values, from minimum (left box) to maximum (right box). The combo box in the middle (3) allows you to change the LUT colormap. Left-click the “Default” button to reset the windowing of the lookup table. Left-click the “Auto” button to perform automatic windowing of the lookup table colormap (lower window = 1st percentile &amp; upper window = 99th percentile of the image’s grayscale distribution). The order of colors in the colormap can be reversed with the “Reverse” checkbox.</p>
 </section>
 <section id="overlay-widget">
 <span id="thumb-section-overlay"></span><h2>Overlay widget<a class="headerlink" href="#overlay-widget" title="Link to this heading"></a></h2>
-<p>When the thumbnail volume is displayed as overlay, new widgets are displayed above the LUT widget:</p>
+<p>When the thumbnail volume is displayed as an overlay, new widgets are displayed above the LUT widget:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="_images/view.png"><img alt="view" src="_images/view.png" style="width: 32.0px; height: 32.0px;" /></a> show/hide overlay.</p></li>
-<li><p>horizontal slide bar to change overlay opacity (from 0 to 100%).</p></li>
+<li><p><a class="reference internal" href="_images/view.png"><img alt="view" src="_images/view.png" style="width: 32.0px; height: 32.0px;" /></a> show/hide the overlay.</p></li>
+<li><p>horizontal slider to change the overlay opacity (from 0 to 100%).</p></li>
 </ul>
 </section>
 </section>

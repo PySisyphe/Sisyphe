@@ -59,7 +59,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_multicomponentview.html">Multi-component view widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_database.html">Database Manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_browser.html">File browser</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshots manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshot manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_ipython.html">IPython console</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">ROI tab of the dock</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#roi-list">ROI list</a></li>
@@ -82,7 +82,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Diffusion.html">Diffusion menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Window.html">Window menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html">PySisyphe file extensions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySiSyphe files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySisyphe files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API/index.html">Core API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API2/index.html">Widgets &amp; dialogs API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_license.html">License</a></li>
@@ -122,60 +122,60 @@
 <li><p><a class="reference internal" href="#roi-section-icon-bar"><span class="std std-ref">Icon bar</span></a></p></li>
 <li><p><a class="reference internal" href="#roi-section-set-operators"><span class="std std-ref">Set Operators</span></a></p></li>
 </ul>
-<p>ROIs are editable in slice view and synchronized view widgets.</p>
+<p>ROIs are editable in the <a class="reference internal" href="PySisyphe_sliceview.html#page-sliceview"><span class="std std-ref">Slice view widget</span></a> and <a class="reference internal" href="PySisyphe_synchronizedview.html#page-synchronizedview"><span class="std std-ref">Synchronized view widget</span></a>.</p>
 <section id="roi-list">
 <span id="roi-section-roi-list"></span><h2>ROI list<a class="headerlink" href="#roi-list" title="Link to this heading"></a></h2>
-<p>ROI list frame at the top. Left-click to select a ROI element in the list (blue outline in Windows platform, blue background in MasOS platform).</p>
+<p>ROI list frame at the top. Left-click to select a ROI element in the list (blue outline on Windows, blue background on macOS).</p>
 </section>
 <section id="roi-item">
 <span id="roi-section-roi-item"></span><h2>ROI item<a class="headerlink" href="#roi-item" title="Link to this heading"></a></h2>
 <p>ROI item widgets:</p>
 <dl class="simple">
-<dt><strong>Check box</strong></dt><dd><p>Some processes are performed on checked ROI(s) such as export, duplicate, distance map, mesh conversion and set operators.</p>
+<dt><strong>Check box</strong></dt><dd><p>Some processes are performed on checked ROI(s), such as export, duplication, distance mapping, mesh conversion and set operations.</p>
 </dd>
-<dt><strong>Edit box</strong></dt><dd><p>To display and edit ROI name.</p>
+<dt><strong>Edit box</strong></dt><dd><p>Displays and edits the ROI name.</p>
 </dd>
 <dt><a class="reference internal" href="_images/view.png"><img alt="view" src="_images/view.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to toogle ROI visibility in the view widget(s).</p>
 </dd>
-<dt><a class="reference internal" href="_images/opacity.png"><img alt="opacity" src="_images/opacity.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to select ROI opacity in the view widget(s) (0.0 transparent, 1.0 opaque). Left-click on the slider to increment or decrement the opacity by ten percent. There are also keyboard shortcuts for the slider. The left or up arrow keys decrement the opacity by one percent. The right or down arrow keys increment the opacity by one percent. The PageUp key decrements the opacity by ten percent. The PageDown key increments the opacity by ten percent. The Home key sets the opacity to zero percent (transparent). The End key sets the opacity to one hundred percent (opaque).</p>
+<dt><a class="reference internal" href="_images/opacity.png"><img alt="opacity" src="_images/opacity.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to select ROI opacity in the view widget(s) (0.0 transparent, 1.0 opaque). Left-click on the slider to increment or decrement the opacity by 10%. There are also keyboard shortcuts for the slider. The left or up arrow keys decrement the opacity by 1%. The right or down arrow keys increment the opacity by 1%. The PageUp key decrements the opacity by 10%. The PageDown key increments the opacity by 10%. The Home key sets the opacity to 0% (transparent). The End key sets the opacity to 100% (opaque).</p>
 </dd>
 <dt><a class="reference internal" href="_images/palette.png"><img alt="palette" src="_images/palette.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a ROI color dialog.</p>
 </dd>
-<dt><a class="reference internal" href="_images/save1.png"><img alt="save" src="_images/save1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to save ROI (PySisyphe ROI file, .xroi), ROI name is used as file name.</p>
+<dt><a class="reference internal" href="_images/save1.png"><img alt="save" src="_images/save1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to save the ROI (PySisyphe ROI file, .xroi), the ROI name is used as the file name.</p>
 </dd>
-<dt><a class="reference internal" href="_images/cross.png"><img alt="cross" src="_images/cross.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to remove ROI from list and from view widget(s).</p>
+<dt><a class="reference internal" href="_images/cross.png"><img alt="cross" src="_images/cross.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to remove the ROI from the list and from the view widget(s).</p>
 </dd>
 </dl>
 </section>
 <section id="icon-bar">
 <span id="roi-section-icon-bar"></span><h2>Icon bar<a class="headerlink" href="#icon-bar" title="Link to this heading"></a></h2>
-<p>Icon bar below ROI list:</p>
+<p>Icon bar below the ROI list:</p>
 <dl class="simple">
-<dt><a class="reference internal" href="_images/open1.png"><img alt="open" src="_images/open1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show ROI selection dialog (PySisyphe ROI file, .xroi), adds selected ROI(s) to the list and displays them in the view widget(s). <strong>This ROI must be in the same space as the reference volume displayed in the view widget i.e. same space ID</strong>.</p>
+<dt><a class="reference internal" href="_images/open1.png"><img alt="open" src="_images/open1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show the ROI selection dialog (PySisyphe ROI file, .xroi), which adds selected ROI(s) to the list and displays them in the view widget(s). <strong>This ROI must be in the same space as the reference volume displayed in the view widget, i.e. the same space ID</strong>.</p>
 </dd>
 <dt><a class="reference internal" href="_images/add.png"><img alt="add" src="_images/add.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to add a new empty ROI to the list.</p>
 </dd>
-<dt><a class="reference internal" href="_images/save1.png"><img alt="save" src="_images/save1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to save all ROI(s) of the list.</p>
+<dt><a class="reference internal" href="_images/save1.png"><img alt="save" src="_images/save1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to save all ROI(s) in the list.</p>
 </dd>
 <dt><a class="reference internal" href="_images/delete2.png"><img alt="delete" src="_images/delete2.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to remove all ROI(s) from the list and from the view widget(s).</p>
 </dd>
 <dt><a class="reference internal" href="_images/console.png"><img alt="console" src="_images/console.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to copy checked ROI(s) to the PySisyphe console as a list of SisypheROI instances (variable name ‘rois’).</p>
 </dd>
-<dt><a class="reference internal" href="_images/view.png"><img alt="view" src="_images/view.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show/hide all ROI(s) of the list.</p>
+<dt><a class="reference internal" href="_images/view.png"><img alt="view" src="_images/view.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show/hide all ROI(s) in the list.</p>
 </dd>
 <dt><a class="reference internal" href="_images/cross.png"><img alt="cross" src="_images/cross.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to remove checked ROI(s) from the list and from the view widget(s).</p>
 </dd>
-<dt><a class="reference internal" href="_images/export.png"><img alt="export" src="_images/export.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to export checked ROI(s), supported formats are: PySisysphe volume (.xvol), Nifti, Nrrd, Minc, Numpy, vtk or DICOM RTSTRUCT.</p>
+<dt><a class="reference internal" href="_images/export.png"><img alt="export" src="_images/export.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to export checked ROI(s). Supported formats are: PySisysphe volume (.xvol), Nifti, Nrrd, Minc, NumPy, VTK or DICOM RTSTRUCT.</p>
 </dd>
-<dt><a class="reference internal" href="_images/duplicate.png"><img alt="duplicate" src="_images/duplicate.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to add a copy of the selected ROI in the list.</p>
+<dt><a class="reference internal" href="_images/duplicate.png"><img alt="duplicate" src="_images/duplicate.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to add a copy of the selected ROI to the list.</p>
 </dd>
-<dt><a class="reference internal" href="_images/check.png"><img alt="check" src="_images/check.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to check all ROI(s) of the list.</p>
+<dt><a class="reference internal" href="_images/check.png"><img alt="check" src="_images/check.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to check all ROI(s) in the list.</p>
 </dd>
-<dt><a class="reference internal" href="_images/uncheck.png"><img alt="uncheck" src="_images/uncheck.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to uncheck all ROI(s) of the list.</p>
+<dt><a class="reference internal" href="_images/uncheck.png"><img alt="uncheck" src="_images/uncheck.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to uncheck all ROI(s) in the list.</p>
 </dd>
-<dt><a class="reference internal" href="_images/map.png"><img alt="map" src="_images/map.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to open a popup menu that will calculate and save distance maps of the checked ROI(s). The distance map labels each voxels of the image with the euclidean distance to the nearest boundary of the ROI. Two types of distance maps can be calculated, either with positive values outside the ROI (menu outside positive) or, conversely, with positive values inside the ROI (menu inside positive).</p>
+<dt><a class="reference internal" href="_images/map.png"><img alt="map" src="_images/map.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to open a menu to calculate and save distance maps of the checked ROI(s). The distance map labels each voxels of the image with the Euclidean distance to the nearest boundary of the ROI. Two types of distance maps can be calculated: either with positive values outside the ROI (<strong>Outside positive</strong> menu option) or, conversely, with positive values inside the ROI (<strong>Inside positive</strong> menu option).</p>
 </dd>
-<dt><a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to convert checked ROI(s) to mesh(es) and save.</p>
+<dt><a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to convert checked ROI(s) to mesh(es) and save them.</p>
 </dd>
 <dt><a class="reference internal" href="_images/texture.png"><img alt="texture" src="_images/texture.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process texture features of checked ROI(s). A dialog box is displayed in which you can select the texture features (<a class="reference external" href="https://pyradiomics.readthedocs.io/en/latest/features.html">feature definition</a>) and kernel radius (in voxels) used by some texture operators.</p>
 </dd>
@@ -185,15 +185,15 @@
 </section>
 <section id="set-operators">
 <span id="roi-section-set-operators"></span><h2>Set Operators<a class="headerlink" href="#set-operators" title="Link to this heading"></a></h2>
-<p>Set operators icons at the bottom:</p>
+<p>Set operator icons at the bottom:</p>
 <dl class="simple">
-<dt><a class="reference internal" href="_images/union.png"><img alt="union" src="_images/union.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process union of the checked ROI(s), adds result to the ROI list and displays it in the view widget(s).</p>
+<dt><a class="reference internal" href="_images/union.png"><img alt="union" src="_images/union.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process the union of the checked ROI(s), which adds the result to the ROI list and displays it in the view widget(s).</p>
 </dd>
-<dt><a class="reference internal" href="_images/intersection.png"><img alt="intersection" src="_images/intersection.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process intersection of the checked ROI(s), adds result to the ROI list and displays it in the view widget(s).</p>
+<dt><a class="reference internal" href="_images/intersection.png"><img alt="intersection" src="_images/intersection.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process the intersection of the checked ROI(s), which adds the result to the ROI list and displays it in the view widget(s).</p>
 </dd>
-<dt><a class="reference internal" href="_images/difference.png"><img alt="difference" src="_images/difference.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process difference betwenn selected ROI and checked ROI(s), adds result to the ROI list and displays it in the view widget(s).</p>
+<dt><a class="reference internal" href="_images/difference.png"><img alt="difference" src="_images/difference.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process the difference between the selected ROI and checked ROI(s), which adds the result to the ROI list and displays it in the view widget(s).</p>
 </dd>
-<dt><a class="reference internal" href="_images/differencesym.png"><img alt="differencesym" src="_images/differencesym.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process symmetric difference betwenn selected ROI and checked ROI(s), adds result to the ROI list and displays it in the view widget(s).</p>
+<dt><a class="reference internal" href="_images/differencesym.png"><img alt="differencesym" src="_images/differencesym.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process the symmetric difference between the selected ROI and checked ROI(s), which adds the result to the ROI list and displays it in the view widget(s).</p>
 </dd>
 </dl>
 </section>

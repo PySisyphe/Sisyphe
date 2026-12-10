@@ -59,7 +59,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_multicomponentview.html">Multi-component view widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_database.html">Database Manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_browser.html">File browser</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshots manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshot manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_ipython.html">IPython console</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroi.html">ROI tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroitools.html">ROI Tools tab of the dock</a></li>
@@ -83,7 +83,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Diffusion.html">Diffusion menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Window.html">Window menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html">PySisyphe file extensions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySiSyphe files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySisyphe files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API/index.html">Core API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API2/index.html">Widgets &amp; dialogs API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_license.html">License</a></li>
@@ -124,26 +124,26 @@
 <li><p><a class="reference internal" href="#mesh-section-mesh-tools"><span class="std std-ref">Mesh tools</span></a></p></li>
 <li><p><a class="reference internal" href="#mesh-section-mesh-settings"><span class="std std-ref">Mesh settings</span></a></p></li>
 </ul>
-<p>Meshes are displayed only in orthogonal view widget.</p>
+<p>Meshes are displayed only in the <span class="xref std std-ref">page-orthogonalview:</span>.</p>
 <section id="mesh-list">
 <span id="mesh-section-mesh-list"></span><h2>Mesh list<a class="headerlink" href="#mesh-list" title="Link to this heading"></a></h2>
-<p>Mesh list frame at the top. Left-click to select a mesh element in the list (blue outline in Windows platform, blue background in MasOS platform).</p>
+<p>Mesh list frame at the top. Left-click to select a mesh element in the list (blue outline on Windows, blue background in MasOS).</p>
 </section>
 <section id="mesh-item">
 <span id="mesh-section-mesh-item"></span><h2>Mesh item<a class="headerlink" href="#mesh-item" title="Link to this heading"></a></h2>
 <p>Mesh item widgets:</p>
 <dl>
-<dt><strong>Check box</strong></dt><dd><p>Some processes are performed on checked mesh(es) such as removing, export, duplicate, overlay, filtering, isotropic dilatation, isotropic shrinking, set operators, and features.</p>
+<dt><strong>Check box</strong></dt><dd><p>Some processes are performed on checked mesh(es), such as removal, export, duplicate, overlay, filtering, isotropic dilatation, isotropic shrinking, set operations, and feature extraction.</p>
 </dd>
-<dt><strong>Edit box</strong></dt><dd><p>To display and edit mesh name.</p>
+<dt><strong>Edit box</strong></dt><dd><p>Displays and edits the mesh name.</p>
 </dd>
-<dt><a class="reference internal" href="_images/view.png"><img alt="view" src="_images/view.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to toogle mesh visibility in the orthogonal view widget</p>
+<dt><a class="reference internal" href="_images/view.png"><img alt="view" src="_images/view.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to toggle mesh visibility in the orthogonal view widget.</p>
 </dd>
-<dt><a class="reference internal" href="_images/opacity.png"><img alt="opacity" src="_images/opacity.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to select mesh opacity in the orthogonal view widget (0.0 transparent, 1.0 opaque). Left-click on the slider to increment or decrement the opacity by ten percent. There are also keyboard shortcuts for the slider. The left or up arrow keys decrement the opacity by one percent. The right or down arrow keys increment the opacity by one percent. The PageUp key decrements the opacity by ten percent. The PageDown key increments the opacity by ten percent. The Home key sets the opacity to zero percent (transparent). The End key sets the opacity to one hundred percent (opaque).</p>
+<dt><a class="reference internal" href="_images/opacity.png"><img alt="opacity" src="_images/opacity.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to select mesh opacity in the orthogonal view widget (0.0 transparent, 1.0 opaque). Left-click on the slider to increment or decrement the opacity by ten percent. There are also keyboard shortcuts for the slider. The left or up arrow keys decrement the opacity by one percent. The right or down arrow keys increment the opacity by one percent. The PageUp key decrements the opacity by 10%. There are also keyboard shortcuts for the slider. The Left or Up arrow keys decrement the opacity by 1%. The Right or Down arrow keys increment the opacity by 1%. The Page Up key decrements the opacity by 10%. The Page Down key increments the opacity by 10%. The Home key sets the opacity to 0% (transparent). The End key sets the opacity to 100% (opaque).</p>
 </dd>
 <dt><a class="reference internal" href="_images/palette.png"><img alt="palette" src="_images/palette.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a mesh color dialog and change the mesh color.</p>
 </dd>
-<dt><a class="reference internal" href="_images/meshsetting.png"><img alt="meshsetting" src="_images/meshsetting.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a mesh dialog to edit mesh properties (ambient factor, diffuse factor, specular factor, specular power, metallic factor, roughness factor, algorithm of rendering i.e. Flat/Gouraud/Phong/PBR, vertex visibility, edge visibility, point size, line width, vertex color, edge color, render point as sphere, render line as tube).</p>
+<dt><a class="reference internal" href="_images/meshsetting.png"><img alt="meshsetting" src="_images/meshsetting.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a mesh dialog to edit mesh properties (ambient factor, diffuse factor, specular factor, specular power, metallic factor, roughness factor, rendering algorithm, i.e. Flat/Gouraud/Phong/PBR, vertex visibility, edge visibility, point size, line width, vertex color, edge color, render points as spheres, render lines as tubes).</p>
 <p>Lighting &amp; Material properties:</p>
 <blockquote>
 <div><ul class="simple">
@@ -178,86 +178,86 @@
 </ul>
 </div></blockquote>
 </dd>
-<dt><a class="reference internal" href="_images/rotate.png"><img alt="rotate" src="_images/rotate.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu for applying rigid geometric transformation to the mesh:</p>
+<dt><a class="reference internal" href="_images/rotate.png"><img alt="rotate" src="_images/rotate.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu for applying a rigid geometric transformation to the mesh:</p>
 <ul class="simple">
-<li><p>edit box <strong>Tx</strong>: apply an x-axis translation in mm to the mesh, its position is updated in the orthogonal view widget.</p></li>
-<li><p>edit box <strong>Ty</strong>: apply an y-axis translation in mm to the mesh, its position is updated in the orthogonal view widget.</p></li>
-<li><p>edit box <strong>Tz</strong>: apply an z-axis translation in mm to the mesh, its position is updated in the orthogonal view widget.</p></li>
-<li><p>edit box <strong>Rx</strong>: apply a rotation in degrees around the x-axis to the mesh, its position is updated in the orthogonal view widget.</p></li>
-<li><p>edit box <strong>Ry</strong>: apply a rotation in degrees around the y-axis to the mesh, its position is updated in the orthogonal view widget.</p></li>
-<li><p>edit box <strong>Rz</strong>: apply a rotation in degrees around the z-axis to the mesh, its position is updated in the orthogonal view widget.</p></li>
-<li><p><strong>Clear</strong> button, clear translations and rotations (set to 0.0), mesh position is updated in the orthogonal view widget.</p></li>
-<li><p><strong>Align mesh center to cursor</strong>, move the mesh barycenter to the current cursor position in the orthogonal view widget.</p></li>
-<li><p><strong>Resample mesh</strong>, resample mesh vertices with current geometric transformation (edit boxes). Resampling is no longer reversible, it is therefore advisable to apply it to a copy of the original mesh.</p></li>
+<li><p><strong>Tx</strong> edit box: applies an x-axis translation in mm to the mesh, its position is updated in the orthogonal view widget.</p></li>
+<li><p><strong>Ty</strong> edit box: applies a y-axis translation in mm to the mesh, its position is updated in the orthogonal view widget.</p></li>
+<li><p><strong>Tz</strong> edit box: applies a z-axis translation in mm to the mesh, its position is updated in the orthogonal view widget.</p></li>
+<li><p><strong>Rx</strong> edit box: applies a rotation in degrees around the x-axis to the mesh, its position is updated in the orthogonal view widget.</p></li>
+<li><p><strong>Ry</strong> edit box: applies a rotation in degrees around the y-axis to the mesh, its position is updated in the orthogonal view widget.</p></li>
+<li><p><strong>Rz</strong> edit box: applies a rotation in degrees around the z-axis to the mesh, its position is updated in the orthogonal view widget.</p></li>
+<li><p><strong>Clear</strong> button: clears translations and rotations (sets them to 0.0), the mesh position is updated in the orthogonal view widget.</p></li>
+<li><p><strong>Align mesh center to cursor</strong>: moves the mesh barycenter to the current cursor position in the orthogonal view widget.</p></li>
+<li><p><strong>Resample mesh</strong>: resamples mesh vertices with the current geometric transformation (edit boxes). Resampling is irreversible, it is therefore advisable to apply it to a copy of the original mesh.</p></li>
 </ul>
 </dd>
-<dt><a class="reference internal" href="_images/save1.png"><img alt="save" src="_images/save1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to save mesh (PySisyphe mesh file, .xmesh), mesh name is used as file name.</p>
+<dt><a class="reference internal" href="_images/save1.png"><img alt="save" src="_images/save1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to the save mesh (PySisyphe mesh file, .xmesh), the mesh name is used as the file name.</p>
 </dd>
-<dt><a class="reference internal" href="_images/cross.png"><img alt="cross" src="_images/cross.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to remove mesh from list and from orthogonal view widget.</p>
+<dt><a class="reference internal" href="_images/cross.png"><img alt="cross" src="_images/cross.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to remove the mesh from the list and from the orthogonal view widget.</p>
 </dd>
 </dl>
 </section>
 <section id="icon-bar">
 <span id="mesh-section-icon-bar"></span><h2>Icon bar<a class="headerlink" href="#icon-bar" title="Link to this heading"></a></h2>
-<p>Icon bar below mesh list:</p>
+<p>Icon bar below the mesh list:</p>
 <dl class="simple">
-<dt><a class="reference internal" href="_images/open1.png"><img alt="open" src="_images/open1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show mesh selection dialog (PySisyphe mesh file, .xmesh), adds selected mesh(es) to the mesh list and displays them in the orthogonal view widget. <strong>This mesh must be in the same space as the reference volume displayed in the view widget i.e. same space ID</strong>.</p>
+<dt><a class="reference internal" href="_images/open1.png"><img alt="open" src="_images/open1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show the mesh selection dialog (PySisyphe mesh file, .xmesh), which adds selected mesh(es) to the mesh list and displays them in the orthogonal view widget. <strong>This mesh must be in the same space as the reference volume displayed in the view widgetn i.e. the same space ID</strong>.</p>
 </dd>
-<dt><a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to add outer surface mesh to the list and displays it in the orthogonal view widget. The isosurface algorithm used to generate mesh is specified in <a class="reference internal" href="#mesh-section-mesh-settings"><span class="std std-ref">Mesh settings</span></a> (<strong>Contour</strong>, <strong>Marching Cube</strong> or <strong>Flying Edge</strong>). The generated mesh is postprocessed according to the filtering parameters in <a class="reference internal" href="#mesh-section-mesh-tools"><span class="std std-ref">Mesh tools</span></a>.</p>
+<dt><a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to add the outer surface mesh to the list and display it in the orthogonal view widget. The isosurface algorithm used to generate the mesh is specified in <a class="reference internal" href="#mesh-section-mesh-settings"><span class="std std-ref">Mesh settings</span></a> (<strong>Contour</strong>, <strong>Marching Cube</strong> or <strong>Flying Edge</strong>). The generated mesh is postprocessed according to the filtering parameters in <a class="reference internal" href="#mesh-section-mesh-tools"><span class="std std-ref">Mesh tools</span></a>.</p>
 </dd>
-<dt><a class="reference internal" href="_images/sphere.png"><img alt="sphere" src="_images/sphere.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show a menu to add a sphere mesh to the list. Edit the sphere radius in mm (default 10 mm). Select menu <strong>Add sphere mesh</strong> to display it at the cursor position in the orthogonal view widget.</p>
+<dt><a class="reference internal" href="_images/sphere.png"><img alt="sphere" src="_images/sphere.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show a menu to add a sphere mesh to the list. Edit the sphere radius in mm (default 10 mm). Select <strong>Add sphere mesh</strong> from the menu to display it at the cursor position in the orthogonal view widget.</p>
 </dd>
-<dt><a class="reference internal" href="_images/cube.png"><img alt="cube" src="_images/cube.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show a menu to add a cube mesh to the list. Edit sizes in each axis in mm (default 10 mm). Select menu <strong>Add parallelepiped mesh</strong> to display it at the cursor position in the orthogonal view widget.</p>
+<dt><a class="reference internal" href="_images/cube.png"><img alt="cube" src="_images/cube.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show a menu to add a cube mesh to the list. Edit sizes along each axis in mm (default 10 mm). Select <strong>Add parallelepiped mesh</strong> from the menu to display it at the cursor position in the orthogonal view widget.</p>
 </dd>
-<dt><a class="reference internal" href="_images/save1.png"><img alt="save" src="_images/save1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to save all mesh(es) of the list.</p>
+<dt><a class="reference internal" href="_images/save1.png"><img alt="save" src="_images/save1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to save all mesh(es) in the list.</p>
 </dd>
 <dt><a class="reference internal" href="_images/delete2.png"><img alt="delete" src="_images/delete2.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to remove all mesh(es) from the list and from the orthogonal view widget.</p>
 </dd>
-<dt><a class="reference internal" href="_images/console.png"><img alt="console" src="_images/console.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to copy checked Mesh(es) to the PySisyphe console as a list of SisypheMesh instances (variable name ‘meshes’).</p>
+<dt><a class="reference internal" href="_images/console.png"><img alt="console" src="_images/console.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to copy checked mesh(es) to the PySisyphe console as a list of SisypheMesh instances (variable name ‘meshes’).</p>
 </dd>
-<dt><a class="reference internal" href="_images/view.png"><img alt="view" src="_images/view.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show/hide all mesh(es) of the list.</p>
+<dt><a class="reference internal" href="_images/view.png"><img alt="view" src="_images/view.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show/hide all mesh(es) in the list.</p>
 </dd>
 <dt><a class="reference internal" href="_images/cross.png"><img alt="cross" src="_images/cross.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to remove checked mesh(es) from the list and from the orthogonal view widget.</p>
 </dd>
 <dt><a class="reference internal" href="_images/export.png"><img alt="export" src="_images/export.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to export checked mesh(es) (supported formats OBJ, STL, VTK, XMLVTK).</p>
 </dd>
-<dt><a class="reference internal" href="_images/check.png"><img alt="check" src="_images/check.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to check all mesh(es) of the list.</p>
+<dt><a class="reference internal" href="_images/check.png"><img alt="check" src="_images/check.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to check all mesh(es) in the list.</p>
 </dd>
-<dt><a class="reference internal" href="_images/uncheck.png"><img alt="uncheck" src="_images/uncheck.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to uncheck all mesh(es) of the list.</p>
+<dt><a class="reference internal" href="_images/uncheck.png"><img alt="uncheck" src="_images/uncheck.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to uncheck all mesh(es) in the list.</p>
 </dd>
-<dt><a class="reference internal" href="_images/duplicate.png"><img alt="duplicate" src="_images/duplicate.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to add a copy of the selected mesh in the list.</p>
+<dt><a class="reference internal" href="_images/duplicate.png"><img alt="duplicate" src="_images/duplicate.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to add a copy of the selected mesh to the list.</p>
 </dd>
-<dt><a class="reference internal" href="_images/overlay.png"><img alt="overlay" src="_images/overlay.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu of available volume(s) in the <a class="reference internal" href="PySisyphe_thumbnailbar.html#page-thumbnailbar"><span class="std std-ref">Thumbnail bar</span></a> (reference and overlays) to paint mesh surface with scalars and LUT of this volume.</p>
+<dt><a class="reference internal" href="_images/overlay.png"><img alt="overlay" src="_images/overlay.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu of available volume(s) in the <a class="reference internal" href="PySisyphe_thumbnailbar.html#page-thumbnailbar"><span class="std std-ref">Thumbnail bar</span></a> (reference and overlays) to paint the mesh surface with scalars and the LUT of this volume.</p>
 </dd>
 <dt><a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a thresholding dialog box for selecting upper and lower thresholds used to generate an isosurface mesh (see <a class="reference internal" href="PySisyphe_widgets.html#page-widgets"><span class="std std-ref">widgets</span></a>). The isosurface calculation algorithm can be selected from <a class="reference internal" href="#mesh-section-mesh-tools"><span class="std std-ref">Mesh tools</span></a>. The generated mesh is postprocessed according to the filtering parameters in <a class="reference internal" href="#mesh-section-mesh-tools"><span class="std std-ref">Mesh tools</span></a>.</p>
 </dd>
 <dt><a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show a menu for selecting the ROI(s) to be converted to mesh(es). This menu displays available ROI(s) previously loaded in the ROI list dock, and “ROI from disk” to load ROI(s) from disk. New meshes are added to the mesh list dock. The generated mesh is postprocessed according to the filtering parameters in <a class="reference internal" href="#mesh-section-mesh-tools"><span class="std std-ref">Mesh tools</span></a>.</p>
 </dd>
-<dt><a class="reference internal" href="_images/mesh2roi.png"><img alt="mesh2roi" src="_images/mesh2roi.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click for ROI conversion of the checked mesh(es).</p>
+<dt><a class="reference internal" href="_images/mesh2roi.png"><img alt="mesh2roi" src="_images/mesh2roi.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to convert the checked mesh(es) to ROI(s).</p>
 </dd>
-<dt><a class="reference internal" href="_images/labels1.png"><img alt="labels" src="_images/labels1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to label checked Mesh(es) with labels from an atlas. A dialog box is displayed in which you can select one or more atlases. The results are similar to those described in <a class="reference internal" href="PySisyphe_Functions.html#menu-section-mesh-labeling"><span class="std std-ref">Mesh Labeling</span></a>.</p>
+<dt><a class="reference internal" href="_images/labels1.png"><img alt="labels" src="_images/labels1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to label the checked mesh(es) with labels from an atlas. A dialog box is displayed in which you can select one or more atlases. The results are similar to those described in <a class="reference internal" href="PySisyphe_Functions.html#menu-section-mesh-labeling"><span class="std std-ref">Mesh labeling</span></a>.</p>
 </dd>
 </dl>
 </section>
 <section id="mesh-tools">
 <span id="mesh-section-mesh-tools"></span><h2>Mesh tools<a class="headerlink" href="#mesh-tools" title="Link to this heading"></a></h2>
-<p>Mesh tools below icon bar:</p>
+<p>Mesh tools below the icon bar:</p>
 <dl class="simple">
-<dt><a class="reference internal" href="_images/filter.png"><img alt="filter" src="_images/filter.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to filter the checked mesh(es) of the list. New mesh(es) are added to the list and displayed in the orthogonal view widget. The filtering options are in <a class="reference internal" href="#mesh-section-mesh-settings"><span class="std std-ref">Mesh settings</span></a> (<strong>decimate</strong>, <strong>fill holes</strong>, <strong>clean</strong>, <strong>smooth</strong>, <strong>smooth algorithm</strong>, <strong>smooth iterations</strong>, <strong>smooth relaxation factor</strong> and <strong>smooth pass band</strong>).</p>
+<dt><a class="reference internal" href="_images/filter.png"><img alt="filter" src="_images/filter.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to filter the checked mesh(es) in the list. New mesh(es) are added to the list and displayed in the orthogonal view widget. The filtering options are in <a class="reference internal" href="#mesh-section-mesh-settings"><span class="std std-ref">Mesh settings</span></a> (<strong>decimate</strong>, <strong>fill holes</strong>, <strong>clean</strong>, <strong>smooth</strong>, <strong>smooth algorithm</strong>, <strong>smooth iterations</strong>, <strong>smooth relaxation factor</strong> and <strong>smooth pass band</strong>).</p>
 </dd>
-<dt><a class="reference internal" href="_images/meshexpand.png"><img alt="meshexpand" src="_images/meshexpand.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show a menu to expand the checked mesh(es) of the list. Edit the isotropic margin expansion in mm (default 1.0 mm). Left-click <strong>Dilate mesh</strong> menu to add new mesh(es) to the list and display them in the orthogonal view widget.</p>
+<dt><a class="reference internal" href="_images/meshexpand.png"><img alt="meshexpand" src="_images/meshexpand.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show a menu to expand the checked mesh(es) in the list. Edit the isotropic margin expansion in mm (default 1.0 mm). Left-click <strong>Dilate mesh</strong> in the menu to add new mesh(es) to the list and display them in the orthogonal view widget.</p>
 </dd>
-<dt><a class="reference internal" href="_images/meshshrink.png"><img alt="meshshrink" src="_images/meshshrink.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show a menu to shrink the checked mesh(es) of the list. Edit the isotropic margin shrinking in mm (default 1.0 mm). Left-click <strong>Erode mesh</strong> menu to add new mesh(es) to the list and display them in the orthogonal view widget.</p>
+<dt><a class="reference internal" href="_images/meshshrink.png"><img alt="meshshrink" src="_images/meshshrink.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to show a menu to shrink the checked mesh(es) in the list. Edit the isotropic margin shrinking in mm (default 1.0 mm). Left-click <strong>Erode mesh</strong> in the menu to add new mesh(es) to the list and display them in the orthogonal view widget.</p>
 </dd>
-<dt><a class="reference internal" href="_images/union.png"><img alt="union" src="_images/union.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process union of the checked ROI(s), adds result to the ROI list and displays it in the view widget(s).</p>
+<dt><a class="reference internal" href="_images/union.png"><img alt="union" src="_images/union.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process the union of the checked ROI(s), which adds the result to the ROI list and displays it in the view widget(s).</p>
 </dd>
-<dt><a class="reference internal" href="_images/intersection.png"><img alt="intersection" src="_images/intersection.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process intersection of the checked ROI(s), adds result to the ROI list and displays it in the view widget(s).</p>
+<dt><a class="reference internal" href="_images/intersection.png"><img alt="intersection" src="_images/intersection.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process the intersection of the checked ROI(s), which adds the result to the ROI list and displays it in the view widget(s).</p>
 </dd>
-<dt><a class="reference internal" href="_images/difference.png"><img alt="difference" src="_images/difference.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process difference betwenn selected ROI and checked ROI(s), adds result to the ROI list and displays it in the view widget(s).</p>
+<dt><a class="reference internal" href="_images/difference.png"><img alt="difference" src="_images/difference.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process the difference between the selected ROI and checked ROI(s), which adds the result to the ROI list and displays it in the view widget(s).</p>
 </dd>
-<dt><a class="reference internal" href="_images/differencesym.png"><img alt="differencesym" src="_images/differencesym.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process symmetric difference betwenn selected ROI and checked ROI(s), adds result to the ROI list and displays it in the view widget(s).</p>
+<dt><a class="reference internal" href="_images/differencesym.png"><img alt="differencesym" src="_images/differencesym.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to process the symmetric difference between the selected ROI and checked ROI(s), which adds the result to the ROI list and displays it in the view widget(s).</p>
 </dd>
-<dt><a class="reference internal" href="_images/cubefeature.png"><img alt="cubefeature" src="_images/cubefeature.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to calculate checked mesh(es) geometric features (volume, surface, bounds, center of mass coordinates, major axis vector, mid-axis vector, minor axis vector, sizes in each vector directions) and displays them in a dialog box. Features can be stored in various formats (CSV, JSON, latex TEX, TEXT, Word XLSX, PySisyphe XSHEET). They can be copied to the PySisyphe console as a numpy ndarray variable named ‘df’.</p>
+<dt><a class="reference internal" href="_images/cubefeature.png"><img alt="cubefeature" src="_images/cubefeature.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to calculate the geometric features of the checked mesh(es) (volume, surface, bounds, center of mass coordinates, major axis vector, mid-axis vector, minor axis vector, sizes in each vector direction) and display them in a dialog box. Features can be stored in various formats (CSV, JSON, LaTeX TEX, TEXT, Word XLSX, PySisyphe XSHEET). They can be copied to the PySisyphe console as a NumPy ndarray variable named ‘df’.</p>
 </dd>
 </dl>
 </section>
@@ -286,16 +286,16 @@
 </dl>
 </li>
 <li><dl>
-<dt><strong>Isosurface algorithm</strong> combobox</dt><dd><p>Choose the algorithm used to generate isosurface:</p>
+<dt><strong>Isosurface algorithm</strong> combobox</dt><dd><p>Choose the algorithm used to generate the isosurface:</p>
 <ul>
 <li><p><strong>contour</strong>, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkContourFilter.html">vtkContourFilter class</a>.</p>
 <blockquote>
-<div><p>This is general-purpose, wrapper-style filter that automatically selects the most appropriate underlying contouring algorithm (“Marching Cube” or “Flying Edges”) based on the input dataset type.</p>
+<div><p>This is a general-purpose, wrapper-style filter that automatically selects the most appropriate underlying contouring algorithm (“Marching Cubes” or “Flying Edges”) based on the input dataset type.</p>
 </div></blockquote>
 </li>
 <li><p><strong>marching</strong>, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkMarchingCubes.html">vtkMarchingCubes class</a>.</p>
 <blockquote>
-<div><p>This is the classic industry-standard algorithm. It processes the volume voxel-by-voxel, lookups edge intersections using a 256-case table, and generates triangles to form the isosurface. It is inherently single-threaded in its standard implementation.</p>
+<div><p>This is the classic industry-standard algorithm. It processes the volume voxel-by-voxel, looks up edge intersections using a 256-case table, and generates triangles to form the isosurface. It is inherently single-threaded in its standard implementation.</p>
 </div></blockquote>
 </li>
 <li><p><strong>flying</strong>, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkFlyingEdges3D.html">vtkFlyingEdges3D class</a>.</p>
@@ -308,7 +308,7 @@
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Gaussian kernel sigma</strong></dt><dd><p>Standard deviation, in mm (default 2.0), of the gaussian kernel used to smooth the PySisyphe volume before isosurface processing. Set it to 0.0 to avoid this preprocessing. This setting is used by the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
+<dt><strong>Gaussian kernel sigma</strong></dt><dd><p>Standard deviation, in mm (default 2.0), of the Gaussian kernel used to smooth the PySisyphe volume before isosurface processing. Set it to 0.0 to avoid this preprocessing. This setting is used by the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
 </dd>
 </dl>
 </li>
@@ -318,7 +318,7 @@
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Fill holes</strong> checkbox</dt><dd><p>Identify and fill holes of the mesh. See <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkFillHolesFilter.html">vtkFillHolesFilter class</a>. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
+<dt><strong>Fill holes</strong> checkbox</dt><dd><p>Identify and fill holes in the mesh. See <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkFillHolesFilter.html">vtkFillHolesFilter class</a>. This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
 </dd>
 </dl>
 </li>
@@ -338,14 +338,14 @@
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Fill holes size</strong> editbox</dt><dd><p>Size threshold of the hole that can be filled, radius to the bounding circumsphere containing the hole (default 1000.0). This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
+<dt><strong>Fill holes size</strong> editbox</dt><dd><p>Size threshold of the hole that can be filled, defined as the radius of the bounding circumsphere containing the hole (default 1000.0). This setting is used by the mesh filtering tool and the following mesh creation tools: outer surface mesh <a class="reference internal" href="_images/head.png"><img alt="head" src="_images/head.png" style="width: 32.0px; height: 32.0px;" /></a>, isosurface mesh <a class="reference internal" href="_images/vol2mesh.png"><img alt="vol2mesh" src="_images/vol2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>, mesh from ROI <a class="reference internal" href="_images/roi2mesh.png"><img alt="roi2mesh" src="_images/roi2mesh.png" style="width: 32.0px; height: 32.0px;" /></a>.</p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
 <dt><strong>Smooth algorithm</strong> combobox</dt><dd><p>Choose the mesh smoothing algorithm:</p>
 <ul class="simple">
-<li><p><strong>Sinc</strong> windowed sinc, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkWindowedSincPolyDataFilter.html">vtkWindowedSincPolyDataFilter class</a>.</p></li>
+<li><p><strong>Sinc</strong>, windowed sinc, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkWindowedSincPolyDataFilter.html">vtkWindowedSincPolyDataFilter class</a>.</p></li>
 <li><p><strong>Laplacian</strong>, see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkSmoothPolyDataFilter.html">vtkSmoothPolyDataFilter class</a>.</p></li>
 </ul>
 </dd>

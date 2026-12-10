@@ -59,12 +59,12 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Multi-component view widget</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#controls">Controls:</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#icon-bar">Icon bar</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#popup-menu">Popup menu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#context-menu">Context menu</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_database.html">Database Manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_browser.html">File browser</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshots manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshot manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_ipython.html">IPython console</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroi.html">ROI tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroitools.html">ROI Tools tab of the dock</a></li>
@@ -81,7 +81,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Diffusion.html">Diffusion menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Window.html">Window menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html">PySisyphe file extensions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySiSyphe files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySisyphe files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API/index.html">Core API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API2/index.html">Widgets &amp; dialogs API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_license.html">License</a></li>
@@ -118,57 +118,57 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="#multi-section-controls"><span class="std std-ref">Controls:</span></a></p></li>
 <li><p><a class="reference internal" href="#multi-section-iconbar"><span class="std std-ref">Icon bar</span></a></p></li>
-<li><p><a class="reference internal" href="#multi-section-popup"><span class="std std-ref">Popup menu</span></a></p></li>
+<li><p><a class="reference internal" href="#multi-section-popup"><span class="std std-ref">Context menu</span></a></p></li>
 </ul>
 <img alt="_images/multi-view.png" class="align-center" src="_images/multi-view.png" />
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p>This widget, placed in the central area, displays in a grid the same slice from adjacent volumes of a time series multi-component reference volume. Other volume(s) can overlay the reference (popup menu <strong>Display as overlay</strong> of one or more thumbnail volumes). It does not display ROI, mesh, trajectory/target tools or streamlines (<a class="reference internal" href="PySisyphe_dockmesh.html#page-dockmesh"><span class="std std-ref">Mesh</span></a>, <a class="reference internal" href="PySisyphe_docktarget.html#page-docktarget"><span class="std std-ref">Target/Trajectory</span></a>, <a class="reference internal" href="PySisyphe_docktracking.html#page-docktracking"><span class="std std-ref">Tracking</span></a>).</p>
-<p>The lower part of this widget is occupied by a chart (volume index in the time series on x-axis, signal of the displayed slice on y-axis). A yellow frame covers the indices of adjacent volumes displayed in the grid. Two default curves are generated at the beginnning: mean signal of the displayed slice (in blue) and signal of a single voxel at the cursor position (in orange).</p>
+<p>This widget, placed in the central area, displays in a grid the same slice from adjacent volumes of a time-series multi-component reference volume. Other volume(s) can overlay the reference (using the <strong>Display as overlay</strong> context menu of one or more thumbnail volumes). It does not display ROI, mesh, trajectory/target tools, or streamlines (<a class="reference internal" href="PySisyphe_dockmesh.html#page-dockmesh"><span class="std std-ref">Mesh</span></a>, <a class="reference internal" href="PySisyphe_docktarget.html#page-docktarget"><span class="std std-ref">Target/Trajectory</span></a>, <a class="reference internal" href="PySisyphe_docktracking.html#page-docktracking"><span class="std std-ref">Tracking</span></a>).</p>
+<p>The lower part of this widget is occupied by a chart (volume index in the time series on the x-axis, signal of the displayed slice on the y-axis). A yellow frame covers the indices of adjacent volumes displayed in the grid. Two default curves are generated at the beginning: the mean signal of the displayed slice (blue) and the signal of a single voxel at the cursor position (orange).</p>
 <section id="controls">
 <span id="multi-section-controls"></span><h2>Controls:<a class="headerlink" href="#controls" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>MouseWheel slices through image,</p></li>
-<li><p><strong>Up or Left</strong> key to display previous slice,</p></li>
-<li><p><strong>Down or Right</strong> key to display next slice,</p></li>
-<li><p>MouseWheel + <strong>CTRL</strong> key (CMD key MacOs platform) to change zoom,</p></li>
-<li><p><strong>Up or Left + CTRL</strong> key (CMD key MacOs platform) to zoom out,</p></li>
-<li><p><strong>Down or Right + CTRL</strong> key (CMD key MacOs platform) to zoom in,</p></li>
-<li><p>Left-click to move cursor position,</p></li>
-<li><p>Left-click + <strong>CTRL</strong> key (CMD key MacOs platform) and drag to change zoom,</p></li>
+<li><p>Mouse wheel to scroll through slices,</p></li>
+<li><p><strong>Up or Left</strong> key to display the previous slice,</p></li>
+<li><p><strong>Down or Right</strong> key to display the next slice,</p></li>
+<li><p>MouseWheel + <strong>CTRL</strong> key (CMD key MacOS platform) to change the zoom,</p></li>
+<li><p><strong>Up or Left + CTRL</strong> key (CMD key MacOS platform) to zoom out,</p></li>
+<li><p><strong>Down or Right + CTRL</strong> key (CMD key MacOS platform) to zoom in,</p></li>
+<li><p>Left-click to move the cursor position,</p></li>
+<li><p>Left-click + <strong>CTRL</strong> key (CMD key MacOS platform) and drag to change the zoom,</p></li>
 <li><p>Left-click + <strong>ALT</strong> key and drag to move the viewpoint,</p></li>
-<li><p>Left-click + <strong>SHIFT</strong> key and drag to change window/level,</p></li>
-<li><p>Right-click + <strong>CTRL</strong> Key (CMD key MacOs platform) to show a popup menu.</p></li>
+<li><p>Left-click + <strong>SHIFT</strong> key and drag to change the window/level,</p></li>
+<li><p>Right-click + <strong>CTRL</strong> key (CMD key MacOS platform) to show a context menu.</p></li>
 </ul>
 </section>
 <section id="icon-bar">
 <span id="multi-section-iconbar"></span><h2>Icon bar<a class="headerlink" href="#icon-bar" title="Link to this heading"></a></h2>
-<p>Multi-component view widget includes a vertical icon bar to the left:</p>
+<p>The multi-component view widget includes a vertical icon bar on the left:</p>
 <dl class="simple">
 <dt><a class="reference internal" href="_images/pin.png"><img alt="pin" src="_images/pin.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to select/unselect. When this button is unselected, the icon bar is hidden when the mouse cursor leaves it. The icon bar is displayed when the mouse cursor is moved to the left border of the grid. If this button is selected, the icon bar is always visible.</p>
 </dd>
-<dt><a class="reference internal" href="_images/fullscreen.png"><img alt="fullscreen" src="_images/fullscreen.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to select/unselect. Toggle between full-screen and normal display modes. In full-screen mode, the slice view widget is extended to the full screen. Press <strong>F11</strong> or <strong>ESC</strong> key to exit full-screen mode.</p>
+<dt><a class="reference internal" href="_images/fullscreen.png"><img alt="fullscreen" src="_images/fullscreen.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to select/unselect. Toggle between full-screen and normal display modes. In full-screen mode, the multi-component view widget is extended to the full-screen. Press the <strong>F11</strong> or <strong>ESC</strong> key to exit full-screen mode.</p>
 </dd>
-<dt><a class="reference internal" href="_images/grid.png"><img alt="grid" src="_images/grid.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Change the number of grid cells (slices). Proposed number of rows/columns: <strong>1x1</strong> (<strong>1</strong> shortkey), <strong>1x2</strong> (<strong>2</strong> shortkey), <strong>1x3</strong> (<strong>3</strong> shortkey)), <strong>2x2</strong> (<strong>4</strong> shortkey), <strong>2x3</strong> (<strong>6</strong> shortkey), <strong>3x3</strong> (<strong>9</strong> shortkey).</p>
+<dt><a class="reference internal" href="_images/grid.png"><img alt="grid" src="_images/grid.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Change the number of grid cells (slices). Proposed numbers of rows/columns: <strong>1x1</strong> (<strong>1</strong> shortcut key), <strong>1x2</strong> (<strong>2</strong> shortcut key), <strong>1x3</strong> (<strong>3</strong> shortcut key)), <strong>2x2</strong> (<strong>4</strong> shortcut key), <strong>2x3</strong> (<strong>6</strong> shortcut key), and <strong>3x3</strong> (<strong>9</strong> shortcut key).</p>
 </dd>
-<dt><a class="reference internal" href="_images/dimx.png"><img alt="dimx" src="_images/dimx.png" style="width: 32.0px; height: 32.0px;" /></a> <a class="reference internal" href="_images/dimy.png"><img alt="dimy" src="_images/dimy.png" style="width: 32.0px; height: 32.0px;" /></a> <a class="reference internal" href="_images/dimz.png"><img alt="dimz" src="_images/dimz.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Change orientation of slices (<strong>A</strong>, <strong>C</strong>, <strong>S</strong> shortkeys).</p>
+<dt><a class="reference internal" href="_images/dimx.png"><img alt="dimx" src="_images/dimx.png" style="width: 32.0px; height: 32.0px;" /></a> <a class="reference internal" href="_images/dimy.png"><img alt="dimy" src="_images/dimy.png" style="width: 32.0px; height: 32.0px;" /></a> <a class="reference internal" href="_images/dimz.png"><img alt="dimz" src="_images/dimz.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Change the orientation of slices (<strong>A</strong>, <strong>C</strong>, and <strong>S</strong> shortcut keys).</p>
 </dd>
-<dt><a class="reference internal" href="_images/right1.png"><img alt="right" src="_images/right1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to increase indices of adjacent volumes displayed in the grid. The graph’s yellow frame moves to the right (<strong>PageDown</strong> shortkey).</p>
+<dt><a class="reference internal" href="_images/right1.png"><img alt="right" src="_images/right1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to increase the indices of adjacent volumes displayed in the grid. The graph’s yellow frame moves to the right (<strong>PageDown</strong> shortcut key).</p>
 </dd>
-<dt><a class="reference internal" href="_images/left1.png"><img alt="left" src="_images/left1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to decrease indices of adjacent volumes displayed in the grid. The graph’s yellow frame moves to the left (<strong>PageUp</strong> shortkey).</p>
+<dt><a class="reference internal" href="_images/left1.png"><img alt="left" src="_images/left1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to decrease the indices of adjacent volumes displayed in the grid. The graph’s yellow frame moves to the left (<strong>PageUp</strong> shortcut key).</p>
 </dd>
-<dt><a class="reference internal" href="_images/minus.png"><img alt="minus" src="_images/minus.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display previous slice (<strong>Up</strong> or <strong>Left</strong> shortkeys).</p>
+<dt><a class="reference internal" href="_images/minus.png"><img alt="minus" src="_images/minus.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display the previous slice (<strong>Up</strong> or <strong>Left</strong> shortcut keys).</p>
 </dd>
-<dt><a class="reference internal" href="_images/plus.png"><img alt="plus" src="_images/plus.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display next slice (<strong>Down</strong> or <strong>Right</strong> shortkeys).</p>
+<dt><a class="reference internal" href="_images/plus.png"><img alt="plus" src="_images/plus.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display the next slice (<strong>Down</strong> or <strong>Right</strong> shortcut keys).</p>
 </dd>
-<dt><a class="reference internal" href="_images/expand.png"><img alt="expand" src="_images/expand.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to select/unselect. Expand the selected cell to the whole widget surface (<strong>+</strong> shortkey).</p>
+<dt><a class="reference internal" href="_images/expand.png"><img alt="expand" src="_images/expand.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to select/unselect. Expand the selected cell to the whole widget surface (<strong>+</strong> shortcut key).</p>
 </dd>
-<dt><a class="reference internal" href="_images/zoomin.png"><img alt="zoomin" src="_images/zoomin.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to zoom in (<strong>CTRL Up</strong> shortkey or <strong>CTRL</strong> MouseWheel).</p>
+<dt><a class="reference internal" href="_images/zoomin.png"><img alt="zoomin" src="_images/zoomin.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to zoom in (<strong>CTRL Up</strong> shortcut key or <strong>CTRL</strong> MouseWheel).</p>
 </dd>
-<dt><a class="reference internal" href="_images/zoomout.png"><img alt="zoomout" src="_images/zoomout.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to zoom out (<strong>CTRL Down</strong> shortkey or <strong>CTRL</strong> MouseWheel).</p>
+<dt><a class="reference internal" href="_images/zoomout.png"><img alt="zoomout" src="_images/zoomout.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to zoom out (<strong>CTRL Down</strong> shortcut key or <strong>CTRL</strong> MouseWheel).</p>
 </dd>
-<dt><a class="reference internal" href="_images/zoom1.png"><img alt="zoom1" src="_images/zoom1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to apply default zoom (<strong>0</strong> shortkey).</p>
+<dt><a class="reference internal" href="_images/zoom1.png"><img alt="zoom1" src="_images/zoom1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to apply the default zoom (<strong>0</strong> shortcut key).</p>
 </dd>
 </dl>
 <dl class="simple" id="multi-section-action">
@@ -178,73 +178,73 @@
 <li><p><strong>Zoom</strong>, change the zoom factor by pressing the left mouse button and dragging.</p></li>
 <li><p><strong>Level/window</strong>, change the window thresholds by pressing the left mouse button and dragging.</p></li>
 <li><p><strong>Cursor follows mouse</strong>, in this mode, the cursor position follows the mouse without clicking.</p></li>
-<li><p><strong>Centered cursor</strong>, in this mode, slice viewpoint is moved and centered on the point clicked with the left mouse button.</p></li>
+<li><p><strong>Centered cursor</strong>, in this mode, the slice viewpoint is moved and centered on the point clicked with the left mouse button.</p></li>
 <li><p><strong>No action</strong>, exit action mode.</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="simple" id="multi-section-show">
-<dt><a class="reference internal" href="_images/show.png"><img alt="show" src="_images/show.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and set widget visibility.</p>
+<dt><a class="reference internal" href="_images/show.png"><img alt="show" src="_images/show.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and set widget visibility:</p>
 <ul class="simple">
-<li><p><strong>cursor</strong> (<strong>x</strong> shortkey), cursor visbility (horizontal and vertical white lines intersect).</p></li>
-<li><p><strong>Information</strong> (<strong>i</strong> shortkey), information visibility. Various information can be displayed in each corner of the cell n, (type of information is selected with <a class="reference internal" href="_images/info.png"><img alt="info" src="_images/info.png" style="width: 32.0px; height: 32.0px;" /></a> button).</p></li>
-<li><p><strong>Orientation labels</strong> (<strong>l</strong> shortkey), orientation labels visibility: <strong>L</strong> (left), <strong>R</strong> (right), <strong>S</strong> (superior), <strong>I</strong> (inferior), <strong>A</strong> (anterior), <strong>P</strong> (posterior).</p></li>
-<li><p><strong>Orientation marker</strong> (<strong>m</strong> shortkey), orientation marker visibility, 3D marker can be displayed at bottom-right (type of marker is selected with <a class="reference internal" href="_images/info.png"><img alt="info" src="_images/info.png" style="width: 32.0px; height: 32.0px;" /></a> button).</p></li>
-<li><p><strong>Colorbar</strong> (<strong>b</strong> shortkey), colorbar visibility (select colorbar position with <a class="reference internal" href="_images/lut.png"><img alt="lut" src="_images/lut.png" style="width: 32.0px; height: 32.0px;" /></a> button).</p></li>
-<li><p><strong>Ruler</strong> (<strong>r</strong> shortkey), ruler visibility (select colorbar position with <a class="reference internal" href="_images/axis.png"><img alt="axis" src="_images/axis.png" style="width: 32.0px; height: 32.0px;" /></a> button).</p></li>
-<li><p><strong>Tooltip</strong> (<strong>t</strong> shortkey), tooltip visibility.</p></li>
-<li><p><strong>Chart</strong> (<strong>g</strong> shortkey), chart visibility</p></li>
-<li><p><strong>Line/font properties</strong> (<strong>p</strong> shortkey) to edit line properties (line width in pixels, color and opacity) and font properties (font name, size and scale factor).</p></li>
+<li><p><strong>Cursor</strong> (<strong>x</strong> shortcut key): cursor visibility (horizontal and vertical white lines intersect).</p></li>
+<li><p><strong>Information</strong> (<strong>i</strong> shortcut key): information visibility. Various information can be displayed in each corner of the cell, (the type of information is selected with the <a class="reference internal" href="_images/info.png"><img alt="info" src="_images/info.png" style="width: 32.0px; height: 32.0px;" /></a> button).</p></li>
+<li><p><strong>Orientation labels</strong> (<strong>l</strong> shortcut key): orientation labels visibility: <strong>L</strong> (left), <strong>R</strong> (right), <strong>S</strong> (superior), <strong>I</strong> (inferior), <strong>A</strong> (anterior), and <strong>P</strong> (posterior).</p></li>
+<li><p><strong>Orientation marker</strong> (<strong>m</strong> shortcut key): orientation marker visibility. A 3D marker can be displayed at the bottom-right corner (the type of marker is selected with the the <a class="reference internal" href="_images/info.png"><img alt="info" src="_images/info.png" style="width: 32.0px; height: 32.0px;" /></a> button).</p></li>
+<li><p><strong>Colorbar</strong> (<strong>b</strong> shortcut key): colorbar visibility (select the colorbar position with the <a class="reference internal" href="_images/lut.png"><img alt="lut" src="_images/lut.png" style="width: 32.0px; height: 32.0px;" /></a> button).</p></li>
+<li><p><strong>Ruler</strong> (<strong>r</strong> shortcut key): ruler visibility (select the ruler position with the <a class="reference internal" href="_images/axis.png"><img alt="axis" src="_images/axis.png" style="width: 32.0px; height: 32.0px;" /></a> button).</p></li>
+<li><p><strong>Tooltip</strong> (<strong>t</strong> shortcut key): tooltip visibility.</p></li>
+<li><p><strong>Chart</strong> (<strong>g</strong> shortcut key): chart visibility.</p></li>
+<li><p><strong>Line/font properties</strong> (<strong>p</strong> shortcut key) to edit line properties (line width in pixels, color, and opacity) and font properties (font name, size, and scale factor).</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="simple" id="multi-section-info">
-<dt><a class="reference internal" href="_images/info.png"><img alt="info" src="_images/info.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and select the type of information displayed, if <a class="reference internal" href="_images/show.png"><img alt="show" src="_images/show.png" style="width: 32.0px; height: 32.0px;" /></a> <strong>information</strong> is checked.</p>
+<dt><a class="reference internal" href="_images/info.png"><img alt="info" src="_images/info.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and select the type of information displayed if <a class="reference internal" href="_images/show.png"><img alt="show" src="_images/show.png" style="width: 32.0px; height: 32.0px;" /></a> <strong>information</strong> is checked.</p>
 <ul class="simple">
-<li><p><strong>Identity</strong>, patient identity (firstname, lastname, birthdate) at top-left corner.</p></li>
-<li><p><strong>Image attributes</strong>, image attributes (ID, matrix size, field-of-view, voxel spacing, datatype) at top-right corner.</p></li>
-<li><p><strong>Acquisition attributes</strong>, acquisition attributes (orientation, modality, sequence, date of scan) at bottom-left.</p></li>
-<li><p><strong>World coordinate</strong>, world coordinates in mm at mouse position.</p></li>
-<li><p><strong>AC-PC</strong>, relative AC-PC world coordinates in mm at mouse position (if anterior and posterior commissures are selected first).</p></li>
-<li><p><strong>ICBM coordinate</strong>, MNI space coordinates at mouse position (if spatial normalization has been performed for the current volume).</p></li>
-<li><p><strong>Leksell coordinate</strong>, Leksell space coordinates at mouse position (if fiducial markers of a Leksell stereotaxic frame are first detected).</p></li>
-<li><p><strong>Voxel value</strong>, scalar value of voxel at mouse position.</p></li>
-<li><p><strong>Voxel overlay value</strong>, overlay scalar value of voxel at mouse position. The current color bar becomes that of the selected overlay.</p></li>
-<li><p><strong>Orientation marker shape</strong>, Cube with <strong>L</strong>-<strong>R</strong>-<strong>S</strong>-<strong>I</strong>-<strong>A</strong>-<strong>P</strong> labels on its faces, 3D brain, 3D head, 3D bust, 3D body or 3D axes.</p></li>
+<li><p><strong>Identity</strong>: patient identity (first name, last name, birth date) at the top-left corner.</p></li>
+<li><p><strong>Image attributes</strong>, image attributes (ID, matrix size, field-of-view, voxel spacing, data type) at the top-right corner.</p></li>
+<li><p><strong>Acquisition attributes</strong>: acquisition attributes (orientation, modality, sequence, study date) at the bottom-left corner.</p></li>
+<li><p><strong>World coordinate</strong>: world coordinates in mm at the mouse position (RAS+ convention: origin at the left, posterior, inferior corner).</p></li>
+<li><p><strong>AC-PC</strong>: relative AC-PC world coordinates in mm at the mouse position (if anterior and posterior commissures are selected first).</p></li>
+<li><p><strong>ICBM coordinate</strong>: MNI space coordinates at the mouse position (if spatial normalization has been performed for the current volume).</p></li>
+<li><p><strong>Leksell coordinate</strong>: Leksell space coordinates at the mouse position (if fiducial markers of a Leksell stereotactic frame are first detected).</p></li>
+<li><p><strong>Voxel value</strong>: scalar value of the voxel at the mouse position.</p></li>
+<li><p><strong>Voxel overlay value</strong>: overlay scalar value of the voxel at the mouse position. The current colorbar becomes that of the selected overlay.</p></li>
+<li><p><strong>Orientation marker shape</strong>: cube with <strong>L</strong>-<strong>R</strong>-<strong>S</strong>-<strong>I</strong>-<strong>A</strong>-<strong>P</strong> labels on its faces, 3D brain, 3D head, 3D bust, 3D body, or 3D axes.</p></li>
 </ul>
 </dd>
-<dt><a class="reference internal" href="_images/lut.png"><img alt="lut" src="_images/lut.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and select the colorbar position: <strong>left</strong>, <strong>right</strong>, <strong>top</strong> or <strong>bottom</strong> border.</p>
+<dt><a class="reference internal" href="_images/lut.png"><img alt="lut" src="_images/lut.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and select the colorbar position: <strong>left</strong>, <strong>right</strong>, <strong>top</strong>, or <strong>bottom</strong> border.</p>
 </dd>
-<dt><a class="reference internal" href="_images/axis.png"><img alt="axis" src="_images/axis.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and select ruler position: <strong>left</strong>, <strong>right</strong>, <strong>top</strong> or <strong>bottom</strong> border.</p>
+<dt><a class="reference internal" href="_images/axis.png"><img alt="axis" src="_images/axis.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and select the ruler position: <strong>left</strong>, <strong>right</strong>, <strong>top</strong>, or <strong>bottom</strong> border.</p>
 </dd>
 </dl>
 <dl class="simple" id="multi-section-ruler">
 <dt><a class="reference internal" href="_images/ruler.png"><img alt="ruler" src="_images/ruler.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu to add an interactive tool.</p>
 <ul class="simple">
-<li><p><strong>Distance</strong>, used to measure the distance in mm between two points. Left-click in the view widget to position the two endpoints. Left-press and drag to move the endpoints. Right-click on distance label to display popup menu to select color or delete tool.</p></li>
-<li><p><strong>Orthogonal distances</strong>, used to measure two orthogonal distances in mm. Left-click in the view widget to position the four endpoints. Left-press and drag to move the endpoints. Left-press and drag to move a line. Left-click and drag the point where the lines intersect to move the tool. Right-click on distance label to display popup menu to select color or delete tool.</p></li>
-<li><p><strong>Angle</strong>, used to measure angle in degrees between two lines. Left-click in the view widget to position the three endpoints. Left-press and drag to move the endpoints. Right-click on angle label to display popup menu to select color or delete tool.</p></li>
-<li><p><strong>Remove all</strong>, remove all tools.</p></li>
+<li><p><strong>Distance</strong>: used to measure the distance in mm between two points. Left-click in the view widget to position the two endpoints. Left-press and drag to move the endpoints. Right-click on the distance label to display a context menu to select the color or delete the tool.</p></li>
+<li><p><strong>Orthogonal distances</strong>: used to measure two orthogonal distances in mm. Left-click in the view widget to position the four endpoints. Left-press and drag to move the endpoints. Left-press and drag to move a line. Left-click and drag the point where the lines intersect to move the tool. Right-click on a distance label to display a context menu to select the color or delete the tool.</p></li>
+<li><p><strong>Angle</strong>: used to measure the angle in degrees between two lines. Left-click in the view widget to position the three endpoints. Left-press and drag to move the endpoints. Right-click on the angle label to display a context menu to select the color or delete the tool.</p></li>
+<li><p><strong>Remove all</strong>: remove all tools.</p></li>
 </ul>
 </dd>
 <dt><a class="reference internal" href="_images/curve.png"><img alt="curve" src="_images/curve.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a curve management menu:</p>
 <ul class="simple">
-<li><p><strong>Add current curve</strong>, a copy of the current curve of a single voxel at the cursor position is added to the chart.</p></li>
-<li><p><strong>Clean chart</strong>, remove all non-default curves.</p></li>
-<li><p><strong>Save curve values</strong>, save curve values (.csv, .json, .tex, .xlsx or PySisyphe .xsheet format)</p></li>
-<li><p><strong>Save chart</strong>, save chart as bitmap (.bmp, .jpg, .png, .tiff or .svg format)</p></li>
-<li><p><strong>Copy chart to clipboard</strong>, copy bitmap chart to the clipboard.</p></li>
-<li><p><strong>Send chart to screenshot preview</strong>, copy bitmap chart into the screenshot manager.</p></li>
+<li><p><strong>Add current curve</strong>: add a copy of the current curve of a single voxel at the cursor position to the chart.</p></li>
+<li><p><strong>Clean chart</strong>: remove all non-default curves.</p></li>
+<li><p><strong>Save curve values</strong>: save curve values (.csv, .json, LaTeX .tex, Excel .xlsx, or PySisyphe .xsheet format).</p></li>
+<li><p><strong>Save chart</strong>: save the chart as a bitmap image (.bmp, .jpg, .png, .tiff, or .svg format).</p></li>
+<li><p><strong>Copy chart to clipboard</strong>: copy the chart as a bitmap image to the clipboard.</p></li>
+<li><p><strong>Send chart to screenshot preview</strong>: copy the chart as a bitmap image into the screenshot manager.</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="simple" id="multi-section-photo">
-<dt><a class="reference internal" href="_images/photo.png"><img alt="photo" src="_images/photo.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a screenshots management menu:</p>
+<dt><a class="reference internal" href="_images/photo.png"><img alt="photo" src="_images/photo.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a screenshot management menu:</p>
 <ul class="simple">
-<li><p><strong>Save grid capture…</strong>, take a screenshot of the slice view.</p></li>
-<li><p><strong>Save selected view capture</strong>, take a screenshot of the selected cell (outlined in white, <strong>SPACE</strong> shortkey)</p></li>
-<li><p><strong>Save capture from slice series</strong>, take a series of screenshots of each slice, in the current orientation.</p></li>
-<li><p><strong>Send selected view capture to screenshots preview</strong> or shortcut key <strong>SPACE</strong>, take a screenshot of the selected cell and copy it to the screenshot manager.</p></li>
+<li><p><strong>Save grid capture…</strong>: take a screenshot of the slice view.</p></li>
+<li><p><strong>Save selected view capture</strong>: take a screenshot of the selected cell (outlined in white, <strong>SPACE</strong> shortcut key).</p></li>
+<li><p><strong>Save capture from slice series</strong>: take a series of screenshots of each slice in the current orientation.</p></li>
+<li><p><strong>Send selected view capture to screenshots preview</strong> or shortcut key <strong>SPACE</strong>: take a screenshot of the selected cell and copy it to the screenshot manager.</p></li>
 </ul>
 </dd>
 </dl>
@@ -257,9 +257,9 @@
 </dd>
 </dl>
 </section>
-<section id="popup-menu">
-<span id="multi-section-popup"></span><h2>Popup menu<a class="headerlink" href="#popup-menu" title="Link to this heading"></a></h2>
-<p>Right-click in view area to open a popup menu:</p>
+<section id="context-menu">
+<span id="multi-section-popup"></span><h2>Context menu<a class="headerlink" href="#context-menu" title="Link to this heading"></a></h2>
+<p>Right-click in the view area to open a context menu:</p>
 <ul class="simple">
 <li><p><strong>Expand display</strong></p></li>
 <li><dl class="simple">
@@ -268,7 +268,7 @@
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Orientation</strong> &gt;</dt><dd><p>Axial, Coronal, Sagitall</p>
+<dt><strong>Orientation</strong> &gt;</dt><dd><p>Axial, Coronal, Sagittal</p>
 </dd>
 </dl>
 </li>
@@ -278,7 +278,7 @@
 </dl>
 </li>
 <li><dl class="simple">
-<dt><a class="reference internal" href="#multi-section-action"><span class="std std-ref">Actions</span></a> &gt;</dt><dd><p>No action, Move, Zoom, Level/Window, Cursor follows mouse, Cenetred cursor</p>
+<dt><a class="reference internal" href="#multi-section-action"><span class="std std-ref">Actions</span></a> &gt;</dt><dd><p>No action, Move, Zoom, Level/Window, Cursor follows mouse, Centered cursor</p>
 </dd>
 </dl>
 </li>
@@ -296,7 +296,7 @@
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Colorbar position</strong> &gt;</dt><dd><p>Left, Right, Top, “Bottom</p>
+<dt><strong>Colorbar position</strong> &gt;</dt><dd><p>Left, Right, Top, Bottom</p>
 </dd>
 </dl>
 </li>
@@ -321,7 +321,7 @@
 </dl>
 </li>
 </ul>
-<p>The same menu is available via the menu bar (“Views” -&gt; “Multi-component view”).</p>
+<p>The same menu is available via the menu bar (“Views” &gt; “Multi-component view”).</p>
 </section>
 </section>
 

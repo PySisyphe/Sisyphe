@@ -64,7 +64,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_multicomponentview.html">Multi-component view widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_database.html">Database Manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_browser.html">File browser</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshots manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshot manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_ipython.html">IPython console</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroi.html">ROI tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroitools.html">ROI Tools tab of the dock</a></li>
@@ -81,7 +81,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Diffusion.html">Diffusion menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Window.html">Window menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html">PySisyphe file extensions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySiSyphe files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySisyphe files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API/index.html">Core API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API2/index.html">Widgets &amp; dialogs API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_license.html">License</a></li>
@@ -128,7 +128,7 @@
 <div class="line"><br /></div>
 </div>
 <dl class="simple">
-<dt><strong>File name box</strong></dt><dd><p>This edit box displays the selected file name. A tooltip pops when mouse pointer remains over the text. It shows attributes of the object stored in the selected file.</p>
+<dt><strong>File name box</strong></dt><dd><p>This edit box displays the selected file name. A tooltip appears when the mouse pointer remains over the text. It shows attributes of the object stored in the selected file.</p>
 </dd>
 <dt><a class="reference internal" href="_images/left.png"><img alt="left" src="_images/left.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu with a list of the volume(s) that are open in the <a class="reference internal" href="PySisyphe_thumbnailbar.html#page-thumbnailbar"><span class="std std-ref">Thumbnail bar</span></a>. This button is optional and will not always be visible.</p>
 </dd>
@@ -140,15 +140,15 @@
 </section>
 <section id="multiple-file-selection">
 <span id="widgets-section-multi-file"></span><h2>Multiple file selection<a class="headerlink" href="#multiple-file-selection" title="Link to this heading"></a></h2>
-<p>This widget has a list box of selected files at the top, and three or four buttons at the bottom.</p>
+<p>This widget has a list box of selected files at the top and three or four buttons at the bottom.</p>
 <dl class="simple">
-<dt><strong>Add</strong> button</dt><dd><p>Left-click to show a file selection dialog and add files in the list box.</p>
+<dt><strong>Add</strong> button</dt><dd><p>Left-click to show a file selection dialog and add files to the list box.</p>
 </dd>
-<dt><strong>Remove</strong> button</dt><dd><p>Left-click to remove selected files in the list box.</p>
+<dt><strong>Remove</strong> button</dt><dd><p>Left-click to remove selected files from list box.</p>
 </dd>
 <dt><strong>Remove all</strong> button</dt><dd><p>Left-click to remove all files from the list box.</p>
 </dd>
-<dt><a class="reference internal" href="_images/left.png"><img alt="left" src="_images/left.png" style="width: 32.0px; height: 32.0px;" /></a> button</dt><dd><p>Left-click to display a menu that lists the volume(s) open in the <a class="reference internal" href="PySisyphe_thumbnailbar.html#page-thumbnailbar"><span class="std std-ref">Thumbnail bar</span></a>. This button is optional and will not always be visible.</p>
+<dt><a class="reference internal" href="_images/left.png"><img alt="left" src="_images/left.png" style="width: 32.0px; height: 32.0px;" /></a> button</dt><dd><p>Left-click to display a menu that lists the volume(s) open in the <a class="reference internal" href="PySisyphe_thumbnailbar.html#page-thumbnailbar"><span class="std std-ref">Thumbnail bar</span></a>. This button is optional and is not always visible.</p>
 </dd>
 </dl>
 </section>
@@ -158,18 +158,18 @@
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p>This widget has a <strong>view box</strong> on the left, a <strong>threshold selection box</strong> on the right and a <strong>button bar</strong> at the bottom.</p>
+<p>This widget has a <strong>view box</strong> on the left, a <strong>threshold selection box</strong> on the right, and a <strong>button bar</strong> at the bottom.</p>
 <dl class="simple">
-<dt><strong>view box</strong></dt><dd><p>Shows volume with overlaid ROI in red. Voxels of this ROI have a signal in the range of the thresholds defined in the threshold selection box, i.e. ROI is the result of volume thresholding. This view is updated in real time as thresholds change.</p>
+<dt><strong>view box</strong></dt><dd><p>Shows the volume with an overlaid ROI in red. Voxels in this ROI have a signal in the range of the thresholds defined in the threshold selection box, i.e., ROI is the result of volume thresholding. This view is updated in real time as thresholds change.</p>
 </dd>
-<dt><strong>threshold selection box</strong></dt><dd><p>This box shows the extent of thresholds as a yellow frame overlaid on the volume histogram. The left edge of the frame represents the lower threshold, the right edge the upper threshold. Threshold values are written vertically in the center of each edge. The frame can be moved by pressing the left mouse button and dragging. Press the left mouse button and drag to move the left or right border (click inner part inside the frame).</p>
+<dt><strong>threshold selection box</strong></dt><dd><p>This box shows the extent of the thresholds as a yellow frame overlaid on the volume histogram. The left edge of the frame represents the lower threshold, and the right edge represents the upper threshold. Threshold values are written vertically in the center of each edge. The frame can be moved by pressing the left mouse button and dragging. Press the left mouse button and drag to move the left or right border (click the inner part inside the frame).</p>
 </dd>
 </dl>
 <p><strong>button bar</strong></p>
 <blockquote>
 <div><ul class="simple">
-<li><p>Left edit box to display and edit lower threshold.</p></li>
-<li><p>Right edit box to display and edit upper threshold.</p></li>
+<li><p>Left edit box to display and edit the lower threshold.</p></li>
+<li><p>Right edit box to display and edit the upper threshold.</p></li>
 <li><p>Middle button to set automatic thresholds based on the volume histogram.</p></li>
 </ul>
 </div></blockquote>

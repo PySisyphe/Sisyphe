@@ -59,7 +59,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_multicomponentview.html">Multi-component view widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_database.html">Database Manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_browser.html">File browser</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshots manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshot manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_ipython.html">IPython console</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroi.html">ROI tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroitools.html">ROI Tools tab of the dock</a></li>
@@ -76,7 +76,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Diffusion.html">Diffusion menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Window.html">Window menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html">PySisyphe file extensions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySiSyphe files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySisyphe files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API/index.html">Core API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API2/index.html">Widgets &amp; dialogs API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_license.html">License</a></li>
@@ -111,44 +111,44 @@
   <img alt="_images/logo.png" class="align-center" id="page-overview" src="_images/logo.png" />
 <section id="overview">
 <h1>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h1>
-<p><strong>PySisyphe</strong> is a general purpose neuroimaging visualization and post-processing software.
+<p><strong>PySisyphe</strong> is a general-purpose neuroimaging visualization and post-processing software.
 Versions for MS Windows, MacOS and Linux platforms are available.</p>
 <p>It supports advanced 2D and 3D visualization modes and a comprehensive collection of post-processing functions: filtering, texture analysis, co-registration, segmentation, fMRI analysis, time series analysis, perfusion and diffusion/tractography processing.</p>
 <p>Visualization functions are based on the <a class="reference external" href="https://docs.vtk.org/en/latest/">VTK</a> library. Reference libraries provide post-processing: <a class="reference external" href="https://docs.itk.org/en/latest/">ITK</a>/<a class="reference external" href="https://simpleitk.org/doxygen/latest/html/">SimpleITK</a> (filtering, Region-Of-Interest tools), <a class="reference external" href="https://pyradiomics.readthedocs.io/en/latest/">pyradiomics</a> (texture analysis), <a class="reference external" href="https://github.com/ANTsX/ANTsPy">ANTspyx</a> (co-registration, prior-based registration, cortical thickness), <a class="reference external" href="https://github.com/antsx/antspy">ANTspynet</a> (deep learning segmentation), <a class="reference external" href="https://nilearn.github.io/stable/index.html">nilearn</a> (time-series analysis), <a class="reference external" href="https://dipy.org/index.html">dipy</a> (diffusion/tracking analysis).</p>
 <p>Five viewing widgets are integrated:</p>
 <ul class="simple">
-<li><p><a class="reference internal" href="PySisyphe_sliceview.html#page-sliceview"><span class="std std-ref">Slice view</span></a>: grid of adjacent slices with axial, coronal or sagittal orientation.</p></li>
+<li><p><a class="reference internal" href="PySisyphe_sliceview.html#page-sliceview"><span class="std std-ref">Slice view</span></a>: grid of adjacent slices with axial, coronal, or sagittal orientation.</p></li>
 <li><p><a class="reference internal" href="PySisyphe_orthogonalview.html#page-orthogonalview"><span class="std std-ref">Orthogonal view</span></a>: three synchronized orthogonal slices and a 3D surface/texture renderer.</p></li>
 <li><p><a class="reference internal" href="PySisyphe_synchronizedview.html#page-synchronizedview"><span class="std std-ref">Synchronized view</span></a>: grid of slices from multiple synchronized volumes.</p></li>
-<li><p><a class="reference internal" href="PySisyphe_projectionview.html#page-projectionview"><span class="std std-ref">Projection view</span></a>: grid of fixed (non-interactive) 3D projections in left, right, mid-left, mid-right, cranial, caudal, anterior and posterior orientations.</p></li>
-<li><p><a class="reference internal" href="PySisyphe_multicomponentview.html#page-multicomponentview"><span class="std std-ref">Multi-component view</span></a>: grid of slices from adjacent volumes of a time series multi-component volume.</p></li>
+<li><p><a class="reference internal" href="PySisyphe_projectionview.html#page-projectionview"><span class="std std-ref">Projection view</span></a>: grid of fixed (non-interactive) 3D projections in left, right, mid-left, mid-right, cranial, caudal, anterior, and posterior orientations.</p></li>
+<li><p><a class="reference internal" href="PySisyphe_multicomponentview.html#page-multicomponentview"><span class="std std-ref">Multi-component view</span></a>: grid of slices from adjacent volumes of a time-series multi-component volume.</p></li>
 </ul>
-<p>These widgets provide common tools: look-up table management, overlay(s) management, isovalue display, Region-of-Interest (ROI) display, mesh display, target/trajectory tools, measurement tools (distance, orthogonal distances, angle), screenshots management.</p>
-<p>The ROI management tools are as follows: various 2D/3D brushes, cut/copy/paste, flip, translations in any direction, interpolating empty slices, automatic or interactive hole filling, mathematical morphology operators, set operators (union/intersection/difference/symmetric difference), thresholding, region-growing segmentation, confidence connected segmentation, active contour (snake) segmentation. Most of these tools can be applied to 2D slices, whole 3D volume or to blob(s) derived from connected component labeling. Any ROI processing can be cancelled with unlimited number of undo/redo.</p>
-<p>The interface also includes a patient <a class="reference internal" href="PySisyphe_database.html#page-database"><span class="std std-ref">database manager</span></a>, <a class="reference internal" href="PySisyphe_browser.html#page-browser"><span class="std std-ref">a file manager</span></a>, a <a class="reference internal" href="PySisyphe_screenshots.html#page-screenshots"><span class="std std-ref">screenshots manager</span></a> and a fully functional <a class="reference internal" href="PySisyphe_ipython.html#page-ipython"><span class="std std-ref">IPython console</span></a>.</p>
-<p>List of available post-processings:</p>
+<p>These widgets provide common tools: look-up table management, overlay management, isovalue display, region-of-interest (ROI) display, mesh display, target/trajectory tools, measurement tools (distance, orthogonal distances, angle), screenshot management.</p>
+<p>The ROI management tools include various 2D/3D brushes, cut/copy/paste, flip, translations in any direction, interpolating empty slices, automatic or interactive hole filling, mathematical morphology operators, set operators (union/intersection/difference/symmetric difference), thresholding, region-growing segmentation, confidence connected segmentation, and active contour (snake) segmentation. Most of these tools can be applied to 2D slices, a whole 3D volume or blob(s) derived from connected component labeling. Any ROI processing can be canceled with an unlimited number of undo/redo actions.</p>
+<p>The interface also includes a patient <a class="reference internal" href="PySisyphe_database.html#page-database"><span class="std std-ref">database manager</span></a>, <a class="reference internal" href="PySisyphe_browser.html#page-browser"><span class="std std-ref">a file manager</span></a>, a <a class="reference internal" href="PySisyphe_screenshots.html#page-screenshots"><span class="std std-ref">screenshots manager</span></a>, and a fully functional <a class="reference internal" href="PySisyphe_ipython.html#page-ipython"><span class="std std-ref">IPython console</span></a>.</p>
+<p>List of available post-processing operations:</p>
 <ul class="simple">
 <li><p>Flip/reorientation</p></li>
-<li><p>Datatype conversion</p></li>
+<li><p>Data type conversion</p></li>
 <li><p>Image attributes conversion</p></li>
-<li><p>Voxel-by voxel algebra (mean, median, std, min, max, any numpy expression)</p></li>
+<li><p>Voxel-by-voxel algebra (mean, median, std, min, max, any NumPy expression)</p></li>
 <li><p>Automatic removal of caudal slices (neck slices, usually as part of a 3D sagittal acquisition)</p></li>
-<li><p>Filtering/denoising: median, mean, gaussian, anistropic diffusion, non-local means, gradient magnitude, laplacian</p></li>
+<li><p>Filtering/denoising: median, mean, Gaussian, anistropic diffusion, non-local means, gradient magnitude, laplacian</p></li>
 <li><p>Intensity matching between volumes: histogram matching, regression matching</p></li>
 <li><p>Intensity normalization (0-1, z-score…)</p></li>
-<li><p>Texture analysis (first order, 2D and 3D Shape-based, gray level co-occurrence matrix, gray level run length matrix, gray level size zone matrix, neighbouring gray tone difference matrix, gray level dependence matrix)</p></li>
+<li><p>Texture analysis (first order, 2D and 3D shape-based, gray level co-occurrence matrix, gray level run length matrix, gray level size zone matrix, neighboring gray tone difference matrix, gray level dependence matrix)</p></li>
 <li><p>Biais field correction</p></li>
-<li><p>Fiducial markers detection of Leksell stereotaxic frame</p></li>
+<li><p>Fiducial marker detection for Leksell stereotaxic frames</p></li>
 <li><p>Co-registration (manual, frame-based, rigid, affine, displacement field, ICBM spatial normalization, batch)</p></li>
 <li><p>Time series realignment</p></li>
 <li><p>Eddy current correction</p></li>
 <li><p>Asymmetry analysis</p></li>
 <li><p>Resampling</p></li>
 <li><p>KMeans segmentation</p></li>
-<li><p>Prior-based tissue segmentation (gray matter, white matter, cerebro-spinal fluid)</p></li>
+<li><p>Prior-based tissue segmentation (gray matter, white matter, cerebrospinal fluid)</p></li>
 <li><p>Registration-based segmentation</p></li>
 <li><p>Cortical thickness map</p></li>
-<li><p>Deep learning segmentation (skull striping, GM/WM/LCS tissue segmentation, JHU atlas parcellation, hippocampus, medial temporal lobe, focal cortical dysplasia, glioma, meningioma, metastasis, microbleeds, T1 hypo-intensity lesions, white matter hyper-intensities)</p></li>
+<li><p>Deep learning segmentation (skull stripping, GM/WM/LCS tissue segmentation, JHU atlas parcellation, hippocampus, medial temporal lobe, focal cortical dysplasia, glioma, meningioma, metastasis, microbleeds, T1 hypointensity lesions, white matter hyperintensities)</p></li>
 <li><p>fMRI analysis (model, contrast, conjunction…)</p></li>
 <li><p>Time series analysis (ICA)</p></li>
 <li><p>Quantitative MR: B0 map, B1 map, T1 map, T2/T2* map, T2’ map, MTR map, QSM map</p></li>
@@ -157,10 +157,10 @@ Versions for MS Windows, MacOS and Linux platforms are available.</p>
 <li><p>Diffusion/tracking visualization and analysis tools (DTI, FWDTI, DKI, IVIM, RUMBA, SHCSA, SHCSD, DSI, DSID models)</p></li>
 <li><p>Batch processing</p></li>
 </ul>
-<p>The most common neuroimaging formats are imported/exported: DICOM (including RTSTRUCT and RTDOSE), Nifti, Nrrd, Minc, Brainvoyager, FreeSurfer, Vtk, Numpy.</p>
+<p>The most common neuroimaging formats are imported/exported: DICOM (including RTSTRUCT and RTDOSE), NIfTI, NRRD, MINC, BrainVoyager, FreeSurfer, VTK, NumPy.</p>
 <p>All native PySisyphe files are in XML format (.xvol volume, .xroi ROI, .xmesh mesh, .xtracts tracking streamlines, .xtrf/.xtrfs geometric transformation, .xlut look-up table…).</p>
-<p>A large collection of atlases and templates (volumes, ROI, meshes, streamlines) is already included in the package: sym and asym ICBM152, ICBM452, Atropos, Distal, Nac, SPL, SRI24.</p>
-<p>PySisyphe is plug-in extensible and provides a <a class="reference internal" href="API/index.html#page-core-api"><span class="std std-ref">fully documented API</span></a> that gives access to all of the software’s advanced features and widgets for fast plug-in development. API classes are available in the PySisyphe’s <a class="reference internal" href="PySisyphe_ipython.html#page-ipython"><span class="std std-ref">IPython console</span></a>.</p>
+<p>A large collection of atlases and templates (volumes, ROIs, meshes, streamlines) is already included in the package: sym and asym ICBM152, ICBM452, Atropos, Distal, Nac, SPL, SRI24.</p>
+<p>PySisyphe is plug-in extensible and provides a <a class="reference internal" href="API/index.html#page-core-api"><span class="std std-ref">fully documented API</span></a> that gives access to all of the software’s advanced features and widgets for fast plug-in development. API classes are available in PySisyphe’s <a class="reference internal" href="PySisyphe_ipython.html#page-ipython"><span class="std std-ref">IPython console</span></a>.</p>
 </section>
 
 

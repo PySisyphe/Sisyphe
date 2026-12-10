@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Screenshots manager" href="PySisyphe_screenshots.html" />
+    <link rel="next" title="Screenshot manager" href="PySisyphe_screenshots.html" />
     <link rel="prev" title="Database Manager" href="PySisyphe_database.html" /> 
 </head>
 
@@ -59,7 +59,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_multicomponentview.html">Multi-component view widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_database.html">Database Manager</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">File browser</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshots manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshot manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_ipython.html">IPython console</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroi.html">ROI tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroitools.html">ROI Tools tab of the dock</a></li>
@@ -76,7 +76,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Diffusion.html">Diffusion menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Window.html">Window menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html">PySisyphe file extensions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySiSyphe files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySisyphe files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API/index.html">Core API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API2/index.html">Widgets &amp; dialogs API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_license.html">License</a></li>
@@ -114,170 +114,169 @@
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p>PySisyphe provides a file manager similar to Windows File Explorer from the <strong>File Browser</strong> tab in the central area.</p>
-<p>This widget consists of three parts: folders area on the left (1), files area in the middle (2), and a preview area on the right (3).</p>
+<p>PySisyphe provides a file manager similar to Windows File Explorer via the <strong>File Browser</strong> tab in the central area.</p>
+<p>This widget consists of three sections: the folders area on the left (1), the files area in the middle (2), and the preview area on the right (3).</p>
 <ol class="arabic simple">
-<li><p>The folder area displays a directory tree.</p></li>
+<li><p>The folders area displays a directory tree.</p></li>
 </ol>
-<p>Left-click on the icon folder to select it. You can only select one directory. This folder is then expanded to view its subdirectories. The files located in this directory are displayed in the files area (2).</p>
-<p>Right-click to pop up a menu:</p>
+<p>Left-click a folder icon to select it. You can only select one directory at a time. The folder then expands to display its subdirectories, and its files appear in the files area (2).</p>
+<p>Right-click a folder to open a context menu with the following options:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p><strong>Paste</strong>, paste the file(s) or folder that was copied to the clipboard into the current folder (i.e. selected folder).</p></li>
-<li><p><strong>Copy folder</strong>, copy the current folder (i.e. selected folder) to the clipboard.</p></li>
-<li><p><strong>Cut folder</strong>, cut the current folder (i.e. selected folder)  to the clipboard.</p></li>
-<li><p><strong>Rename</strong>, rename the current folder. A single click on a folder item also triggers the editing.</p></li>
-<li><p><strong>New folder</strong>, create a new folder into the current folder (i.e. selected folder).</p></li>
-<li><p><strong>Remove folder</strong>, remove the current folder (i.e. selected folder).</p></li>
-<li><p><strong>Open current folder in file explorer/finder</strong>, open the current folder, which is selected in the directory tree, in the File Explorer on the Windows platform or the Finder on the Mac OS platform.</p></li>
-<li><p><strong>Go to user folder</strong>, select the user folder (~/.PySisyphe) and scroll to it in the directory tree.</p></li>
+<li><p><strong>Paste</strong>: paste the copied or cut file(s) into the selected folder.</p></li>
+<li><p><strong>Copy folder</strong>: copy the selected folder to the clipboard.</p></li>
+<li><p><strong>Cut folder</strong>: cut the selected folder to the clipboard.</p></li>
+<li><p><strong>Rename</strong>: rename the current folder. A single click on a selected folder item also triggers editing.</p></li>
+<li><p><strong>New folder</strong>: create a new folder into the selected folder.</p></li>
+<li><p><strong>Remove folder</strong>: remove the selected folder.</p></li>
+<li><p><strong>Open current folder in file explorer/finder</strong>: open the selected folder in File Explorer (Windows) or the Finder (MacOS).</p></li>
+<li><p><strong>Go to user folder</strong>: select the user folder (~/.PySisyphe) and scroll to it in the directory tree.</p></li>
 <li><p><strong>Go to template folder</strong>, select the PySisyphe template folder and scroll to it in the directory tree.</p></li>
 </ul>
 </div></blockquote>
-<p>The folder area supports drag-and-drop from the folder and file area, as well as from the File Explorer on Windows and the Finder on Mac OS.</p>
+<p>The folders area supports drag-and-drop from both the folders and files area, as well as from Windows File Explorer and MacOS Finder.</p>
 <ol class="arabic simple" start="2">
-<li><p>The files area displays a list of files of the current folder, selected in the folder area (1).</p></li>
+<li><p>The files area lists the files contained in the directory selected in the folders area (1).</p></li>
 </ol>
-<p>Left-click on the icon file to select it and display a preview of its contents in the area on the right. You can select multiple files.</p>
-<p>Double-click a file to open it in the <a class="reference internal" href="PySisyphe_thumbnailbar.html#page-thumbnailbar"><span class="std std-ref">Thumbnail bar</span></a>. The following files are supported: .xvol PySisyphe volume, Nifti volume (.nii, .hdr, .img, .nia, .nii.gz, .img.gz), Nrrd volume (.nrrd, .nhdr), Minc volume (.mnc, .minc), FreeSurfer volume (.mgh, .mgz), .vol Sisyphe volume, VTK volume (.vtk, .vti), BrainVoyager volume (.vmr). Files with the .xlabels extension open in the <a class="reference internal" href="PySisyphe_File.html#menu-section-editlabels"><span class="std std-ref">Edit volume labels</span></a> dialog box. Files with the .xmodel extension open in the <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-glm-model"><span class="std std-ref">General linear model definition</span></a> dialog box. Files with the .xwflow extension open in the <a class="reference internal" href="PySisyphe_Functions.html#menu-section-workflow"><span class="std std-ref">Workflow processing</span></a> dialog box. Files with the .xdcm extension open in the <a class="reference internal" href="PySisyphe_File.html#menu-section-xmldcm"><span class="std std-ref">XML Dicom attributes</span></a> dialog box. Finally, DICOM files (.dcm, .dicom, .nema) open in the <a class="reference internal" href="PySisyphe_File.html#menu-section-dcmdataset"><span class="std std-ref">Dicom dataset</span></a> dialog box.</p>
-<p>Right-click to pop up a menu:</p>
+<p>Left-click a file icon to select it and display a preview of its contents in the preview area on the right. You can select multiple files at once.</p>
+<p>Double-click a file to open it in the <a class="reference internal" href="PySisyphe_thumbnailbar.html#page-thumbnailbar"><span class="std std-ref">Thumbnail bar</span></a>. The following formats are supported: PySisyphe volume (.xvol), Nifti volume (.nii, .hdr, .img, .nia, .nii.gz, .img.gz), Nrrd volume (.nrrd, .nhdr), Minc volume (.mnc, .minc), FreeSurfer volume (.mgh, .mgz), Sisyphe volume (.vol), VTK volume (.vtk, .vti), BrainVoyager volume (.vmr). Files with the .xlabels extension open in the <a class="reference internal" href="PySisyphe_File.html#menu-section-editlabels"><span class="std std-ref">Edit volume labels</span></a> dialog box. Files with the .xmodel extension open in the <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-glm-model"><span class="std std-ref">General linear model definition</span></a> dialog box. Files with the .xwflow extension open in the <a class="reference internal" href="PySisyphe_Functions.html#menu-section-workflow"><span class="std std-ref">Workflow processing</span></a> dialog box. Files with the .xdcm extension open in the <a class="reference internal" href="PySisyphe_File.html#menu-section-xmldcm"><span class="std std-ref">XML Dicom attributes</span></a> dialog box. Finally, DICOM files (.dcm, .dicom, .nema) open in the <a class="reference internal" href="PySisyphe_File.html#menu-section-dcmdataset"><span class="std std-ref">DICOM dataset</span></a> dialog box.</p>
+<p>Right-click a file to open a context menu with the following options:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p><strong>File extension filtering</strong>, submenu that lets you filter the displayed files by file extension (no filtering by default, .xvol, .xroi, .nii or .nii.gz).</p></li>
-<li><p><strong>Open</strong>, similar to double-click (see above).</p></li>
-<li><p><strong>Edit attributes</strong>, open the selected PySisyphe volume in the <a class="reference internal" href="PySisyphe_File.html#menu-section-attributes"><span class="std std-ref">Edit attributes</span></a> dialog box.</p></li>
-<li><p><strong>Copy to console</strong>, copy the selected PySisyphe volume to the <a class="reference internal" href="PySisyphe_ipython.html#page-ipython"><span class="std std-ref">IPython console</span></a> as the variable “v”.</p></li>
-<li><p><strong>AC-PC selection</strong>, <a class="reference internal" href="PySisyphe_Registration.html#menu-section-acpc"><span class="std std-ref">AC-PC selection</span></a> of the selected PySisyphe volume.</p></li>
-<li><p><strong>Frame detection</strong>, <a class="reference internal" href="PySisyphe_Registration.html#menu-section-stereo"><span class="std std-ref">Stereotactic frame detection</span></a> of the selected PySisyphe volume.</p></li>
-<li><p><strong>Reorient</strong>, <a class="reference internal" href="PySisyphe_Registration.html#menu-section-reorient"><span class="std std-ref">Volume reorientation</span></a> of the selected PySisyphe volume.</p></li>
-<li><p><strong>Rename file</strong>, rename the selected file.</p></li>
-<li><p><strong>Remove</strong>, remove the selected file. A single click on a file item also triggers the editing.</p></li>
-<li><p><strong>Copy file</strong>, copy the selected file(s) to the clipboard.</p></li>
-<li><p><strong>Cut file</strong>, cut the selected file(s) to the clipboard.</p></li>
-<li><p><strong>Paste</strong>, paste the file(s) or folder that was copied to the clipboard into the current folder (i.e. selected folder).</p></li>
-<li><p><strong>Select all</strong>, select all the files of the current folder.</p></li>
-<li><p><strong>New folder</strong>, create a new folder into the current folder.</p></li>
-<li><p><strong>Open current folder in file explorer/finder</strong>, open the current folder, which is selected in the directory tree, in the File Explorer on the Windows platform or the Finder on the Mac OS platform.</p></li>
+<li><p><strong>File extension filtering</strong>: open a submenu to filter displayed files by extension (no filtering by default, .xvol, .xroi, .nii or .nii.gz).</p></li>
+<li><p><strong>Open</strong>: open the selected file (same as double-click).</p></li>
+<li><p><strong>Edit attributes</strong>: open the selected PySisyphe volume in the <a class="reference internal" href="PySisyphe_File.html#menu-section-attributes"><span class="std std-ref">Edit attributes</span></a> dialog box.</p></li>
+<li><p><strong>Copy to console</strong>: copy the selected PySisyphe volume to the <a class="reference internal" href="PySisyphe_ipython.html#page-ipython"><span class="std std-ref">IPython console</span></a> as the variable “v”.</p></li>
+<li><p><strong>AC-PC selection</strong>: open <a class="reference internal" href="PySisyphe_Registration.html#menu-section-acpc"><span class="std std-ref">AC-PC selection</span></a> for the selected PySisyphe volume.</p></li>
+<li><p><strong>Frame detection</strong>: open <a class="reference internal" href="PySisyphe_Registration.html#menu-section-stereo"><span class="std std-ref">Stereotactic frame detection</span></a> for the selected PySisyphe volume.</p></li>
+<li><p><strong>Reorient</strong>: open <a class="reference internal" href="PySisyphe_Registration.html#menu-section-reorient"><span class="std std-ref">Volume reorientation</span></a> for the selected PySisyphe volume.</p></li>
+<li><p><strong>Rename file</strong>, rename the selected file. A single click on a  selected file item also triggers editing.</p></li>
+<li><p><strong>Remove</strong>: delete the selected file(s).</p></li>
+<li><p><strong>Copy file</strong>: copy the selected file(s) to the clipboard.</p></li>
+<li><p><strong>Cut file</strong>: cut the selected file(s) to the clipboard.</p></li>
+<li><p><strong>Paste</strong>: paste the copied or cut file(s) or folder into the current folder.</p></li>
+<li><p><strong>Select all</strong>: select all files in the current folder.</p></li>
+<li><p><strong>New folder</strong>: create a new folder inside the current folder.</p></li>
+<li><p><strong>Open current folder in file explorer/finder</strong>: open the current folderin File Explorer (Windows) or Finder (macOS).</p></li>
 </ul>
 </div></blockquote>
-<p>The files area supports drag-and-drop from the folder and file area, as well as from and to the File Explorer on Windows pand the Finder on Mac OS.</p>
+<p>The files area supports drag-and-drop from both the folder and files area, as well as to and from Windows File Explorer and macOS Finder.</p>
 <ol class="arabic simple" start="3">
-<li><p>The preview area displays a preview of the selected file’s contents. Four types of previews are available depending on the file type: text, table, image, or XML source.</p></li>
+<li><p>The preview area displays a preview of the selected file’s contents. Four previews modes are available depending on the file type: text, table, image, or XML source.</p></li>
 </ol>
-<p>The <strong>text preview</strong> is not editable. The text can, however, be selected. Right-click in the text area to pop up a menu that will allow you to either <strong>Copy</strong> the selected text or <strong>Select all</strong> of the text. Left-click the <strong>XML source</strong> checkbox to provide XML source preview of the supported files (see below).
-Several buttons are provided in the text preview:</p>
+<p>The <strong>text preview</strong> is read-only, though you can select text within it. Right-click inside the text area to open a context menu to <strong>Copy</strong> the selected text or <strong>Select all</strong> text. Check the <strong>XML source</strong> box to view the XML source of supported files (see below).
+The following buttons are available in the text preview:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p><strong>Save</strong>, save the current text to a text file.</p></li>
-<li><p><strong>Table import</strong>, try parsing the current text to extract a table. Select the character that is used as a separator between the columns of data to be extracted (space ascii 32, tab ascii 9, “,”, “;” or “|”). The result is displayed in the table preview.</p></li>
+<li><p><strong>Save</strong>: save the current text to a text file.</p></li>
+<li><p><strong>Table import</strong>: parse the current text to extract a table. Select the column delimiter character (space ascii 32, tab ascii 9, “,”, “;” or “|”). The extracted table then opens in the table preview.</p></li>
 </ul>
 </div></blockquote>
-<p>To select a column in the <strong>table preview</strong>, left-click on a cell. Double-click on a cell to edit it.
-Several buttons are provided in the table preview:</p>
+<p>In the table preview, left-click a cell to select its column, or double-click a cell to edit its value. Several buttons are available in the table preview:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p><strong>Transpose</strong>, swap table rows and columns.</p></li>
-<li><p><strong>Save</strong>, save the current table in various formats (.csv, .json, .html, numpy array .npy, Excel .xlsx).</p></li>
-<li><p><strong>Save selected</strong>, save the selected column in numpy array format (.npy).</p></li>
-<li><p><strong>Table to console</strong>, copy the current table to the <a class="reference internal" href="PySisyphe_ipython.html#page-ipython"><span class="std std-ref">IPython console</span></a> as variable “df”.</p></li>
-<li><p><strong>Copy column to console</strong>, copy the selected column to the <a class="reference internal" href="PySisyphe_ipython.html#page-ipython"><span class="std std-ref">IPython console</span></a> as variable “vcol#x” (x as column number).</p></li>
+<li><p><strong>Transpose</strong>: swap table rows and columns.</p></li>
+<li><p><strong>Save</strong>: save the current table in various formats (.csv, .json, .html, numpy array .npy, Excel .xlsx).</p></li>
+<li><p><strong>Save selected</strong>: save the selected column in a NumPy array (.npy).</p></li>
+<li><p><strong>Table to console</strong>: copy the current table to the <a class="reference internal" href="PySisyphe_ipython.html#page-ipython"><span class="std std-ref">IPython console</span></a> as variable “df”.</p></li>
+<li><p><strong>Copy column to console</strong>: copy the selected column to the <a class="reference internal" href="PySisyphe_ipython.html#page-ipython"><span class="std std-ref">IPython console</span></a> as variable “vcol#x”, where x is the column number.</p></li>
 </ul>
 </div></blockquote>
-<p>Several buttons are provided in the <strong>image preview</strong>:</p>
+<p>The following buttons are available in the <strong>image preview</strong>:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p><strong>Zoom in</strong>, apply a zoom-in factor of ten percent.</p></li>
-<li><p><strong>Zoom out</strong>, apply a zoom-out factor of ten percent.</p></li>
-<li><p><strong>1:1</strong>, reset zoom to display the full image in the area.</p></li>
-<li><p><strong>Save</strong>, save the current image in various formats (.bmp, .jpg, .png, .tga, .tiff, or .webp).</p></li>
-<li><p><strong>OCR</strong>, perform an optical character recognition of the current image, the detected text is displayed in the text preview.</p></li>
+<li><p><strong>Zoom in</strong>: zoom-in by 10%.</p></li>
+<li><p><strong>Zoom out</strong>: zoom-out by 10%.</p></li>
+<li><p><strong>1:1</strong>: reset the zoom to fit the full image in the preview area.</p></li>
+<li><p><strong>Save</strong>: save the current image in various formats (.bmp, .jpg, .png, .tga, .tiff, or .webp).</p></li>
+<li><p><strong>OCR</strong>: perform optical character recognition (OCR) of the current image. The detected text opens in the text preview.</p></li>
 </ul>
 </div></blockquote>
-<p>There is a <strong>Save</strong> button in the <strong>XML source preview</strong> that allows you to save the current file. Note that this XML preview is editable, and you can select the text. Right-click in the text area to pop up a menu that will allow you to either <strong>Copy</strong>/<strong>Cut</strong>/<strong>Delete</strong> the selected text, <strong>Paste</strong> the clipboard text at the current cursor position, <strong>Select all</strong> of the text, <strong>Undo</strong>/<strong>Redo</strong> previous actions. Edit with caution because no copy of the original file is kept; it is overwritten when saving.</p>
-<p>The following formats are supported for previewing:</p>
+<p>In the <strong>XML source preview</strong>, click <strong>Save</strong> to save changes to the current file. Unlike the text preview, the XML source preview is editable. Right-click inside the text area to open a context menu to <strong>Copy</strong>, <strong>Cut</strong>, or <strong>Delete</strong> selected text, <strong>Paste</strong> clipboard text at the cursor position, <strong>Select all</strong> text, or <strong>Undo/Redo</strong> previous actions. Edit with caution, as saving overwrites the original file without creating a backup.</p>
+<p>The following file formats are supported for previewing:</p>
 <blockquote>
 <div><ul>
 <li><p>Volume files:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>.xvol: PySisyphe volume, textual preview of the SisypheVolume instance attributes +/- XML source preview</p></li>
-<li><p>.nii, .hdr, .img, .nia, .nii.gz, .img.gz: Nifti volume, textual preview of the SimpleITK instance attributes</p></li>
-<li><p>.nrrd, .nhdr: Nrrd volume, textual preview of the SimpleITK instance attributes</p></li>
-<li><p>.mnc, .minc: Minc volume, textual preview of the SimpleITK instance attributes</p></li>
-<li><p>.mgh, mgz: FreeSurfer volume, textual preview of the SimpleITK instance attributes</p></li>
-<li><p>.vmr: BrainVoyager volume, SisypheVolume instance, textual preview of the SimpleITK instance attributes</p></li>
-<li><p>.vol: Sisyphe volume, SisypheVolume instance, textual preview of the volume instance attributes</p></li>
-<li><p>.vtk, .vti: VTK volume, SisypheVolume instance, textual preview of the SimpleITK instance attributes</p></li>
-<li><p>.dcm, .dicom, .ima, .nema: DICOM image, textual preview of the PyDicom Dataset instance attributes, image preview of the slice</p></li>
+<li><p>.xvol: PySisyphe volume, text preview of SisypheVolume instance attributes, with optional source preview</p></li>
+<li><p>.nii, .hdr, .img, .nia, .nii.gz, .img.gz: Nifti volume, text preview of SimpleITK instance attributes</p></li>
+<li><p>.nrrd, .nhdr: Nrrd volume, text preview of SimpleITK instance attributes</p></li>
+<li><p>.mnc, .minc: Minc volume, text preview of SimpleITK instance attributes</p></li>
+<li><p>.mgh, mgz: FreeSurfer volume, text preview of SimpleITK instance attributes</p></li>
+<li><p>.vmr: BrainVoyager volume, SisypheVolume instance, text preview of SimpleITK instance attributes</p></li>
+<li><p>.vol: Sisyphe volume, SisypheVolume instance, text preview of volume instance attributes</p></li>
+<li><p>.vtk, .vti: VTK volume, SisypheVolume instance, text preview of SimpleITK instance attributes</p></li>
+<li><p>.dcm, .dicom, .ima, .nema: DICOM image, text preview of PyDicom Dataset instance attributes, image preview of the slice</p></li>
 </ul>
 </div></blockquote>
 </li>
 <li><p>Volume attributes files:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>.xacpc: PySisyphe AC-PC attributes, textual preview of the SisypheACPC instance attributes +/- XML source preview</p></li>
-<li><p>.xacq: PySisyphe acquisition attributes, textual preview of the SisypheAcquisition instance attributes +/- XML source preview</p></li>
-<li><p>.xdcm: PySisyphe XML Dicom, textual preview of the XmlDicom instance attributes +/- XML source preview</p></li>
-<li><p>.xdisplay: PySisyphe display attributes, textual preview of the SisypheDisplay instance attributes +/- XML source preview</p></li>
-<li><p>.xfid: PySisyphe stereotactic frame markers, textual preview of the SisypheFiducialBox instance attributes +/- XML source preview</p></li>
-<li><p>.xidentity: PySisyphe identity attributes, textual preview of the SisypheIdentity instance attributes +/- XML source preview</p></li>
+<li><p>.xacpc: PySisyphe AC-PC attributes, text preview of SisypheACPC instance attributes, with optional source preview</p></li>
+<li><p>.xacq: PySisyphe acquisition attributes, text preview of SisypheAcquisition instance attributes, with optional source preview</p></li>
+<li><p>.xdcm: PySisyphe XML Dicom, text preview of XmlDicom instance attributes, with optional source preview</p></li>
+<li><p>.xdisplay: PySisyphe display attributes, text preview of SisypheDisplay instance attributes, with optional source preview</p></li>
+<li><p>.xfid: PySisyphe stereotactic frame markers, text preview of SisypheFiducialBox instance attributes, with optional source preview</p></li>
+<li><p>.xidentity: PySisyphe identity attributes, text preview of SisypheIdentity instance attributes, with optional XML source preview</p></li>
 </ul>
 </div></blockquote>
 </li>
 <li><p>ROI file:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>.xroi: PySisyphe ROI, textual preview of the SisypheROI instance attributes +/- XML source preview</p></li>
+<li><p>.xroi: PySisyphe ROI, text preview of SisypheROI instance attributes, with optional XML source preview</p></li>
 </ul>
 </div></blockquote>
 </li>
 <li><p>LUT file:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>.xlut: PySisyphe LUT, textual preview attributes of the SisypheLut instance +/- XML source preview</p></li>
+<li><p>.xlut: PySisyphe LUT, text preview attributes of SisypheLut instance attributes, with optional XML source preview</p></li>
 </ul>
 </div></blockquote>
 </li>
 <li><p>Geometric transformation files:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>.xtrf: PySisyphe geometric transformation, textual preview attributes of the SisypheTransform instance +/- XML source preview</p></li>
-<li><p>.xtrfs: collection of PySisyphe geometric transformations, textual preview attributes of the SisypheTransformCollection instance +/- XML source preview</p></li>
-<li><p>.xfm: XFM geometric transformation, textual preview attributes of the SisypheTransform instance</p></li>
-<li><p>.tfm: TFM geometric transformation, textual preview attributes of the SisypheTransform instance</p></li>
-<li><p>.trf: BrainVoyager geometric transformation, textual preview attributes of the SisypheTransform instance</p></li>
+<li><p>.xtrf: PySisyphe geometric transformation, text preview attributes of SisypheTransform instance attributes, with optional source preview</p></li>
+<li><p>.xtrfs: collection of PySisyphe geometric transformations, text preview attributes of SisypheTransformCollection instance attributes, with optional XML source preview</p></li>
+<li><p>.xfm: XFM geometric transformation, text preview attributes of SisypheTransform instance attributes</p></li>
+<li><p>.tfm: TFM geometric transformation, text preview attributes of SisypheTransform instance attributes</p></li>
+<li><p>.trf: BrainVoyager geometric transformation, text preview attributes of SisypheTransform instance attributes</p></li>
 </ul>
 </div></blockquote>
 </li>
 <li><p>Mesh file:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>.xmesh: PySisyphe Mesh, textual preview attributes of the SisypheMesh instance +/- XML source preview</p></li>
+<li><p>.xmesh: PySisyphe Mesh, text preview attributes of SisypheMesh instance attributes, with optional source preview</p></li>
 </ul>
 </div></blockquote>
 </li>
 <li><p>Tools files:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>.xtools: collection of PySisyphe tools, textual preview attributes of the ToolWidgetCollection instance +/- XML source preview</p></li>
-<li><p>.xline: PySisyphe trajectory tool, textual preview attributes of the LineWidget instance +/- XML source preview</p></li>
-<li><p>.xpoint: PySisyphe target tool, textual preview attributes of the HandleWidget instance +/- XML source preview</p></li>
+<li><p>.xtools: collection of PySisyphe tools, text preview attributes of ToolWidgetCollection instance attributes, with optional source preview</p></li>
+<li><p>.xline: PySisyphe trajectory tool, text preview attributes of LineWidget instance attributes, with optional source preview</p></li>
+<li><p>.xpoint: PySisyphe target tool, text preview attributes of HandleWidget instance attributes, with optional source preview</p></li>
 </ul>
 </div></blockquote>
 </li>
 <li><p>Tracking file:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>.xtract: PySisyphe Streamlines, textual preview attributes of the SisypheStreamlines instance +/- XML source preview</p></li>
+<li><p>.xtract: PySisyphe Streamlines, text preview attributes of SisypheStreamlines instance attributes, with optional source preview</p></li>
 </ul>
 </div></blockquote>
 </li>
 <li><p>Other files:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>.xlabels: PySisyphe labels, textual XML preview</p></li>
-<li><p>.xmodel: PySisyphe statistical model, textual XML preview</p></li>
-<li><p>.xwflow: PySisyphe workflow, textual XML preview</p></li>
+<li><p>.xlabels: PySisyphe labels, text XML preview</p></li>
+<li><p>.xmodel: PySisyphe statistical model, text XML preview</p></li>
+<li><p>.xwflow: PySisyphe workflow, text XML preview</p></li>
 </ul>
 </div></blockquote>
 </li>
@@ -287,21 +286,21 @@ Several buttons are provided in the table preview:</p>
 <li><p>.csv: CSV table format, table preview</p></li>
 <li><p>.dta: Stata table format, table preview</p></li>
 <li><p>.npy, .npz: Numpy vector/array format, table preview</p></li>
-<li><p>.json: JSON format, textual preview</p></li>
+<li><p>.json: JSON format, text preview</p></li>
 <li><p>.sas7bdat: SAS table format, table preview</p></li>
 <li><p>.sav: SPSS table format, table preview</p></li>
 <li><p>.xlsx: Excel table format,table preview</p></li>
-<li><p>.xml: XML format, textual preview</p></li>
+<li><p>.xml: XML format, text preview</p></li>
 <li><p>.xsheet: PySisyphe table format, table preview</p></li>
 </ul>
 </div></blockquote>
 </li>
-<li><p>Bitmap files (.bmp, .eps, .jpg, .jpeg, .pcx, .pfm, .png, .pbm, .pgm, .ppm, .pnm, .tga, .tiff, .webp, .xbm, .xpm), image preview (textual preview after OCR)</p></li>
+<li><p>Bitmap files (.bmp, .eps, .jpg, .jpeg, .pcx, .pfm, .png, .pbm, .pgm, .ppm, .pnm, .tga, .tiff, .webp, .xbm, .xpm), image preview (text preview after OCR)</p></li>
 <li><p>Document files:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>.pdf: PDF format, image preview &amp; textual preview of string fields</p></li>
-<li><p>.txt, .json, .log, .md, .rst: textual preview</p></li>
+<li><p>.pdf: PDF format, image preview &amp; text preview of string fields</p></li>
+<li><p>.txt, .json, .log, .md, .rst: text preview</p></li>
 </ul>
 </div></blockquote>
 </li>
@@ -314,7 +313,7 @@ Several buttons are provided in the table preview:</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="PySisyphe_database.html" class="btn btn-neutral float-left" title="Database Manager" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="PySisyphe_screenshots.html" class="btn btn-neutral float-right" title="Screenshots manager" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="PySisyphe_screenshots.html" class="btn btn-neutral float-right" title="Screenshot manager" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -59,7 +59,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_multicomponentview.html">Multi-component view widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_database.html">Database Manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_browser.html">File browser</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshots manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshot manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_ipython.html">IPython console</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroi.html">ROI tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroitools.html">ROI Tools tab of the dock</a></li>
@@ -98,7 +98,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#xwflow">.xwflow</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="#pysisyphe-files">PySiSyphe files</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="#pysisyphe-files">PySisyphe files</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#pysisyphe-folder">.PySisyphe folder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pysisyphe-log">PySisyphe.log</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#functions-xml">functions.xml</a></li>
@@ -142,15 +142,15 @@
 <p>All PySisyphe files are saved in XML text format.</p>
 <section id="xbval">
 <h2>.xbval<a class="headerlink" href="#xbval" title="Link to this heading"></a></h2>
-<p>It records a list of diffusion gradient B-values. This file is created automatically during the DICOM conversion of diffusion-weighted series. It can also be created from the <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-gradients"><span class="std std-ref">Gradients</span></a> menu.</p>
+<p>Records a list of diffusion gradient B-values. This file is automatically created during the DICOM conversion of diffusion-weighted series. It can also be created from the <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-gradients"><span class="std std-ref">Gradients</span></a> menu.</p>
 </section>
 <section id="xbvec">
 <h2>.xbvec<a class="headerlink" href="#xbvec" title="Link to this heading"></a></h2>
-<p>It records a list of diffusion gradient B-vectors. This file is created automatically during the DICOM conversion of diffusion-weighted series. It can also be created from the <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-gradients"><span class="std std-ref">Gradients</span></a> menu.</p>
+<p>Records a list of diffusion gradient B-vectors. This file is automatically created during the DICOM conversion of diffusion-weighted series. It can also be created from the <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-gradients"><span class="std std-ref">Gradients</span></a> menu.</p>
 </section>
 <section id="xdcm">
 <h2>.xdcm<a class="headerlink" href="#xdcm" title="Link to this heading"></a></h2>
-<p>This file is associated with a PySisyphe volume (.xvol) when converted from DICOM series (<a class="reference internal" href="PySisyphe_File.html#menu-section-dcmimport"><span class="std std-ref">Dicom import</span></a>). It contains all non-private DICOM fields. It can be viewed using the <a class="reference internal" href="PySisyphe_File.html#menu-section-xmldcm"><span class="std std-ref">XML Dicom attributes</span></a> menu.</p>
+<p>This file is associated with a PySisyphe volume (.xvol) when converted from a DICOM series (<a class="reference internal" href="PySisyphe_File.html#menu-section-dcmimport"><span class="std std-ref">DICOM import</span></a>). It contains all non-private DICOM fields. It can be viewed using the <a class="reference internal" href="PySisyphe_File.html#menu-section-xmldcm"><span class="std std-ref">XML Dicom attributes</span></a> menu.</p>
 </section>
 <section id="xdmodel">
 <h2>.xdmodel<a class="headerlink" href="#xdmodel" title="Link to this heading"></a></h2>
@@ -182,11 +182,11 @@
 </section>
 <section id="xmesh">
 <h2>.xmesh<a class="headerlink" href="#xmesh" title="Link to this heading"></a></h2>
-<p>This is the native format for storing PySisyphe mesh. Meshes are displayed in the <a class="reference internal" href="PySisyphe_orthogonalview.html#page-orthogonalview"><span class="std std-ref">Orthogonal view</span></a> of the central area. They are loaded from the <a class="reference internal" href="PySisyphe_dockmesh.html#page-dockmesh"><span class="std std-ref">Mesh tab of the dock</span></a>.</p>
+<p>This is the native format for storing PySisyphe meshes. Meshes are displayed in the <a class="reference internal" href="PySisyphe_orthogonalview.html#page-orthogonalview"><span class="std std-ref">Orthogonal view</span></a> of the central area. They are loaded from the <a class="reference internal" href="PySisyphe_dockmesh.html#page-dockmesh"><span class="std std-ref">Mesh tab of the dock</span></a>.</p>
 </section>
 <section id="xroi">
 <h2>.xroi<a class="headerlink" href="#xroi" title="Link to this heading"></a></h2>
-<p>This is the native format for storing the region of interest (ROI) associated with a particular PySisyphe volume (.xvol). ROIs are displayed in the <a class="reference internal" href="PySisyphe_sliceview.html#page-sliceview"><span class="std std-ref">Slice view</span></a> and/or <a class="reference internal" href="PySisyphe_synchronizedview.html#page-synchronizedview"><span class="std std-ref">Synchronized view</span></a> of the central area. They are loaded from the <a class="reference internal" href="PySisyphe_dockroi.html#page-dockroi"><span class="std std-ref">ROI tab of the dock</span></a>.</p>
+<p>This is the native format for storing a region of interest (ROI) associated with a particular PySisyphe volume (.xvol). ROIs are displayed in the <a class="reference internal" href="PySisyphe_sliceview.html#page-sliceview"><span class="std std-ref">Slice view</span></a> and/or <a class="reference internal" href="PySisyphe_synchronizedview.html#page-synchronizedview"><span class="std std-ref">Synchronized view</span></a> of the central area. They are loaded from the <a class="reference internal" href="PySisyphe_dockroi.html#page-dockroi"><span class="std std-ref">ROI tab of the dock</span></a>.</p>
 </section>
 <section id="xsheet">
 <h2>.xsheet<a class="headerlink" href="#xsheet" title="Link to this heading"></a></h2>
@@ -198,11 +198,11 @@
 </section>
 <section id="xtools">
 <h2>.xtools<a class="headerlink" href="#xtools" title="Link to this heading"></a></h2>
-<p>It records a list of target and/or trajectory tools. These tools can be displayed in the <a class="reference internal" href="PySisyphe_orthogonalview.html#page-orthogonalview"><span class="std std-ref">Orthogonal view</span></a> of the central area. They are loaded from the <a class="reference internal" href="PySisyphe_docktarget.html#page-docktarget"><span class="std std-ref">Target/Trajectory tab of the dock</span></a>.</p>
+<p>Records a list of target and/or trajectory tools. These tools can be displayed in the <a class="reference internal" href="PySisyphe_orthogonalview.html#page-orthogonalview"><span class="std std-ref">Orthogonal view</span></a> of the central area. They are loaded from the <a class="reference internal" href="PySisyphe_docktarget.html#page-docktarget"><span class="std std-ref">Target/Trajectory tab of the dock</span></a>.</p>
 </section>
 <section id="xtract">
 <h2>.xtract<a class="headerlink" href="#xtract" title="Link to this heading"></a></h2>
-<p>This is the native format for storing a list of streamlines, i.e., a tractogram. This file is created from the <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-tractogram"><span class="std std-ref">tractogram generation</span></a> menu. Streamlines are displayed in the <a class="reference internal" href="PySisyphe_orthogonalview.html#page-orthogonalview"><span class="std std-ref">Orthogonal view</span></a> of the central area. They are loaded from the <a class="reference internal" href="PySisyphe_docktracking.html#page-docktracking"><span class="std std-ref">Tracking tab of the dock</span></a>.</p>
+<p>This is the native format for storing a list of streamlines, i.e., a tractogram. This file is created from the <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-tractogram"><span class="std std-ref">Tractogram generation</span></a> menu. Streamlines are displayed in the <a class="reference internal" href="PySisyphe_orthogonalview.html#page-orthogonalview"><span class="std std-ref">Orthogonal view</span></a> of the central area. They are loaded from the <a class="reference internal" href="PySisyphe_docktracking.html#page-docktracking"><span class="std std-ref">Tracking tab of the dock</span></a>.</p>
 </section>
 <section id="xtrf">
 <h2>.xtrf<a class="headerlink" href="#xtrf" title="Link to this heading"></a></h2>
@@ -218,22 +218,22 @@
 </section>
 <section id="xwflow">
 <h2>.xwflow<a class="headerlink" href="#xwflow" title="Link to this heading"></a></h2>
-<p>This file records a list of PySisyphe processing to run in batch mode. This file is created from the <a class="reference internal" href="PySisyphe_Functions.html#menu-section-workflows"><span class="std std-ref">Workflows</span></a> menu. It is saved in the ~/.PySisyphe/workflows folder by default.</p>
+<p>This file records a list of PySisyphe processing steps to run in batch mode. This file is created from the <a class="reference internal" href="PySisyphe_Functions.html#menu-section-workflows"><span class="std std-ref">Workflows</span></a> menu. It is saved in the ~/.PySisyphe/workflows folder by default.</p>
 </section>
 </section>
 <section id="pysisyphe-files">
-<span id="page-files"></span><h1>PySiSyphe files<a class="headerlink" href="#pysisyphe-files" title="Link to this heading"></a></h1>
+<span id="page-files"></span><h1>PySisyphe files<a class="headerlink" href="#pysisyphe-files" title="Link to this heading"></a></h1>
 <section id="pysisyphe-folder">
 <h2>.PySisyphe folder<a class="headerlink" href="#pysisyphe-folder" title="Link to this heading"></a></h2>
-<p>It is located in the user folder (C:/Users/YourUsername in windows platform, /Users/YourUsername in mac os platform and /home/YourUsername in linux platform). It can be quickly opened in the OS platform’s file manager by selecting the menu <a class="reference internal" href="PySisyphe_File.html#menu-section-openuser"><span class="std std-ref">Open user folder</span></a>. It contains configuration files (functions.xml, settings.xml), a log file (PySisyphe.log), and a file listing the most recently opened volumes (recent.xml).</p>
+<p>Located in the user folder (C:/Users/YourUsername on Windows, /Users/YourUsername on MacOS and /home/YourUsername on Linux). It can be quickly opened in the opearting system’s file manager by selecting the <a class="reference internal" href="PySisyphe_File.html#menu-section-openuser"><span class="std std-ref">Open user folder</span></a> menu. It contains configuration files (functions.xml, settings.xml), a log file (PySisyphe.log), and a file listing the most recently opened volumes (recent.xml).</p>
 <p>Eight default subdirectories are provided for storing user data:</p>
 <ul class="simple">
 <li><p><strong>/controls</strong>: healthy volunteer groups for 3D T1 MR, FDG PET, and HMPAO SPECT can be downloaded from the <a class="reference internal" href="PySisyphe_File.html#menu-section-download"><span class="std std-ref">Download manager</span></a> menu. These files are saved to this folder by default.</p></li>
 <li><p><strong>/database</strong>: PySisyphe provides a patient database manager (<a class="reference internal" href="PySisyphe_File.html#menu-section-download"><span class="std std-ref">Download manager</span></a>). It is stored in this directory by default.</p></li>
-<li><p><strong>/dicom</strong>: this directory is intended for storing PySisyphe volumes generated from the conversion of DICOM series (<a class="reference internal" href="PySisyphe_File.html#menu-section-dcmimport"><span class="std std-ref">Dicom import</span></a>).</p></li>
+<li><p><strong>/dicom</strong>: this directory is intended for storing PySisyphe volumes generated from the conversion of DICOM series (<a class="reference internal" href="PySisyphe_File.html#menu-section-dcmimport"><span class="std std-ref">DICOM import</span></a>).</p></li>
 <li><p><strong>/models</strong>: this is the default directory used to save user-defined voxel-by-voxel statistical models (<a class="reference internal" href="PySisyphe_Mapping.html#menu-section-fmri-model"><span class="std std-ref">fMRI model definition</span></a> or <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-glm-model"><span class="std std-ref">General linear model definition</span></a>). There is a shortcut <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-models"><span class="std std-ref">Models</span></a> menu for quickly opening these models in PySisyphe.</p></li>
-<li><p><strong>/prompts</strong>: this directory is intended for storing gemini prompts that are generated from PySisyphe (<a class="reference internal" href="PySisyphe_dockroitools.html#tools-section-gemini"><span class="std std-ref">Gemini prompt</span></a>).</p></li>
-<li><p><strong>/samples</strong>: Various sample volumes can be downloaded from the <a class="reference internal" href="PySisyphe_File.html#menu-section-download"><span class="std std-ref">Download manager</span></a> menu to test PySisyphe.</p></li>
+<li><p><strong>/prompts</strong>: this directory is intended for storing Gemini prompts that are generated from PySisyphe (<a class="reference internal" href="PySisyphe_dockroitools.html#tools-section-gemini"><span class="std std-ref">Gemini prompt</span></a>).</p></li>
+<li><p><strong>/samples</strong>: various sample volumes can be downloaded from the <a class="reference internal" href="PySisyphe_File.html#menu-section-download"><span class="std std-ref">Download manager</span></a> menu to test PySisyphe.</p></li>
 <li><p><strong>/segmentation</strong>: this is the default directory where user-defined settings for segmenting (<a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-regsegmentation"><span class="std std-ref">Registration based segmentation</span></a>) a specific anatomical structure are saved. There is a shortcut <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-structs"><span class="std std-ref">Structs</span></a> menu that quickly opens the anatomical structure parameters in the <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-regsegmentation"><span class="std std-ref">Registration based segmentation</span></a> interface.</p></li>
 <li><p><strong>/workflows</strong>: this is the default directory where batch processing files (.xwflow files) generated from the <a class="reference internal" href="PySisyphe_Functions.html#menu-section-workflow"><span class="std std-ref">Workflow processing</span></a> menu are stored. There is a shortcut <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-models"><span class="std std-ref">Models</span></a> menu that quickly opens these workflows in the <a class="reference internal" href="PySisyphe_Functions.html#menu-section-workflow"><span class="std std-ref">Workflow processing</span></a> interface.</p></li>
 </ul>
@@ -252,7 +252,7 @@
 </section>
 <section id="settings-xml">
 <h2>settings.xml<a class="headerlink" href="#settings-xml" title="Link to this heading"></a></h2>
-<p>This file is located in the ~/.PySisyphe folder. It stores the default settings for the PySisyphe graphic user interface. These settings can be edited from the <a class="reference internal" href="PySisyphe_File.html#menu-section-preferences"><span class="std std-ref">Preferences</span></a> menu. Direct editing of this file is not recommended because the software will no longer work if the file becomes corrupted. If so, delete this file. A new default file will be created the next time the application launches.</p>
+<p>This file is located in the ~/.PySisyphe folder. It stores the default settings for the PySisyphe graphical user interface. These settings can be edited from the <a class="reference internal" href="PySisyphe_File.html#menu-section-preferences"><span class="std std-ref">Preferences</span></a> menu. Direct editing of this file is not recommended because the software will no longer work if the file becomes corrupted. If so, delete this file. A new default file will be created the next time the application launches.</p>
 </section>
 </section>
 

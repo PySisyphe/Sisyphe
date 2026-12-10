@@ -58,13 +58,13 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Projection view widget</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#controls">Controls</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#icon-bar">Icon bar</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#popup-menu">Popup menu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#context-menu">Context menu</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_multicomponentview.html">Multi-component view widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_database.html">Database Manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_browser.html">File browser</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshots manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshot manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_ipython.html">IPython console</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroi.html">ROI tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroitools.html">ROI Tools tab of the dock</a></li>
@@ -81,7 +81,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Diffusion.html">Diffusion menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Window.html">Window menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html">PySisyphe file extensions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySiSyphe files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySisyphe files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API/index.html">Core API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API2/index.html">Widgets &amp; dialogs API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_license.html">License</a></li>
@@ -118,117 +118,117 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="#proj-section-controls"><span class="std std-ref">Controls</span></a></p></li>
 <li><p><a class="reference internal" href="#proj-section-iconbar"><span class="std std-ref">Icon bar</span></a></p></li>
-<li><p><a class="reference internal" href="#proj-section-popup"><span class="std std-ref">Popup menu</span></a></p></li>
+<li><p><a class="reference internal" href="#proj-section-popup"><span class="std std-ref">Context menu</span></a></p></li>
 </ul>
 <img alt="_images/proj-view.png" class="align-center" src="_images/proj-view.png" />
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p>This widget, placed in the central area, displays a reference volume in a grid of fixed (non-interactive) 3D projections in left, right, mid-left, mid-right, cranial, caudal, anterior and posterior orientations.</p>
+<p>This widget, placed in the central area, displays a reference volume in a grid of fixed (non-interactive) 3D projections in left, right, mid-left, mid-right, cranial, caudal, anterior, and posterior orientations.</p>
 <p>If the reference volume is in ICBM152 space, it is overlaid on pre-calculated 3D projections of the asymmetric ICBM152 3D T1 template.</p>
 <p>Left-click to select the slice in a grid cell. Some controls can be applied only to a selected cell. This cell is outlined in white.</p>
 <section id="controls">
 <span id="proj-section-controls"></span><h2>Controls<a class="headerlink" href="#controls" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>MouseWheel + <strong>CTRL</strong> key (CMD key MacOS platform) to change zoom,</p></li>
+<li><p>Mouse wheel + <strong>CTRL</strong> key (CMD key MacOS platform) to change the zoom,</p></li>
 <li><p><strong>Up or Left + CTRL</strong> key (CMD key MacOS platform) to zoom out,</p></li>
 <li><p><strong>Down or Right + CTRL</strong> key (CMD key MacOS platform) to zoom in,</p></li>
-<li><p>Left-click + <strong>CTRL</strong> key (CMD key MacOS platform) and drag to change zoom,</p></li>
+<li><p>Left-click + <strong>CTRL</strong> key (CMD key MacOS platform) and drag to change the zoom,</p></li>
 <li><p>Left-click + <strong>ALT</strong> key and drag to pan,</p></li>
 <li><p>Left-click + <strong>SHIFT</strong> key and drag to change window/level,</p></li>
-<li><p>Right-click + <strong>CTRL</strong> key (CMD key MacOS platform) or middle-click to display popup menu.</p></li>
+<li><p>Right-click + <strong>CTRL</strong> key (CMD key MacOS platform) or middle-click to show a context menu.</p></li>
 </ul>
 </section>
 <section id="icon-bar">
 <span id="proj-section-iconbar"></span><h2>Icon bar<a class="headerlink" href="#icon-bar" title="Link to this heading"></a></h2>
-<p>Projection view widget includes a vertical icon bar to the left:</p>
+<p>The projection view widget includes a vertical icon bar on the left:</p>
 <dl class="simple">
 <dt><a class="reference internal" href="_images/pin.png"><img alt="pin" src="_images/pin.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to select/unselect. When this button is unselected, the icon bar is hidden when the mouse cursor leaves it. The icon bar is displayed when the mouse cursor is moved to the left border of the grid. If this button is selected, the icon bar is always visible.</p>
 </dd>
-<dt><a class="reference internal" href="_images/fullscreen.png"><img alt="fullscreen" src="_images/fullscreen.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to select/unselect. Toggle between full-screen and normal display modes. In full-screen mode, the slice view widget is extended to the full screen. Press <strong>F11</strong> or <strong>ESC</strong> key to exit full-screen mode.</p>
+<dt><a class="reference internal" href="_images/fullscreen.png"><img alt="fullscreen" src="_images/fullscreen.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to select/unselect. Toggle between full-screen and normal display modes. In full-screen mode, the slice view widget is extended to the full-screen. Press the <strong>F11</strong> or <strong>ESC</strong> key to exit full-screen mode.</p>
 </dd>
-<dt><a class="reference internal" href="_images/expand.png"><img alt="expand" src="_images/expand.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to select/unselect. Expand the selected cell to the whole widget surface (<strong>+</strong> shortkey).</p>
+<dt><a class="reference internal" href="_images/expand.png"><img alt="expand" src="_images/expand.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to select/unselect. Expand the selected cell to the whole widget surface (<strong>+</strong> shortcut key).</p>
 </dd>
-<dt><a class="reference internal" href="_images/integral.png"><img alt="integral" src="_images/integral.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and select the method used to accumulate signal in the thickness of the projection (depth in mm below the outer surface): <strong>maximum</strong>, <strong>mean</strong>, <strong>median</strong>, <strong>standard deviation</strong>.</p>
+<dt><a class="reference internal" href="_images/integral.png"><img alt="integral" src="_images/integral.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and select the method used to accumulate the signal in the thickness of the projection (depth in mm below the outer surface): <strong>maximum</strong>, <strong>mean</strong>, <strong>median</strong>, or <strong>standard deviation</strong>.</p>
 </dd>
-<dt><a class="reference internal" href="_images/depth.png"><img alt="depth" src="_images/depth.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and edit the depth in mm below the outer surface used to calculate projection.</p>
+<dt><a class="reference internal" href="_images/depth.png"><img alt="depth" src="_images/depth.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and edit the depth in mm below the outer surface used to calculate the projection.</p>
 </dd>
-<dt><a class="reference internal" href="_images/opacity1.png"><img alt="opacity" src="_images/opacity1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and edit the opacity of the reference volume (0.0 transparent, 1.0 opaque). Left-click on the slider to increment or decrement the opacity by ten percent. There are also keyboard shortcuts for the slider. The left or up arrow keys decrement the opacity by one percent. The right or down arrow keys increment the opacity by one percent. The PageUp key decrements the opacity by ten percent. The PageDown key increments the opacity by ten percent. The Home key sets the opacity to zero percent (transparent). The End key sets the opacity to one hundred percent (opaque).</p>
+<dt><a class="reference internal" href="_images/opacity1.png"><img alt="opacity" src="_images/opacity1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and edit the opacity of the reference volume (0.0 transparent, 1.0 opaque). Left-click on the slider to increment or decrement the opacity by ten percent. There are also keyboard shortcuts for the slider. The Left or Up arrow keys decrement the opacity by 1%. The Right or Down arrow keys increment the opacity by 1%. The Page Up key decrements the opacity by 10%. The Page Down key increments the opacity by 10%. The Home key sets the opacity to 0% (transparent). The End key sets the opacity to 100% (opaque).</p>
 </dd>
-<dt><a class="reference internal" href="_images/zoomin.png"><img alt="zoomin" src="_images/zoomin.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to zoom in (<strong>CTRL Up</strong> shortkey or <strong>CTRL</strong> MouseWheel).</p>
+<dt><a class="reference internal" href="_images/zoomin.png"><img alt="zoomin" src="_images/zoomin.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to zoom in (<strong>CTRL Up</strong> shortcut key or <strong>CTRL</strong> mouse wheel).</p>
 </dd>
-<dt><a class="reference internal" href="_images/zoomout.png"><img alt="zoomout" src="_images/zoomout.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to zoom out (<strong>CTRL Down</strong> shortkey or <strong>CTRL</strong> MouseWheel).</p>
+<dt><a class="reference internal" href="_images/zoomout.png"><img alt="zoomout" src="_images/zoomout.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to zoom out (<strong>CTRL Down</strong> shortcut key or <strong>CTRL</strong> mouse wheel).</p>
 </dd>
-<dt><a class="reference internal" href="_images/zoom1.png"><img alt="zoom1" src="_images/zoom1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to apply default zoom (<strong>0</strong> shortkey).</p>
+<dt><a class="reference internal" href="_images/zoom1.png"><img alt="zoom1" src="_images/zoom1.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to apply the default zoom (<strong>0</strong> shortcut key).</p>
 </dd>
 </dl>
 <dl class="simple" id="proj-section-action">
 <dt><a class="reference internal" href="_images/hand.png"><img alt="hand" src="_images/hand.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and choose an action mode:</p>
 <ul class="simple">
-<li><p><strong>Move</strong>, move the slice viewpoint by pressing the left mouse button and dragging.</p></li>
-<li><p><strong>Zoom</strong>, change the zoom factor by pressing the left mouse button and dragging.</p></li>
-<li><p><strong>Level/window</strong>, change the window thresholds by pressing the left mouse button and dragging.</p></li>
-<li><p><strong>Centered cursor</strong>, in this mode, slice viewpoint is moved and centered on the point clicked with the left mouse button.</p></li>
-<li><p><strong>No action</strong>, exit previous action mode.</p></li>
+<li><p><strong>Move</strong>: move the slice viewpoint by pressing the left mouse button and dragging.</p></li>
+<li><p><strong>Zoom</strong>: change the zoom factor by pressing the left mouse button and dragging.</p></li>
+<li><p><strong>Level/window</strong>: change the window thresholds by pressing the left mouse button and dragging.</p></li>
+<li><p><strong>Centered cursor</strong>: in this mode, the slice viewpoint is moved and centered on the point clicked with the left mouse button.</p></li>
+<li><p><strong>No action</strong>: exit the previous action mode.</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="simple" id="proj-section-show">
 <dt><a class="reference internal" href="_images/show.png"><img alt="show" src="_images/show.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and set widget visibility.</p>
 <ul class="simple">
-<li><p><strong>Information</strong> (<strong>i</strong> shortkey), information visibility. Various information can be displayed in each corner of the cell (type of information is selected with <a class="reference internal" href="_images/info.png"><img alt="info" src="_images/info.png" style="width: 32.0px; height: 32.0px;" /></a> button).</p></li>
-<li><p><strong>Orientation labels</strong> (<strong>l</strong> shortkey), orientation labels visibility: <strong>L</strong> (left), <strong>R</strong> (right), <strong>S</strong> (superior), <strong>I</strong> (inferior), <strong>A</strong> (anterior), <strong>P</strong> (posterior).</p></li>
-<li><p><strong>Colorbar</strong> (<strong>b</strong> shortkey), colorbar visibility (select colorbar position with <a class="reference internal" href="_images/lut.png"><img alt="lut" src="_images/lut.png" style="width: 32.0px; height: 32.0px;" /></a> button).</p></li>
-<li><p><strong>Tooltip</strong> (<strong>t</strong> shortkey), tooltip visibility.</p></li>
-<li><p><strong>Show all</strong>, show all widgets.</p></li>
-<li><p><strong>Hide all</strong>, hide all widgets.</p></li>
-<li><p><strong>Line/font properties</strong> (<strong>p</strong> shortkey) to edit line properties (line width in pixels, color and opacity) and font properties (font name, size and scale factor).</p></li>
+<li><p><strong>Information</strong> (<strong>i</strong> shortcut key): information visibility. Various information can be displayed in each corner of the cell (the type of information is selected with the <a class="reference internal" href="_images/info.png"><img alt="info" src="_images/info.png" style="width: 32.0px; height: 32.0px;" /></a> button).</p></li>
+<li><p><strong>Orientation labels</strong> (<strong>l</strong> shortcut key): orientation labels visibility: <strong>L</strong> (left), <strong>R</strong> (right), <strong>S</strong> (superior), <strong>I</strong> (inferior), <strong>A</strong> (anterior), <strong>P</strong> (posterior).</p></li>
+<li><p><strong>Colorbar</strong> (<strong>b</strong> shortcut key): colorbar visibility (select the colorbar position with the <a class="reference internal" href="_images/lut.png"><img alt="lut" src="_images/lut.png" style="width: 32.0px; height: 32.0px;" /></a> button).</p></li>
+<li><p><strong>Tooltip</strong> (<strong>t</strong> shortcut key): tooltip visibility.</p></li>
+<li><p><strong>Show all</strong>: show all widgets.</p></li>
+<li><p><strong>Hide all</strong>; hide all widgets.</p></li>
+<li><p><strong>Line/font properties</strong> (<strong>p</strong> shortcut key): edit line properties (line width in pixels, color, and opacity) and font properties (font name, size, and scale factor).</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="simple" id="proj-section-info">
 <dt><a class="reference internal" href="_images/info.png"><img alt="info" src="_images/info.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and select the type of information displayed, if <a class="reference internal" href="_images/show.png"><img alt="show" src="_images/show.png" style="width: 32.0px; height: 32.0px;" /></a> <strong>information</strong> is checked.</p>
 <ul class="simple">
-<li><p><strong>Identity</strong>, patient identity (firstname, lastname, birthdate) at top-left corner.</p></li>
-<li><p><strong>Image attributes</strong>, image attributes (ID, matrix size, field-of-view, voxel spacing, datatype) at top-right corner.</p></li>
-<li><p><strong>Acquisition attributes</strong>, acquisition attributes (orientation, modality, sequence, date of scan) at bottom-left.</p></li>
-<li><p><strong>Anatomy label at cursor position</strong>, gyrus name and brodman area under the mouse position.</p></li>
+<li><p><strong>Identity</strong>: patient identity (first name, last name, birth date) at the top-left corner.</p></li>
+<li><p><strong>Image attributes</strong>: image attributes (ID, matrix size, field-of-view, voxel spacing, datatype) at the top-right corner.</p></li>
+<li><p><strong>Acquisition attributes</strong>: acquisition attributes (orientation, modality, sequence, study date) at the bottom-left corner.</p></li>
+<li><p><strong>Anatomy label at cursor position</strong>, gyrus name and Brodmann area under the mouse position.</p></li>
 </ul>
 </dd>
-<dt><a class="reference internal" href="_images/lut.png"><img alt="lut" src="_images/lut.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and select the colorbar position: <strong>left</strong>, <strong>right</strong>, <strong>top</strong> or <strong>bottom</strong> border.</p>
+<dt><a class="reference internal" href="_images/lut.png"><img alt="lut" src="_images/lut.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu and select the colorbar position: <strong>left</strong>, <strong>right</strong>, <strong>top</strong>, or <strong>bottom</strong> border.</p>
 </dd>
 </dl>
 <dl class="simple" id="proj-section-ruler">
 <dt><a class="reference internal" href="_images/ruler.png"><img alt="ruler" src="_images/ruler.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu to add an interactive tool.</p>
 <ul class="simple">
-<li><p><strong>Distance</strong>, used to measure the distance in mm between two points. Left-click in the view widget to position the two endpoints. Left-press and drag to move the endpoints. Right-click on distance label to display popup menu to select color or delete tool.</p></li>
-<li><p><strong>Orthogonal distances</strong>, used to measure two orthogonal distances in mm. Left-click in the view widget to position the four endpoints. Left-press and drag to move the endpoints. Left-press and drag to move a line. Left-click and drag the point where the lines intersect to move the tool. Right-click on distance label to display popup menu to select color or delete tool.</p></li>
-<li><p><strong>Angle</strong>, used to measure angle in degrees between two lines. Left-click in the view widget to position the three endpoints. Left-press and drag to move the endpoints. Right-click on angle label to display popup menu to select color or delete tool.</p></li>
-<li><p><strong>Remove all</strong>, remove all tools.</p></li>
+<li><p><strong>Distance</strong>: used to measure the distance in mm between two points. Left-click in the view widget to position the two endpoints. Left-press and drag to move the endpoints. Right-click on the distance label to display a context menu to select the color or delete the tool.</p></li>
+<li><p><strong>Orthogonal distances</strong>: used to measure two orthogonal distances in mm. Left-click in the view widget to position the four endpoints. Left-press and drag to move the endpoints. Left-press and drag to move a line. Left-click and drag the point where the lines intersect to move the tool. Right-click on a distance label to display a context menu to select the color or delete the tool.</p></li>
+<li><p><strong>Angle</strong>: used to measure the angle in degrees between two lines. Left-click in the view widget to position the three endpoints. Left-press and drag to move the endpoints. Right-click on the angle label to display a context menu to select the color or delete the tool.</p></li>
+<li><p><strong>Remove all</strong>: remove all tools.</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="simple" id="proj-section-photo">
-<dt><a class="reference internal" href="_images/photo.png"><img alt="photo" src="_images/photo.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a screenshots management menu:</p>
+<dt><a class="reference internal" href="_images/photo.png"><img alt="photo" src="_images/photo.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a screenshot management menu:</p>
 <ul class="simple">
-<li><p><strong>Save grid capture…</strong>, take a screenshot of the slice view.</p></li>
-<li><p><strong>Save selected view capture</strong>, take a screenshot of the selected cell (outlined in white, <strong>SPACE</strong> shortkey)</p></li>
-<li><p><strong>Send selected view capture to screenshots preview</strong> or shortcut key <strong>SPACE</strong>, take a screenshot of the selected cell and copy it to the screenshot manager.</p></li>
+<li><p><strong>Save grid capture…</strong>: take a screenshot of the slice view.</p></li>
+<li><p><strong>Save selected view capture</strong>: take a screenshot of the selected cell (outlined in white, <strong>SPACE</strong> shortcut key)</p></li>
+<li><p><strong>Send selected view capture to screenshots preview</strong> or shortcut key <strong>SPACE</strong>: take a screenshot of the selected cell and copy it to the screenshot manager.</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="simple" id="proj-section-clipboard">
-<dt><a class="reference internal" href="_images/clipboard.png"><img alt="clipboard" src="_images/clipboard.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu to take screenshot and copy it to the clipboard.</p>
+<dt><a class="reference internal" href="_images/clipboard.png"><img alt="clipboard" src="_images/clipboard.png" style="width: 32.0px; height: 32.0px;" /></a></dt><dd><p>Left-click to display a menu to take a screenshot and copy it to the clipboard.</p>
 <ul class="simple">
-<li><p><strong>Copy grid capture to clipboard</strong>, take a screenshot of the slice view and copy it to the clipboard.</p></li>
-<li><p><strong>Copy selected view capture to clipboard</strong>, take a screenshot of the selected cell and copy it to the clipboard.</p></li>
+<li><p><strong>Copy grid capture to clipboard</strong>: take a screenshot of the slice view and copy it to the clipboard.</p></li>
+<li><p><strong>Copy selected view capture to clipboard</strong>: take a screenshot of the selected cell and copy it to the clipboard.</p></li>
 </ul>
 </dd>
 </dl>
 </section>
-<section id="popup-menu">
-<span id="proj-section-popup"></span><h2>Popup menu<a class="headerlink" href="#popup-menu" title="Link to this heading"></a></h2>
-<p>Right-click in view area to open a popup menu:</p>
+<section id="context-menu">
+<span id="proj-section-popup"></span><h2>Context menu<a class="headerlink" href="#context-menu" title="Link to this heading"></a></h2>
+<p>Right-click in the view area to open a context menu:</p>
 <ul class="simple">
 <li><p><strong>Expand display</strong></p></li>
 <li><dl class="simple">
@@ -237,7 +237,7 @@
 </dl>
 </li>
 <li><dl class="simple">
-<dt><a class="reference internal" href="#proj-section-action"><span class="std std-ref">Actions</span></a> &gt;</dt><dd><p>No action, Move, Zoom, Level/Window, Cenetred cursor</p>
+<dt><a class="reference internal" href="#proj-section-action"><span class="std std-ref">Actions</span></a> &gt;</dt><dd><p>No action, Move, Zoom, Level/Window, Centered cursor</p>
 </dd>
 </dl>
 </li>
@@ -252,7 +252,7 @@
 </dl>
 </li>
 <li><dl class="simple">
-<dt><strong>Colorbar position</strong> &gt;</dt><dd><p>Left, Right, Top, “Bottom</p>
+<dt><strong>Colorbar position</strong> &gt;</dt><dd><p>Left, Right, Top, Bottom</p>
 </dd>
 </dl>
 </li>
@@ -277,8 +277,7 @@
 </dl>
 </li>
 </ul>
-<p>The same menu is available via the menu bar (“Views” -&gt; “Projection view”).</p>
-<p>Right-click in view area to open a popup menu:</p>
+<p>The same menu is available via the menu bar (“Views” &gt; “Projection view”).</p>
 </section>
 </section>
 

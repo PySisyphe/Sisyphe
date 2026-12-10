@@ -20,7 +20,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="ROI tab of the dock" href="PySisyphe_dockroi.html" />
-    <link rel="prev" title="Screenshots manager" href="PySisyphe_screenshots.html" /> 
+    <link rel="prev" title="Screenshot manager" href="PySisyphe_screenshots.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -59,7 +59,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_multicomponentview.html">Multi-component view widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_database.html">Database Manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_browser.html">File browser</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshots manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshot manager</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">IPython console</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#most-popular-commands">Most popular commands</a></li>
 </ul>
@@ -79,7 +79,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Diffusion.html">Diffusion menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Window.html">Window menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html">PySisyphe file extensions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySiSyphe files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySisyphe files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API/index.html">Core API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API2/index.html">Widgets &amp; dialogs API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_license.html">License</a></li>
@@ -117,68 +117,68 @@
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p>A fully functional IPython console (Jupyter 5.4.0) is available in the “IPython” tab of the central area (see <a class="reference external" href="https://ipython.org/get-started/">IPython command tutorial</a>, <a class="reference external" href="https://ipython.readthedocs.io/en/stable/">IPython documentation</a>).</p>
-<p>Command line on the left (1). Right-click displays a popup menu:</p>
+<p>A fully functional IPython console (Jupyter 5.4.0) is available in the “IPython” tab of the central area (see <a class="reference external" href="https://ipython.org/get-started/">IPython command tutorial</a>, and the <a class="reference external" href="https://ipython.readthedocs.io/en/stable/">IPython documentation</a>).</p>
+<p>The command line is located on the left (1). Right-clicking displays a context menu:</p>
 <ul class="simple">
-<li><p><strong>Cut</strong>, cut selected text.</p></li>
-<li><p><strong>Copy</strong>, copy selected text to the system clipboard.</p></li>
-<li><p><strong>Paste</strong>, paste clipboard text to the console.</p></li>
-<li><p><strong>Select all</strong>, select all of the console text.</p></li>
-<li><p><strong>Save as HTML/XML</strong>, save the console display to HTML/XML file.</p></li>
+<li><p><strong>Cut</strong>, cut the selected text.</p></li>
+<li><p><strong>Copy</strong>, copy the selected text to the system clipboard.</p></li>
+<li><p><strong>Paste</strong>, paste the clipboard text into the console.</p></li>
+<li><p><strong>Select all</strong>, select all console text.</p></li>
+<li><p><strong>Save as HTML/XML</strong>, save the console display to an HTML/XML file.</p></li>
 <li><p><strong>Print</strong>, open a print dialog to print the console display.</p></li>
-<li><p><strong>Clear</strong>,  clear console.</p></li>
-<li><p><strong>Restart</strong>, restart console.</p></li>
-<li><p><strong>Show/Hide modules</strong>, toggle visibility of the Modules/Types/Functions list box at top-right (2).</p></li>
-<li><p><strong>Show/Hide variables</strong>, toggle visibility of the Variables list box at bottom-right (3).</p></li>
-<li><p><strong>Show/Hide tooltips</strong>, toggle tooltips visbility.</p></li>
+<li><p><strong>Clear</strong>, clear the console.</p></li>
+<li><p><strong>Restart</strong>, restart the console.</p></li>
+<li><p><strong>Show/Hide modules</strong>, toggle the visibility of the Modules/Types/Functions list box at the top-right (2).</p></li>
+<li><p><strong>Show/Hide variables</strong>, toggle the visibility of the Variables list box at the bottom-right (3).</p></li>
+<li><p><strong>Show/Hide tooltips</strong>, toggle tooltip visbility.</p></li>
 </ul>
-<p>Right-click a chart image displays another popup menu:</p>
+<p>Right-clicking a chart image displays another context menu:</p>
 <ul class="simple">
 <li><p><strong>Copy Image</strong>, copy the chart image to the system clipboard.</p></li>
-<li><p><strong>Save Image As</strong>, save the chart image in png bitmap format.</p></li>
+<li><p><strong>Save Image As</strong>, save the chart image in PNG bitmap format.</p></li>
 </ul>
-<p>Modules/Types/Functions imported into the environment are displayed in the list box at top-right (2). A tooltip pops when mouse cursor remains in front of a box element. It displays its docstring.</p>
-<p>Variables are displayed in the list box at bottom-right (3). A tooltip pops when mouse cursor remains in front of a variable. It displays its value converted to string.</p>
+<p>Modules/Types/Functions imported into the environment are displayed in the list box at thetop-right (2). A tooltip appears when the mouse cursor hovers over a box element, displaying its docstring.</p>
+<p>Variables are displayed in the list box at the bottom-right (3). A tooltip appears when the mouse cursor hovers over a variable, displaying its value converted to a string.</p>
 <ul class="simple">
-<li><p>Double-click on a SisypheVolume, sitkImage (see <a class="reference external" href="https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1Image.html">SimpleITK Image class</a>), ANTsImage (see <a class="reference external" href="https://antspy.readthedocs.io/en/latest/core.html">ANTs Image class</a>), vtkImageData (see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkImageData.html">VTK Image class</a>) or ndarray variable (see <a class="reference external" href="https://antspy.readthedocs.io/en/latest/core.html">Numpy ndarray class</a>) opens it in the thumbnail bar.</p></li>
-<li><p>Right-click on 1D/2D ndarray, 2D sitkImage, or Pillow Image displays a popup menu that allows you to select various Matplotlib charts to draw at the current console prompt. A dialog box opens to select the display settings for each chart. The Matplotlib Figure and Axes variables of the current chart are created under the names ‘fig’ and ‘ax’.</p></li>
+<li><p>Double-clicking on a SisypheVolume, sitkImage (see <a class="reference external" href="https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1Image.html">SimpleITK Image class</a>), ANTsImage (see <a class="reference external" href="https://antspy.readthedocs.io/en/latest/core.html">ANTs Image class</a>), vtkImageData (see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkImageData.html">VTK Image class</a>), or ndarray variable (see <a class="reference external" href="https://antspy.readthedocs.io/en/latest/core.html">Numpy ndarray class</a>) opens it in the thumbnail bar.</p></li>
+<li><p>Right-clicking on a 1D/2D ndarray, 2D sitkImage, or Pillow Image displays a popup menu that allows you to select various Matplotlib charts to draw at the current console prompt. A dialog box opens to select the display settings for each chart. The Matplotlib Figure and Axes variables of the current chart are created under the names ‘fig’ and ‘ax’.</p></li>
 </ul>
 <p>The available charts are listed below:</p>
 <ul class="simple">
-<li><p><strong>Line plot</strong>, 1D ndarray or 2D (one line plot for each row vector)</p></li>
-<li><p><strong>Bar plot</strong>, 1D ndarray or 2D (one bar plot for each row vector)</p></li>
-<li><p><strong>Stairs plot</strong>, 1D ndarray or 2D (one stair plot for each row vector)</p></li>
-<li><p><strong>Box-and-Whisker plot</strong>, 1D ndarray or 2D (one Box-and-Whisker plot for each row vector)</p></li>
-<li><p><strong>Violin plot</strong>, 1D ndarray or 2D (one violin plot for each row vector)</p></li>
-<li><p><strong>Histogram plot</strong>, 1D ndarray or 2D (one histogram for each row vector)</p></li>
-<li><p><strong>Scatter plot</strong>, 2D ndarray with 2 rows (1 row vector for x, 1 row vector for y) or 2 columns (1 column vector for x, 1 column vector for y)</p></li>
-<li><p><strong>Matrix plot</strong>, 2D ndarray</p></li>
-<li><p><strong>Image plot</strong>, 2D ndarray, SimpleITK Image or Pillow Image variable</p></li>
+<li><p><strong>Line plot</strong>: 1D or 2D ndarray (one line plot for each row vector)</p></li>
+<li><p><strong>Bar plot</strong>: 1D or 2D ndarray (one bar plot for each row vector)</p></li>
+<li><p><strong>Stairs plot</strong>: 1D or 2D ndarray (one stair plot for each row vector)</p></li>
+<li><p><strong>Box-and-Whisker plot</strong>: 1D or 2D ndarray (one Box-and-Whisker plot for each row vector)</p></li>
+<li><p><strong>Violin plot</strong>: 1D or 2D ndarray (one violin plot for each row vector)</p></li>
+<li><p><strong>Histogram plot</strong>: 1D or 2D ndarray (one histogram for each row vector)</p></li>
+<li><p><strong>Scatter plot</strong>: 2D ndarray with 2 rows (1 row vector for x, 1 row vector for y) or 2 columns (1 column vector for x, 1 column vector for y)</p></li>
+<li><p><strong>Matrix plot</strong>: 2D ndarray</p></li>
+<li><p><strong>Image plot</strong>: 2D ndarray, SimpleITK Image, or Pillow Image variable</p></li>
 </ul>
-<p>Five buttons (4):</p>
+<p>Four buttons (4):</p>
 <ul class="simple">
-<li><p><strong>Import</strong>, import of most-used modules (PySisyphe core modules, ANTs, Matplotlib, NiBabel, Nilearn, Numpy, Pandas, Pillow, PyDicom, Scikit-image, SciPy, SimpleITK)</p></li>
-<li><p><strong>Clear</strong>, clear console.</p></li>
-<li><p><strong>Restart</strong>, restart console.</p></li>
-<li><p><strong>Save HTML/XML</strong>, save the console display to HTML/XML file.</p></li>
+<li><p><strong>Import</strong>: imports the most-used modules (PySisyphe core modules, ANTs, Matplotlib, NiBabel, Nilearn, NumPy, Pandas, Pillow, PyDICOM, scikit-image, SciPy, SimpleITK)</p></li>
+<li><p><strong>Clear</strong>, clears the console.</p></li>
+<li><p><strong>Restart</strong>, restarts the console.</p></li>
+<li><p><strong>Save HTML/XML</strong>, saves the console display to an HTML/XML file.</p></li>
 </ul>
-<p>Same functions (1, 2, 3 and 4) are accessible via the menu bar (Views -&gt; IPython)..</p>
+<p>The same functions (1, 2, 3, and 4) are accessible via the menu bar (Views -&gt; IPython).</p>
 <section id="most-popular-commands">
 <h2>Most popular commands<a class="headerlink" href="#most-popular-commands" title="Link to this heading"></a></h2>
-<p><strong>Up/Down</strong> keys to get command history.</p>
+<p><strong>Up/Down</strong> keys to navigate the command history.</p>
 <p><strong>Tab key (-&gt;|)</strong> to display a popup menu with autocomplete suggestions for available modules/classes/methods/functions related to the string preceding the current cursor position on the prompt line.</p>
 <p>This popup menu with autocomplete suggestions also appears automatically after typing a <strong>dot</strong>.</p>
-<p><strong>CTRL-RETURN</strong> to enter more than one statements in a single input (multi-line editing), press CTRL-RETURN after the first line. Subsequently, just pressing RETURN will go on adding new line. To stop entering new lines and running, press RETURN key one more time at the end.</p>
+<p><strong>CTRL-RETURN</strong> to enter more than one statement in a single input (multi-line editing), press CTRL-RETURN after the first line. Subsequently, just pressing RETURN will keep adding new lines. To stop entering new lines and run the code, press the RETURN key one more time at the end.</p>
 <dl class="simple">
 <dt><strong>?</strong></dt><dd><p>IPython help.</p>
 </dd>
-<dt><strong>&lt;object&gt;?</strong></dt><dd><p>Returns &lt;object&gt; docstring</p>
+<dt><strong>&lt;object&gt;?</strong></dt><dd><p>Returns &lt;object&gt; docstring.</p>
 </dd>
-<dt><strong>%cd</strong></dt><dd><p>Change the current working directory.</p>
+<dt><strong>%cd</strong></dt><dd><p>Changes the current working directory.</p>
 <ul class="simple">
 <li><p>%cd &lt;dir&gt;   changes to directory &lt;dir&gt;</p></li>
-<li><p>%cd ..      changes to previous directory</p></li>
-<li><p>%cd -       changes to last visited directory.</p></li>
+<li><p>%cd ..      changes to the previous directory</p></li>
+<li><p>%cd -       changes to the last visited directory.</p></li>
 </ul>
 </dd>
 <dt><strong>%colors &lt;scheme&gt;</strong></dt><dd><p>Switch color scheme for prompts, info system and exception handlers. Currently implemented schemes: nocolor, linux, lightbg.</p>
@@ -189,33 +189,33 @@
 <div><ul class="simple">
 <li><p><strong>%config &lt;class&gt;[.&lt;field&gt;=&lt;value&gt;]</strong></p></li>
 <li><p><strong>%config</strong> with no argument to see what &lt;classes&gt; are available.</p></li>
-<li><p><strong>%config &lt;class&gt;</strong>, to view &lt;fields&gt; for a given class.</p></li>
-<li><p><strong>%config &lt;class&gt;.&lt;field&gt;</strong> = &lt;value&gt;, setting &lt;value&gt; to &lt;field&gt;.&lt;class&gt;.</p></li>
+<li><p><strong>%config &lt;class&gt;</strong> to view &lt;fields&gt; for a given class.</p></li>
+<li><p><strong>%config &lt;class&gt;.&lt;field&gt;</strong> = &lt;value&gt;, sets &lt;value&gt; to &lt;field&gt;.&lt;class&gt;.</p></li>
 </ul>
 </div></blockquote>
 <dl>
-<dt><strong>%env &lt;var&gt; [&lt;value&gt;]</strong></dt><dd><p>Get, set, or list environment variables.</p>
+<dt><strong>%env &lt;var&gt; [&lt;value&gt;]</strong></dt><dd><p>Gets, sets, or lists environment variables.</p>
 <ul class="simple">
-<li><p>%env with no argument, lists all environment variables/values.</p></li>
-<li><p>%env &lt;var&gt; get value for environment variable &lt;var&gt;.</p></li>
-<li><p>%env &lt;var&gt; &lt;value&gt; set &lt;value&gt; for &lt;var&gt;.</p></li>
+<li><p>%env with no argument lists all environment variables/values.</p></li>
+<li><p>%env &lt;var&gt; gets the value for environment variable &lt;var&gt;.</p></li>
+<li><p>%env &lt;var&gt; &lt;value&gt; sets &lt;value&gt; for &lt;var&gt;.</p></li>
 </ul>
 </dd>
-<dt><strong>%gemini</strong></dt><dd><p>Send a request to the Gemini AI model. Images or pdfs can be analyzed. The result is stored in the ‘r’ variable.
+<dt><strong>%gemini</strong></dt><dd><p>Sends a request to the Gemini AI model. Images or PDFs can be analyzed. The result is stored in the ‘r’ variable.
 The Gemini AI model and API key are configured in the “General” section of the <a class="reference internal" href="PySisyphe_File.html#menu-section-preferences"><span class="std std-ref">Preferences</span></a> dialog box.</p>
 <p>args:</p>
 <ul class="simple">
 <li><p><strong>-p</strong> prompt, str</p></li>
 <li><p><strong>-i</strong> image input to analyze, PIL.Image</p></li>
 <li><p><strong>-pdf</strong> input to analyze, str or pathlib.Path</p></li>
-<li><p><strong>-json</strong>, result in json format</p></li>
-<li><p><strong>-model</strong>, print current ai model</p></li>
-<li><p><strong>-key</strong>, print current api key</p></li>
+<li><p><strong>-json</strong>, result in JSON format</p></li>
+<li><p><strong>-model</strong>, print current AI model</p></li>
+<li><p><strong>-key</strong>, print current API key</p></li>
 </ul>
 </dd>
-<dt><strong>%ls</strong></dt><dd><p>List directory contents.</p>
+<dt><strong>%ls</strong></dt><dd><p>Lists directory contents.</p>
 </dd>
-<dt><strong>%open</strong></dt><dd><p>Open various file types. The file is opened in a variable “v” whose type relies on the file extension.</p>
+<dt><strong>%open</strong></dt><dd><p>Opens various file types. The file is opened in a variable “v” whose type depends on the file extension.</p>
 <p>args: <strong>?</strong> or <strong>help</strong> to show supported file extensions.</p>
 <p>Supported files:</p>
 <blockquote>
@@ -224,14 +224,14 @@ The Gemini AI model and API key are configured in the “General” section of t
 <blockquote>
 <div><ul class="simple">
 <li><p>.xvol: PySisyphe volume, SisypheVolume instance</p></li>
-<li><p>.nii, .hdr, .img, .nia, .nii.gz, .img.gz: Nifti volume, SisypheVolume instance</p></li>
-<li><p>.nrrd, .nhdr: Nrrd volume, SisypheVolume instance</p></li>
-<li><p>.mnc, .minc: Minc volume, SisypheVolume instance</p></li>
-<li><p>.mgh, mgz: FreeSurfer volume, SisypheVolume instance</p></li>
+<li><p>.nii, .hdr, .img, .nia, .nii.gz, .img.gz: NIfTI volume, SisypheVolume instance</p></li>
+<li><p>.nrrd, .nhdr: NRRD volume, SisypheVolume instance</p></li>
+<li><p>.mnc, .minc: MINC volume, SisypheVolume instance</p></li>
+<li><p>.mgh, .mgz: FreeSurfer volume, SisypheVolume instance</p></li>
 <li><p>.vmr: BrainVoyager volume, SisypheVolume instance</p></li>
 <li><p>.vol: Sisyphe volume, SisypheVolume instance</p></li>
 <li><p>.vtk, .vti: VTK volume, SisypheVolume instance</p></li>
-<li><p>.dcm, .dicom, .ima, .nema: DICOM image, PyDicom Dataset instance</p></li>
+<li><p>.dcm, .dicom, .ima, .nema: DICOM image, PyDICOM Dataset instance</p></li>
 </ul>
 </div></blockquote>
 </li>
@@ -240,7 +240,7 @@ The Gemini AI model and API key are configured in the “General” section of t
 <div><ul class="simple">
 <li><p>.xacpc: PySisyphe AC-PC attributes, SisypheACPC instance</p></li>
 <li><p>.xacq: PySisyphe acquisition attributes, SisypheAcquisition instance</p></li>
-<li><p>.xdcm: PySisyphe XML Dicom, XmlDicom instance</p></li>
+<li><p>.xdcm: PySisyphe XML DICOM, XmlDicom instance</p></li>
 <li><p>.xdisplay: PySisyphe display attributes, SisypheDisplay instance</p></li>
 <li><p>.xfid: PySisyphe stereotactic frame markers, SisypheFiducialBox instance</p></li>
 <li><p>.xidentity: PySisyphe identity attributes, SisypheIdentity instance</p></li>
@@ -280,7 +280,7 @@ The Gemini AI model and API key are configured in the “General” section of t
 <blockquote>
 <div><ul class="simple">
 <li><p>.xmesh: PySisyphe Mesh, SisypheMesh instance</p></li>
-<li><p>.obj: OBJ wavefront Mesh, SisypheMesh instance</p></li>
+<li><p>.obj: OBJ Wavefront Mesh, SisypheMesh instance</p></li>
 <li><p>.stl: STL 3D Systems Mesh, SisypheMesh instance</p></li>
 <li><p>.vtp: VTK Mesh, SisypheMesh instance</p></li>
 </ul>
@@ -301,7 +301,6 @@ The Gemini AI model and API key are configured in the “General” section of t
 <li><p>.xtract: PySisyphe Streamlines, SisypheStreamlines instance</p></li>
 <li><p>.tck: TCK Streamlines, SisypheStreamlines instance</p></li>
 <li><p>.trk: TRK Streamlines, SisypheStreamlines instance</p></li>
-<li><p>.trk: TRK Streamlines, SisypheStreamlines instance</p></li>
 <li><p>.fib: FIB Streamlines, SisypheStreamlines instance</p></li>
 <li><p>.dpy: Dipy Streamlines, SisypheStreamlines instance</p></li>
 </ul>
@@ -312,13 +311,13 @@ The Gemini AI model and API key are configured in the “General” section of t
 <div><ul class="simple">
 <li><p>.csv: CSV table format, Pandas DataFrame instance</p></li>
 <li><p>.dta: Stata table format, Pandas DataFrame instance</p></li>
-<li><p>.npy, .npz: Numpy vector/array format, numpy ndarray instance</p></li>
+<li><p>.npy, .npz: NumPy vector/array format, NumPy ndarray instance</p></li>
 <li><p>.json: JSON format, dict</p></li>
 <li><p>.sas7bdat: SAS table format, Pandas DataFrame instance</p></li>
 <li><p>.sav: SPSS table format, Pandas DataFrame instance</p></li>
 <li><p>.xlsx: Excel table format, Pandas DataFrame instance</p></li>
 <li><p>.xml: XML format, list[str]</p></li>
-<li><p>.xsheet: PySisyphe table format, SysipheSheet instance</p></li>
+<li><p>.xsheet: PySisyphe table format, SisypheSheet instance</p></li>
 </ul>
 </div></blockquote>
 </li>
@@ -334,32 +333,32 @@ The Gemini AI model and API key are configured in the “General” section of t
 </div></blockquote>
 </dd>
 <dt><strong>%pip</strong></dt><dd><p>This command is disabled in a frozen runtime environment.</p>
-<p>The %pip magic command installs Python packages directly into the PySisyphe python environment. Unlike running standard shell commands, it guarantees that packages are installed in the exact same Python environment that is currently executing PySisyphe. We strongly advise against updating or changing the version of packages that are already installed and used by PySisyphe, as this may render the application unusable.</p>
+<p>The %pip magic command installs Python packages directly into the PySisyphe Python environment. Unlike running standard shell commands, it guarantees that packages are installed in the exact same Python environment that is currently executing PySisyphe. We strongly advise against updating or changing the version of packages that are already installed and used by PySisyphe, as this may render the application unusable.</p>
 <p>Common usage examples:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p><strong>Install a package</strong>, run %pip install package_name to download and install the package_name library.</p></li>
-<li><p><strong>Install a specific version</strong>, run %pip install package_name==1.26.4 to install an exact version of a package when your project requires strict compatibility.</p></li>
-<li><p><strong>Upgrade a package</strong>, run %pip install –upgrade package_name to update an already installed library to its latest version.</p></li>
-<li><p><strong>Install from a file</strong>, run %pip install -r requirements.txt to install multiple dependencies listed in a text file.</p></li>
-<li><p><strong>Uninstall a package</strong>, run %pip uninstall -y package_name to remove an existing library without triggering an interactive confirmation prompt.</p></li>
+<li><p><strong>Install a package</strong>: run %pip install package_name to download and install the package_name library.</p></li>
+<li><p><strong>Install a specific version</strong>: run %pip install package_name==1.26.4 to install an exact version of a package when your project requires strict compatibility.</p></li>
+<li><p><strong>Upgrade a package</strong>: run %pip install –upgrade package_name to update an already installed library to its latest version.</p></li>
+<li><p><strong>Install from a file</strong>: run %pip install -r requirements.txt to install multiple dependencies listed in a text file.</p></li>
+<li><p><strong>Uninstall a package</strong>: run %pip uninstall -y package_name to remove an existing library without triggering an interactive confirmation prompt.</p></li>
 </ul>
 </div></blockquote>
 </dd>
-<dt><strong>%pwd</strong></dt><dd><p>Return the current working directory path.</p>
+<dt><strong>%pwd</strong></dt><dd><p>Returns the current working directory path.</p>
 </dd>
-<dt><strong>%packages</strong></dt><dd><p>Provide information about the modules installed in the current Python environment.</p>
+<dt><strong>%packages</strong></dt><dd><p>Provides information about the modules installed in the current Python environment.</p>
 <p>args:</p>
 <ul class="simple">
 <li><p><strong>?</strong> or <strong>help</strong></p></li>
 <li><p>no arg or package names separated by spaces</p></li>
 </ul>
 </dd>
-<dt><strong>%run &lt;filename.py&gt;</strong></dt><dd><p>Run the named file &lt;filename.py&gt; inside IPython as a program.</p>
+<dt><strong>%run &lt;filename.py&gt;</strong></dt><dd><p>Runs the named file &lt;filename.py&gt; inside IPython as a program.</p>
 </dd>
-<dt><strong>%time &lt;python expression&gt;</strong></dt><dd><p>Time execution of a Python statement or expression.</p>
+<dt><strong>%time &lt;python expression&gt;</strong></dt><dd><p>Times the execution of a Python statement or expression.</p>
 </dd>
-<dt><strong>%who</strong></dt><dd><p>Print all interactive variables, with some minimal formatting.</p>
+<dt><strong>%who</strong></dt><dd><p>Prints all interactive variables, with some minimal formatting.</p>
 </dd>
 <dt><strong>%whos</strong></dt><dd><p>Like %who, but gives some extra information about each variable.</p>
 </dd>
@@ -371,7 +370,7 @@ The Gemini AI model and API key are configured in the “General” section of t
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="PySisyphe_screenshots.html" class="btn btn-neutral float-left" title="Screenshots manager" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="PySisyphe_screenshots.html" class="btn btn-neutral float-left" title="Screenshot manager" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="PySisyphe_dockroi.html" class="btn btn-neutral float-right" title="ROI tab of the dock" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

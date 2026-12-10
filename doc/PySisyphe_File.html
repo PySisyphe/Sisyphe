@@ -59,7 +59,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_multicomponentview.html">Multi-component view widget</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_database.html">Database Manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_browser.html">File browser</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshots manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshot manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_ipython.html">IPython console</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroi.html">ROI tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroitools.html">ROI Tools tab of the dock</a></li>
@@ -97,11 +97,11 @@
 <li class="toctree-l2"><a class="reference internal" href="#remap-label-volume">Remap label volume</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#import">Import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#export">Export</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#dicom-import">Dicom import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dicom-import">DICOM import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#dicom-rt-import">Dicom RT import</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#dicom-export">Dicom export</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#dicom-query-retrieve-from-dicom-scp-server">Dicom query/retrieve from Dicom SCP Server</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#dicom-dataset">Dicom dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dicom-query-retrieve-from-dicom-scp-server">DICOM query/retrieve from Dicom SCP Server</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dicom-dataset">DICOM dataset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#xml-dicom-attributes">XML Dicom attributes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#edit-lut">Edit LUT</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#quit">Quit</a></li>
@@ -114,7 +114,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Diffusion.html">Diffusion menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_Window.html">Window menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html">PySisyphe file extensions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySiSyphe files</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_extensions.html#pysisyphe-files">PySisyphe files</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API/index.html">Core API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="API2/index.html">Widgets &amp; dialogs API</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_license.html">License</a></li>
@@ -179,11 +179,11 @@
 <li><p><a class="reference internal" href="#menu-section-export"><span class="std std-ref">Export</span></a></p></li>
 <li><dl class="simple">
 <dt>DICOM &gt;</dt><dd><ul>
-<li><p><a class="reference internal" href="#menu-section-dcmimport"><span class="std std-ref">Dicom import</span></a></p></li>
+<li><p><a class="reference internal" href="#menu-section-dcmimport"><span class="std std-ref">DICOM import</span></a></p></li>
 <li><p><a class="reference internal" href="#menu-section-dcmrtimport"><span class="std std-ref">Dicom RT import</span></a></p></li>
 <li><p><a class="reference internal" href="#menu-section-dcmexport"><span class="std std-ref">Dicom export</span></a></p></li>
-<li><p><a class="reference internal" href="#menu-section-dcmquery"><span class="std std-ref">Dicom query/retrieve from Dicom SCP Server</span></a></p></li>
-<li><p><a class="reference internal" href="#menu-section-dcmdataset"><span class="std std-ref">Dicom dataset</span></a></p></li>
+<li><p><a class="reference internal" href="#menu-section-dcmquery"><span class="std std-ref">DICOM query/retrieve from Dicom SCP Server</span></a></p></li>
+<li><p><a class="reference internal" href="#menu-section-dcmdataset"><span class="std std-ref">DICOM dataset</span></a></p></li>
 <li><p><a class="reference internal" href="#menu-section-xmldcm"><span class="std std-ref">XML Dicom attributes</span></a></p></li>
 </ul>
 </dd>
@@ -198,32 +198,32 @@
 <p>You can also:</p>
 <ul class="simple">
 <li><p>double-click on an empty space in the thumbnail bar,</p></li>
-<li><p>right-click on an empty space in the thumbnail bar to display a popup menu and then select <strong>open volume</strong> submenu,</p></li>
-<li><p>Left-click <a class="reference internal" href="_images/open.png"><img alt="open" src="_images/open.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p></li>
+<li><p>right-click on an empty space in the thumbnail bar to display a context menu and then select the <strong>open volume</strong> submenu,</p></li>
+<li><p>Left-click the <a class="reference internal" href="_images/open.png"><img alt="open" src="_images/open.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p></li>
 </ul>
 </section>
 <section id="open-template">
 <span id="menu-section-opentemplate"></span><h2>Open template<a class="headerlink" href="#open-template" title="Link to this heading"></a></h2>
 <p>This menu displays a tree structure of submenus for the available template volumes (.xvol) in PySisyphe.</p>
 <p>Left-click on a template volume menu item to open it in the thumbnail bar.</p>
-<p>Left-click the last sub-menu, <strong>Open template folder</strong>, to open the PySisyphe template folder in the File Manager (Windows) or Finder (MacOS).</p>
+<p>Left-click the last submenu, <strong>Open template folder</strong>, to open the PySisyphe template folder in File Manager (Windows) or Finder (MacOS).</p>
 </section>
 <section id="open-from-format">
 <span id="menu-section-openformat"></span><h2>Open from format<a class="headerlink" href="#open-from-format" title="Link to this heading"></a></h2>
-<p>Select a submenu to open an image in one of the following image formats: Nifti (.nii, .hdr, .img, .nia, .nii.gz, .img.gz), Nrrd (.nrrd, .nhdr), Minc (.mnc), FreeSurfer (.mgh, .mgz), Sisyphe (.vol), BrainVoyager (.vmr), VTK (.vti, .vtk).</p>
+<p>Select a submenu to open an image in one of the following image formats: NIfTI (.nii, .hdr, .img, .nia, .nii.gz, .img.gz), NRRD (.nrrd, .nhdr), MINC (.mnc), FreeSurfer (.mgh, .mgz), Sisyphe (.vol), BrainVoyager (.vmr), VTK (.vti, .vtk).</p>
 <p>Each submenu displays a file selection dialog to open a volume in the thumbnail bar.</p>
-<p>You can also click <a class="reference internal" href="_images/open-nii.png"><img alt="open-nii" src="_images/open-nii.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/open-nrrd.png"><img alt="open-nrrd" src="_images/open-nrrd.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/open-mnc.png"><img alt="open-mnc" src="_images/open-mnc.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/open-mgh.png"><img alt="open-mgh" src="_images/open-mgh.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/open-vol.png"><img alt="open-vol" src="_images/open-vol.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/open-vmr.png"><img alt="open-vmr" src="_images/open-vmr.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/open-vtk.png"><img alt="open-vtk" src="_images/open-vtk.png" style="width: 19.2px; height: 19.2px;" /></a> buttons in the toolbar.</p>
-<p>Sample volumes of various formats (Brainvoyager, FreeSurfer, NRRD) can be downloaded from the <a class="reference internal" href="#menu-section-download"><span class="std std-ref">Download manager</span></a> for testing.</p>
+<p>You can also click the <a class="reference internal" href="_images/open-nii.png"><img alt="open-nii" src="_images/open-nii.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/open-nrrd.png"><img alt="open-nrrd" src="_images/open-nrrd.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/open-mnc.png"><img alt="open-mnc" src="_images/open-mnc.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/open-mgh.png"><img alt="open-mgh" src="_images/open-mgh.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/open-vol.png"><img alt="open-vol" src="_images/open-vol.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/open-vmr.png"><img alt="open-vmr" src="_images/open-vmr.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/open-vtk.png"><img alt="open-vtk" src="_images/open-vtk.png" style="width: 19.2px; height: 19.2px;" /></a> buttons in the toolbar.</p>
+<p>Sample volumes of various formats (BrainVoyager, FreeSurfer, NRRD) can be downloaded from the <a class="reference internal" href="#menu-section-download"><span class="std std-ref">Download manager</span></a> for testing.</p>
 </section>
 <section id="open-recent">
 <span id="menu-section-recent"></span><h2>Open recent<a class="headerlink" href="#open-recent" title="Link to this heading"></a></h2>
-<p>This menu displays a list of the last ten volumes (.xvol) opened in PySisyphe. This list is stored in the recent.xml file located in the PySisyphe user folder ($User/.PySisyphe).
+<p>This menu displays a list of the last ten volumes (.xvol) opened in PySisyphe. This list is stored in the recent.xml file located in the PySisyphe user folder (~/.PySisyphe).
 Left-click on a volume menu item to open it in the thumbnail bar.</p>
 <p>Left-click the last submenu, <strong>Clear</strong>, to clear the list.</p>
 </section>
 <section id="open-user-folder">
 <span id="menu-section-openuser"></span><h2>Open user folder<a class="headerlink" href="#open-user-folder" title="Link to this heading"></a></h2>
-<p>Open the PySisyphe user folder (~/.PySisyphe) in the File Manager (Windows) or Finder (MacOS).</p>
+<p>Opens the PySisyphe user folder (~/.PySisyphe) in File Explorer (Windows) or Finder (MacOS).</p>
 <p>This folder is used to store:</p>
 <ul class="simple">
 <li><p>PySisyphe settings files (functions.xml, settings.xml)</p></li>
@@ -231,108 +231,108 @@ Left-click on a volume menu item to open it in the thumbnail bar.</p>
 <li><p>PySisyphe log file (PySisyphe.log)</p></li>
 <li><p>“controls” subfolder, default folder for saving controls downloaded from <a class="reference internal" href="#menu-section-download"><span class="std std-ref">Download manager</span></a>.</p></li>
 <li><p>“database” subfolder, default folder of the PySisyphe patient database (<a class="reference internal" href="PySisyphe_database.html#page-database"><span class="std std-ref">Database manager</span></a>).</p></li>
-<li><p>“dicom” subfolder, default folder for saving dicom files downloaded from <a class="reference internal" href="#menu-section-dcmquery"><span class="std std-ref">Dicom query/retrieve from Dicom SCP Server</span></a>.</p></li>
+<li><p>“dicom” subfolder, default folder for saving DICOM files downloaded from <a class="reference internal" href="#menu-section-dcmquery"><span class="std std-ref">DICOM query/retrieve from Dicom SCP Server</span></a>.</p></li>
 <li><p>“models” subfolder, default folder for saving voxel-by-voxel statistical models (menu Mapping &gt; Model). Shortcuts to the models in this folder are available in the menu <strong>Mapping &gt; Model &gt; Models</strong>.</p></li>
 <li><p>“samples” subfolder, default folder for saving samples downloaded from <a class="reference internal" href="#menu-section-download"><span class="std std-ref">Download manager</span></a>.</p></li>
-<li><p>“segmentation” subfolder, default folder for saving registration based struct segmentation (menu Segmentation -&gt; Registration based segmentation). Shortcuts to the structs in this folder are available in the menu <strong>Segmentation &gt; Structs &gt; User</strong>.</p></li>
-<li><p>“workflow” subfolder, default folder for saving workflow processings (menu <strong>Functions &gt; Workflow processing</strong>). Shortcuts to the workflows in this folder are available in the menu <strong>Functions &gt; Workflow</strong>.</p></li>
+<li><p>“segmentation” subfolder, default folder for saving registration-based structure segmentation (menu Segmentation &gt; Registration based segmentation). Shortcuts to the structures in this folder are available in the menu <strong>Segmentation &gt; Structs &gt; User</strong>.</p></li>
+<li><p>“workflow” subfolder, default folder for saving workflows (menu <strong>Functions &gt; Workflow processing</strong>). Shortcuts to the workflows in this folder are available in the menu <strong>Functions &gt; Workflow</strong>.</p></li>
 </ul>
 </section>
 <section id="open-template-folder">
 <span id="menu-section-opentemplate2"></span><h2>Open template folder<a class="headerlink" href="#open-template-folder" title="Link to this heading"></a></h2>
-<p>Open the PySisyphe template folder in the File Manager (Windows) or Finder (MacOS).</p>
+<p>Opens the PySisyphe template folder in the File Explorer (Windows) or Finder (MacOS).</p>
 </section>
 <section id="save">
 <span id="menu-section-save"></span><h2>Save<a class="headerlink" href="#save" title="Link to this heading"></a></h2>
-<p>Save the reference volume (thumbnail with blue border) in the thumbnail bar. No effect if no reference volume is available in the thumbnail bar.</p>
-<p>You can also click <a class="reference internal" href="_images/save.png"><img alt="save" src="_images/save.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
+<p>Saves the reference volume (thumbnail with blue border) in the thumbnail bar. No effect if no reference volume is available in the thumbnail bar.</p>
+<p>You can also click the <a class="reference internal" href="_images/save.png"><img alt="save" src="_images/save.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
 </section>
 <section id="save-all">
 <span id="menu-section-saveall"></span><h2>Save all<a class="headerlink" href="#save-all" title="Link to this heading"></a></h2>
-<p>Save all the volumes opened in the thumbnail bar.</p>
-<p>You can also click <a class="reference internal" href="_images/saveall.png"><img alt="saveall" src="_images/saveall.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
+<p>Saves all the volumes opened in the thumbnail bar.</p>
+<p>You can also click the <a class="reference internal" href="_images/saveall.png"><img alt="saveall" src="_images/saveall.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
 </section>
 <section id="save-as">
 <span id="menu-section-saveas"></span><h2>Save as<a class="headerlink" href="#save-as" title="Link to this heading"></a></h2>
-<p>Save the reference volume (thumbnail with blue border) in the thumbnail bar. Displays a file dialog box to edit a new file name and save the reference volume.</p>
+<p>Saves the reference volume (thumbnail with blue border) in the thumbnail bar. Displays a file dialog box to edit a new file name and save the reference volume.</p>
 </section>
 <section id="save-to-format">
 <span id="menu-section-saveformat"></span><h2>Save to format<a class="headerlink" href="#save-to-format" title="Link to this heading"></a></h2>
-<p>Select a submenu to save the reference volume (thumbnail with blue border) in the thumbnail bar with one of the following image formats: Nifti (.nii), Numpy (.npy), Nrrd (.nrrd), Minc (.mnc), vtk (.vti). Each submenu displays a file dialog to save the reference volume.</p>
-<p>You can also click <a class="reference internal" href="_images/save-nii.png"><img alt="save-nii" src="_images/save-nii.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/save-npy.png"><img alt="save-npy" src="_images/save-npy.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/save-nrrd.png"><img alt="save-nrrd" src="_images/save-nrrd.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/save-mnc.png"><img alt="save-mnc" src="_images/save-mnc.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/save-vtk.png"><img alt="save-vtk" src="_images/save-vtk.png" style="width: 19.2px; height: 19.2px;" /></a> buttons in the toolbar.</p>
+<p>Select a submenu to save the reference volume (thumbnail with blue border) in the thumbnail bar with one of the following image formats: NIfTI (.nii), NumPy (.npy), NRRD (.nrrd), MINC (.mnc), VTK (.vti). Each submenu displays a file dialog to save the reference volume.</p>
+<p>You can also click the <a class="reference internal" href="_images/save-nii.png"><img alt="save-nii" src="_images/save-nii.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/save-npy.png"><img alt="save-npy" src="_images/save-npy.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/save-nrrd.png"><img alt="save-nrrd" src="_images/save-nrrd.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/save-mnc.png"><img alt="save-mnc" src="_images/save-mnc.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/save-vtk.png"><img alt="save-vtk" src="_images/save-vtk.png" style="width: 19.2px; height: 19.2px;" /></a> buttons in the toolbar.</p>
 </section>
 <section id="close">
 <span id="menu-section-close"></span><h2>Close<a class="headerlink" href="#close" title="Link to this heading"></a></h2>
-<p>Close the reference volume (thumbnail with blue border) and remove it from the thumbnail bar. Viewing widgets in the central area are closed. No effect if no reference volume is available in the thumbnail bar.</p>
-<p>You can also click <a class="reference internal" href="_images/close.png"><img alt="close" src="_images/close.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
+<p>Closes the reference volume (thumbnail with blue border) and removes it from the thumbnail bar. Viewing widgets in the central area are closed. No effect if no reference volume is available in the thumbnail bar.</p>
+<p>You can also click the <a class="reference internal" href="_images/close.png"><img alt="close" src="_images/close.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
 </section>
 <section id="close-all">
 <span id="menu-section-closeall"></span><h2>Close all<a class="headerlink" href="#close-all" title="Link to this heading"></a></h2>
-<p>Close all the volumes opened in the thumbnail bar. Viewing widgets in the central area are closed.</p>
-<p>You can also click <a class="reference internal" href="_images/closeall.png"><img alt="closeall" src="_images/closeall.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
+<p>Closes all the volumes opened in the thumbnail bar. Viewing widgets in the central area are closed.</p>
+<p>You can also click the <a class="reference internal" href="_images/closeall.png"><img alt="closeall" src="_images/closeall.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
 </section>
 <section id="preferences">
 <span id="menu-section-preferences"></span><h2>Preferences<a class="headerlink" href="#preferences" title="Link to this heading"></a></h2>
-<p>This menu displays the <strong>Preferences</strong> dialog box. You can also click <a class="reference internal" href="_images/settings.png"><img alt="settings" src="_images/settings.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
-<p>This dialog box shows a tree structure of the settings sections on the left. Left-click on <strong>&gt;</strong> button before the section name to display the subsections. Left-click to select a subsection and display its attributes in the right-hand side of the dialog box.</p>
+<p>This menu displays the <strong>Preferences</strong> dialog box. You can also click the <a class="reference internal" href="_images/settings.png"><img alt="settings" src="_images/settings.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
+<p>This dialog box shows a tree structure of the settings sections on the left. Left-click on the <strong>&gt;</strong> button before the section name to display the subsections. Left-click to select a subsection and display its attributes on the right-hand side of the dialog box.</p>
 <p>The Settings sections are as follows:</p>
 <ul>
 <li><p><strong>General</strong></p>
 <blockquote>
 <div><ul class="simple">
 <li><p>GUI: general GUI parameters (<a class="reference internal" href="PySisyphe_toolbar.html#page-toolbar"><span class="std std-ref">Toolbar</span></a> size and visibility, <a class="reference internal" href="PySisyphe_thumbnailbar.html#page-thumbnailbar"><span class="std std-ref">Thumbnail bar</span></a> size, icon size, font name and size).</p></li>
-<li><p>Toolbar icons: <a class="reference internal" href="PySisyphe_toolbar.html#page-toolbar"><span class="std std-ref">Toolbar</span></a> icons visibility. Left-click on <a class="reference internal" href="_images/view.png"><img alt="view" src="_images/view.png" style="width: 32.0px; height: 32.0px;" /></a> icon to toggle visibility.</p></li>
+<li><p>Toolbar icons: <a class="reference internal" href="PySisyphe_toolbar.html#page-toolbar"><span class="std std-ref">Toolbar</span></a> icon visibility. Left-click on the <a class="reference internal" href="_images/view.png"><img alt="view" src="_images/view.png" style="width: 32.0px; height: 32.0px;" /></a> icon to toggle visibility.</p></li>
 <li><p>Viewport: display parameters of the central area view widgets (icon size, line width and opacity, various visibility options).</p></li>
 <li><p>Volume: parameter to save xvol/xroi volumes in a compressed format.</p></li>
 <li><p>ROI: ROI Tools tab of the dock (<a class="reference internal" href="PySisyphe_dockroitools.html#tools-section-brush-settings"><span class="std std-ref">Brush settings</span></a>).</p></li>
 <li><p>Mesh: Mesh tab of the dock (<a class="reference internal" href="PySisyphe_dockmesh.html#mesh-section-mesh-settings"><span class="std std-ref">Mesh settings</span></a>).</p></li>
 <li><p>Tools: Target/Trajectory tab of the dock (<a class="reference internal" href="PySisyphe_dockroitools.html#page-dockroitools"><span class="std std-ref">ROI Tools tab of the dock</span></a>).</p></li>
 <li><p>Bundles: Tracking tab of the dock (<a class="reference internal" href="PySisyphe_docktracking.html#page-docktracking"><span class="std std-ref">Tracking tab of the dock</span></a>).</p></li>
-<li><p>Templates: default template volume for various modalities/sequences (MR T1/T2/PD/FLAIR, FDG PET; HMPAO SPECT; tissue probability maps i.e. GM, SCGM, WM, CSF, Brainstem, cerebellum; Brain mask).</p></li>
-<li><p>LUT: Set the default LUT for each DICOM modality (CT, MR, NM, PT). These settings are used during the conversion of DICOM volumes (<a class="reference internal" href="#menu-section-dcmimport"><span class="std std-ref">Dicom import</span></a>).</p></li>
+<li><p>Templates: default template volume for various modalities/sequences (MR T1/T2/PD/FLAIR, FDG PET, HMPAO SPECT, tissue probability maps, i.e., GM, SCGM, WM, CSF, Brainstem, cerebellum, Brain mask).</p></li>
+<li><p>LUT: sets the default LUT for each DICOM modality (CT, MR, NM, PT). These settings are used during the conversion of DICOM volumes (<a class="reference internal" href="#menu-section-dcmimport"><span class="std std-ref">DICOM import</span></a>).</p></li>
 <li><p>Database: patient database folders.</p></li>
 <li><p>Gemini: Google Gemini AI settings (API key: get your API key from Google AI Studio <a class="reference external" href="https://aistudio.google.com/api-keys">https://aistudio.google.com/api-keys</a>, model name).</p></li>
-<li><p>Dicom host: Dicom SCP host parameters of the <a class="reference internal" href="#menu-section-dcmquery"><span class="std std-ref">Dicom query/retrieve from Dicom SCP Server</span></a></p></li>
+<li><p>DICOM host: DICOM SCP host parameters of the <a class="reference internal" href="#menu-section-dcmquery"><span class="std std-ref">DICOM query/retrieve from Dicom SCP Server</span></a></p></li>
 </ul>
 </div></blockquote>
 </li>
 <li><p><strong>Filters</strong></p>
 <blockquote>
-<div><p>Edit default parameters of some processings in the <strong>Functions</strong> menu (<a class="reference internal" href="PySisyphe_Functions.html#menu-section-neck"><span class="std std-ref">Remove neck slices</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-filter-mean"><span class="std std-ref">Mean filter</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-filter-median"><span class="std std-ref">Median filter</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-filter-gaussian"><span class="std std-ref">Gaussian filter</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-filter-gradient"><span class="std std-ref">Gradient magnitude filter</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-filter-laplacian"><span class="std std-ref">Laplacian filter</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-filter-anisodiff"><span class="std std-ref">Anisotropic diffusion filter</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-matching-hist"><span class="std std-ref">Histogram intensity matching</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-matching-reg"><span class="std std-ref">Regression intensity matching</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-norm"><span class="std std-ref">Intensity normalization</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-biasfield"><span class="std std-ref">Bias field correction</span></a>).</p>
+<div><p>Edit default parameters of some processes in the <strong>Functions</strong> menu (<a class="reference internal" href="PySisyphe_Functions.html#menu-section-neck"><span class="std std-ref">Remove neck slices</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-filter-mean"><span class="std std-ref">Mean filter</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-filter-median"><span class="std std-ref">Median filter</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-filter-gaussian"><span class="std std-ref">Gaussian filter</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-filter-gradient"><span class="std std-ref">Gradient magnitude filter</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-filter-laplacian"><span class="std std-ref">Laplacian filter</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-filter-anisodiff"><span class="std std-ref">Anisotropic diffusion filter</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-matching-hist"><span class="std std-ref">Histogram intensity matching</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-matching-reg"><span class="std std-ref">Regression intensity matching</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-norm"><span class="std std-ref">Intensity normalization</span></a>, <a class="reference internal" href="PySisyphe_Functions.html#menu-section-biasfield"><span class="std std-ref">Bias field correction</span></a>).</p>
 </div></blockquote>
 </li>
 <li><p><strong>Segmentation</strong></p>
 <blockquote>
-<div><p>Edit default parameters of some processings in the <strong>Segmentation</strong> menu (<a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-skull"><span class="std std-ref">Skull stripping</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-kmclustering"><span class="std std-ref">KMeans clustering</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-kmsegmentation"><span class="std std-ref">KMeans segmentation</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-atropos"><span class="std std-ref">Mixture model tissue segmentation</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-thickness"><span class="std std-ref">Cortical thickness</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-regsegmentation"><span class="std std-ref">Registration based segmentation</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-hipp"><span class="std std-ref">Deep-learning Hippocampus segmentation</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-temporal"><span class="std std-ref">Deep-learning Medial temporal segmentation</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-lesion"><span class="std std-ref">Deep-learning Hypo-intensity lesion segmentation</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-tissue"><span class="std std-ref">Deep-learning Tissue segmentation</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-tumor"><span class="std std-ref">Deep-learning Tumor clustering</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-wmh"><span class="std std-ref">Deep-learning White matter hyper-intensities segmentation</span></a>).</p>
+<div><p>Edit default parameters of some processes in the <strong>Segmentation</strong> menu (<a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-skull"><span class="std std-ref">Skull stripping</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-kmclustering"><span class="std std-ref">KMeans clustering</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-kmsegmentation"><span class="std std-ref">KMeans segmentation</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-atropos"><span class="std std-ref">Mixture model tissue segmentation</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-thickness"><span class="std std-ref">Cortical thickness</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-regsegmentation"><span class="std std-ref">Registration based segmentation</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-hipp"><span class="std std-ref">Deep-learning Hippocampus segmentation</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-temporal"><span class="std std-ref">Deep-learning Medial temporal segmentation</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-lesion"><span class="std std-ref">Deep-learning Hypo-intensity lesion segmentation</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-tissue"><span class="std std-ref">Deep-learning Tissue segmentation</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-tumor"><span class="std std-ref">Deep-learning Tumor clustering</span></a>, <a class="reference internal" href="PySisyphe_Segmentation.html#menu-section-wmh"><span class="std std-ref">Deep-learning White matter hyper-intensities segmentation</span></a>).</p>
 </div></blockquote>
 </li>
 <li><p><strong>Registration</strong></p>
 <blockquote>
-<div><p>Edit default parameters of some processings in the <strong>Registration</strong> menu (<a class="reference internal" href="PySisyphe_Registration.html#menu-section-rigid"><span class="std std-ref">Rigid registration</span></a>, <a class="reference internal" href="PySisyphe_Registration.html#menu-section-affine"><span class="std std-ref">Affine registration</span></a>, <a class="reference internal" href="PySisyphe_Registration.html#menu-section-field"><span class="std std-ref">Displacement field registration</span></a>; <a class="reference internal" href="PySisyphe_Registration.html#menu-section-icbm"><span class="std std-ref">ICBM spatial normalization</span></a> i.e. T1 normalization, T2 normalization, PD normalization, PET normalization, SPECT normalization, GM normalization, WM normalization, CSF normalization subsections; Eddy current correction; <a class="reference internal" href="PySisyphe_Registration.html#menu-section-align"><span class="std std-ref">Time series realignment</span></a> i.e. Realignment subsection; <a class="reference internal" href="PySisyphe_Registration.html#menu-section-eddy"><span class="std std-ref">Eddy current correction</span></a>; <a class="reference internal" href="PySisyphe_Registration.html#menu-section-resample"><span class="std std-ref">Resample</span></a>; <a class="reference internal" href="PySisyphe_Registration.html#menu-section-jacob"><span class="std std-ref">Displacement field jacobian determinant</span></a>).</p>
+<div><p>Edit default parameters of some processes in the <strong>Registration</strong> menu (<a class="reference internal" href="PySisyphe_Registration.html#menu-section-rigid"><span class="std std-ref">Rigid registration</span></a>, <a class="reference internal" href="PySisyphe_Registration.html#menu-section-affine"><span class="std std-ref">Affine registration</span></a>, <a class="reference internal" href="PySisyphe_Registration.html#menu-section-field"><span class="std std-ref">Displacement field registration</span></a>; <a class="reference internal" href="PySisyphe_Registration.html#menu-section-icbm"><span class="std std-ref">ICBM spatial normalization</span></a>, i.e., T1 normalization, T2 normalization, PD normalization, PET normalization, SPECT normalization, GM normalization, WM normalization, CSF normalization subsections; Eddy current correction; <a class="reference internal" href="PySisyphe_Registration.html#menu-section-align"><span class="std std-ref">Time series realignment</span></a>, i.e., Realignment subsection; <a class="reference internal" href="PySisyphe_Registration.html#menu-section-eddy"><span class="std std-ref">Eddy current correction</span></a>; <a class="reference internal" href="PySisyphe_Registration.html#menu-section-resample"><span class="std std-ref">Resample</span></a>; <a class="reference internal" href="PySisyphe_Registration.html#menu-section-jacob"><span class="std std-ref">Displacement field Jacobian determinant</span></a>).</p>
 </div></blockquote>
 </li>
 <li><p><strong>Mapping</strong></p>
 <blockquote>
-<div><p>Edit default parameters of some processings in the <strong>Mapping</strong> menu (<a class="reference internal" href="PySisyphe_Mapping.html#menu-section-conjunction"><span class="std std-ref">Conjunction</span></a>, <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-seriespreproc"><span class="std std-ref">Time series preprocessing</span></a> i.e. Clean time series section, <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-seriesica"><span class="std std-ref">Single subject time series ICA</span></a>, <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-seriesseed"><span class="std std-ref">Seed-to-voxel time series correlation</span></a>, <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-seriescorr"><span class="std std-ref">Time series correlation matrix</span></a>, <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-dsc"><span class="std std-ref">Dynamic susceptibility contrast</span></a>).</p>
+<div><p>Edit default parameters of some processes in the <strong>Mapping</strong> menu (<a class="reference internal" href="PySisyphe_Mapping.html#menu-section-conjunction"><span class="std std-ref">Conjunction</span></a>, <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-seriespreproc"><span class="std std-ref">Time series preprocessing</span></a>, i.e., Clean time series section, <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-seriesica"><span class="std std-ref">Single-subject time series ICA</span></a>, <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-seriesseed"><span class="std std-ref">Seed-to-voxel time series correlation</span></a>, <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-seriescorr"><span class="std std-ref">Time series correlation matrix</span></a>, <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-dsc"><span class="std std-ref">Dynamic susceptibility contrast</span></a>).</p>
 </div></blockquote>
 </li>
 <li><dl class="simple">
-<dt><strong>Diffusion</strong></dt><dd><p>Edit default parameters of some processings in the <strong>Diffusion</strong> menu (<a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-preprocessing"><span class="std std-ref">Preprocessing</span></a> i.e. PCA denoise, NLMeans denoise, Self supervised denoise subsections; <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-diffmodel"><span class="std std-ref">Diffusion model</span></a> i.e. DTI model, DKI model, SHCSA model, SHCSD model subsections; <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-tractogram"><span class="std std-ref">tractogram generation</span></a> i.e. Tracking subsection; <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-roisel"><span class="std std-ref">ROI based streamline selection</span></a> i.e. Bundle ROI selection subsection; <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-filtersel"><span class="std std-ref">Filter based streamline selection</span></a> i.e. Bundle filtering and Bundle clustering subsections; <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-templatesel"><span class="std std-ref">Template based streamline selection</span></a> i.e. Bundle atlas selection subsection), or the <strong>Tracking</strong> dock tab (<a class="reference internal" href="PySisyphe_docktracking.html#page-docktracking"><span class="std std-ref">Tracking tab of the dock</span></a>, Bundle to ROI subsection).</p>
+<dt><strong>Diffusion</strong></dt><dd><p>Edit default parameters of some processings in the <strong>Diffusion</strong> menu (<a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-preprocessing"><span class="std std-ref">Preprocessing</span></a>, i.e., PCA denoise, NLMeans denoise, Self supervised denoise subsections; <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-diffmodel"><span class="std std-ref">Diffusion model</span></a>, i.e., DTI model, DKI model, FWDTI model, IVIM model, RUMBA model, SHCSA model, SHCSD model, DSI model, DSID model subsections; <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-tractogram"><span class="std std-ref">Tractogram generation</span></a>, i.e., Tracking subsection; <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-roisel"><span class="std std-ref">ROI based streamline selection</span></a>, i.e., Bundle ROI selection subsection; <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-filtersel"><span class="std std-ref">Filter based streamline selection</span></a>, i.e., Bundle filtering and Bundle clustering subsections; <a class="reference internal" href="PySisyphe_Diffusion.html#menu-section-templatesel"><span class="std std-ref">Template based streamline selection</span></a>, i.e., Bundle atlas selection subsection), or the <strong>Tracking</strong> dock tab (<a class="reference internal" href="PySisyphe_docktracking.html#page-docktracking"><span class="std std-ref">Tracking tab of the dock</span></a>, Bundle to ROI subsection).</p>
 </dd>
 </dl>
 </li>
 </ul>
-<p>Left-click <strong>Default</strong> button to reset settings to their default values.</p>
-<p>Left-click <strong>Apply</strong> button to apply settings, in particular to see the result of changing the general GUI, Toolbar icons and viewport settings.</p>
-<p>Left-click <strong>Cancel</strong> button to close dialog without saving.</p>
-<p>Left-click <strong>OK</strong> button to save settings and close dialog.</p>
+<p>Left-click the <strong>Default</strong> button to reset settings to their default values.</p>
+<p>Left-click the <strong>Apply</strong> button to apply settings, in particular to see the result of changing the general GUI, Toolbar icons, and viewport settings.</p>
+<p>Left-click the <strong>Cancel</strong> button to close the dialog box without saving.</p>
+<p>Left-click the <strong>OK</strong> button to save settings and close the dialog box.</p>
 </section>
 <section id="download-manager">
 <span id="menu-section-download"></span><h2>Download manager<a class="headerlink" href="#download-manager" title="Link to this heading"></a></h2>
-<p>This menu displays the <strong>Download manager</strong> dialog box to download various contents from the PySisyphe cloud server. The content titles are displayed in a list on the left side of the dialog box. Left-click to select a content title and display items available for download in the right-hand side of the dialog box. Each item has a checkbox. Check all the items you want to download. Content that has already been downloaded is disabled.</p>
-<p>Left-click <strong>Uncheck all</strong> button to uncheck all items.</p>
-<p>Left-click <strong>Download</strong> button to download all checked items. No effect if nothing is checked.</p>
-<p>Left-click <strong>Close</strong> button to exit dialog box.</p>
+<p>This menu displays the <strong>Download manager</strong> dialog box to download various contents from the PySisyphe cloud server. The content titles are displayed in a list on the left side of the dialog box. Left-click to select a content title and display items available for download on the right-hand side of the dialog box. Each item has a checkbox. Check all the items you want to download. Content that has already been downloaded is disabled.</p>
+<p>Left-click the <strong>Uncheck all</strong> button to uncheck all items.</p>
+<p>Left-click the <strong>Download</strong> button to download all checked items. No effect if nothing is checked.</p>
+<p>Left-click the <strong>Close</strong> button to exit the dialog box.</p>
 <p>Contents:</p>
 <ul>
 <li><p><strong>Templates</strong>, various template volumes</p>
@@ -374,7 +374,7 @@ Left-click on a volume menu item to open it in the thumbnail bar.</p>
 </li>
 <li><p><strong>Controls</strong></p>
 <blockquote>
-<div><p>Control populations for MR (IXI <a class="reference external" href="https://brain-development.org/">https://brain-development.org/</a>, 581 subjects), FDG PET (118 subjects), and HMPAO SPECT (33 subjects). These files are saved in the “controls” sub-folder of the PySisyphe user folder (~/.PySisyphe).</p>
+<div><p>Control populations for MR (IXI <a class="reference external" href="https://brain-development.org/">https://brain-development.org/</a>, 581 subjects), FDG PET (118 subjects), and HMPAO SPECT (33 subjects). These files are saved in the “controls” subfolder of the PySisyphe user folder (~/.PySisyphe).</p>
 </div></blockquote>
 </li>
 <li><p><strong>Plugins</strong></p>
@@ -387,24 +387,24 @@ Left-click on a volume menu item to open it in the thumbnail bar.</p>
 <div><p>Various volumes for testing PySisyphe. These files are saved in the “samples” subfolder of the PySisyphe user folder (~/.PySisyphe).</p>
 <ul class="simple">
 <li><p><strong>B0MAP</strong> to test B0 map processing</p></li>
-<li><p><strong>BRAINVOYAGER</strong> to test Brainvoyager volume conversion</p></li>
+<li><p><strong>BRAINVOYAGER</strong> to test BrainVoyager volume conversion</p></li>
 <li><p><strong>COREGISTRATION</strong> to test MR-PET coregistration</p></li>
 <li><p><strong>DTI</strong> to test diffusion/tracking processing</p></li>
-<li><p><strong>FCD</strong> to deep learning focal cortical dysplasia detection</p></li>
-<li><p><strong>FREESURFER</strong> to test Freesurfer volume conversion</p></li>
+<li><p><strong>FCD</strong> to test deep learning focal cortical dysplasia detection</p></li>
+<li><p><strong>FREESURFER</strong> to test FreeSurfer volume conversion</p></li>
 <li><p><strong>CT1BB</strong> to test deep learning metastasis segmentation</p></li>
 <li><p><strong>NRRD</strong> to test NRRD volume conversion</p></li>
-<li><p><strong>PERFUSION</strong> to dynamic suceptibility contrast MR perfusion processing</p></li>
+<li><p><strong>PERFUSION</strong> to test dynamic suceptibility contrast MR perfusion processing</p></li>
 <li><p><strong>QSM</strong> to test QSM map processing</p></li>
 <li><p><strong>SEEG</strong> to test SEEG plugins (electrode/contact detection, trajectory accuracy)</p></li>
 <li><p><strong>STEREO</strong> to test Leksell stereotactic frame detection</p></li>
-<li><p><strong>SWI</strong> to test deep learning microbleeds segmentation</p></li>
+<li><p><strong>SWI</strong> to test deep learning microbleed segmentation</p></li>
 <li><p><strong>T1MAP</strong> to test T1 map processing</p></li>
 <li><p><strong>T2MAP</strong> to test T2 map processing</p></li>
 <li><p><strong>UNET_HIPPOCAMPUS</strong> to test deep learning hippocampus segmentation</p></li>
 <li><p><strong>UNET_T1_LESION</strong> to test deep learning porencephalic T1 lesion segmentation</p></li>
 <li><p><strong>UNET_TUMOR</strong> to test deep learning glial tumor segmentation</p></li>
-<li><p><strong>UNET_WMH</strong> to test deep learning white matter hypersignal segmentatrion</p></li>
+<li><p><strong>UNET_WMH</strong> to test deep learning white matter hyperintensity segmentatrion</p></li>
 </ul>
 </div></blockquote>
 </li>
@@ -412,71 +412,71 @@ Left-click on a volume menu item to open it in the thumbnail bar.</p>
 </section>
 <section id="check-for-update">
 <span id="menu-section-update"></span><h2>Check for update<a class="headerlink" href="#check-for-update" title="Link to this heading"></a></h2>
-<p>Check if a new version of PySisyphe is available on the PySisyphe cloud server. If a more recent version is available, you will be prompted to install an update.</p>
+<p>Checks if a new version of PySisyphe is available on the PySisyphe cloud server. If a more recent version is available, you will be prompted to install an update.</p>
 </section>
 <section id="edit-attributes">
 <span id="menu-section-attributes"></span><h2>Edit attributes<a class="headerlink" href="#edit-attributes" title="Link to this heading"></a></h2>
 <p>This menu displays a dialog box to edit attributes of the reference volume (thumbnail with blue border) in the thumbnail bar.</p>
-<p>Volumes attributes are as follows:</p>
+<p>Volume attributes are as follows:</p>
 <ul class="simple">
 <li><p>identity (<em>lastname</em>, <em>firstname</em>, <em>birth date</em>),</p></li>
 <li><p>acquisition (<em>modality</em>, <em>sequence</em>, <em>scalar values unit</em>, <em>frame</em>, <em>date of scan</em>),</p></li>
 <li><p>image (<em>array ID</em>, <em>transform/space ID</em>, <em>size</em>, <em>spacing</em>, <em>origin</em>, <em>datatype</em>, <em>slope</em>, <em>intercept</em>, <em>direction vectors</em>, <em>memory size</em>).</p></li>
 </ul>
-<p>Left-click <strong>Reset</strong> button to restore original attributes.</p>
-<p>Left-click <strong>Cancel</strong> button to close dialog box without applying attribute changes.</p>
-<p>Left-click <strong>OK</strong> button to close dialog box with attribute changes.</p>
-<p>You can also click <a class="reference internal" href="_images/list.png"><img alt="list" src="_images/list.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
+<p>Left-click the <strong>Reset</strong> button to restore original attributes.</p>
+<p>Left-click the <strong>Cancel</strong> button to close the dialog box without applying attribute changes.</p>
+<p>Left-click <strong>OK</strong> button to close the dialog box with attribute changes.</p>
+<p>You can also click the <a class="reference internal" href="_images/list.png"><img alt="list" src="_images/list.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
 </section>
 <section id="menu-section-id">
 <span id="id-replacement"></span><h2>ID replacement<a class="headerlink" href="#menu-section-id" title="Link to this heading"></a></h2>
-<p>This menu displays the <strong>ID replacement</strong> dialog box to copy a reference volume ID (Transform/space ID) to a list of volume(s), ROI(s), meshs(es) or streamlines. Volume(s) and ROI(s) must have the same matrix size, spacing and field of view as the reference volume.</p>
+<p>This menu displays the <strong>ID replacement</strong> dialog box to copy a reference volume ID (Transform/space ID) to a list of volume(s), ROI(s), meshs(es), or streamlines. Volume(s) and ROI(s) must have the same matrix size, spacing, and field of view as the reference volume.</p>
 <p>Open a reference volume in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget located at the top of the dialog box.</p>
-<p>Open the volume(s)/ROI(s)/meshs(es)/streamlines whose ID needs to be updated in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget below the previous one.</p>
-<p>Left-click <strong>Execute</strong> button to copy reference volume ID to volume(s) added in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget.</p>
-<p>Left-click <strong>Close</strong> button to exit dialog box.</p>
-<p>You can also click <a class="reference internal" href="_images/id.png"><img alt="id" src="_images/id.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
+<p>Open the volume(s)/ROI(s)/mesh(es)/streamlines whose ID needs to be updated in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget below the previous one.</p>
+<p>Left-click the <strong>Execute</strong> button to copy the reference volume ID to the volume(s) added in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget.</p>
+<p>Left-click the <strong>Close</strong> button to exit the dialog box.</p>
+<p>You can also click the <a class="reference internal" href="_images/id.png"><img alt="id" src="_images/id.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
 </section>
 <section id="anonymize">
 <span id="menu-section-anonymize"></span><h2>Anonymize<a class="headerlink" href="#anonymize" title="Link to this heading"></a></h2>
-<p>This menu displays the <strong>Anomymize volume(s)</strong> dialog box.</p>
-<p>Open the volume(s) to anonymize (i.e. erase identity attributes) in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget of the dialog box.</p>
-<p>Left-click <strong>Cancel</strong> button to close dialog box without performing any processing.</p>
-<p>Left-click <strong>OK</strong> button to anonymize volume(s) added in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget.</p>
-<p>You can also click <a class="reference internal" href="_images/anonymize.png"><img alt="anonymize" src="_images/anonymize.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
+<p>This menu displays the <strong>Anonymize volume(s)</strong> dialog box.</p>
+<p>Open the volume(s) to anonymize (i.e., erase identity attributes) in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget of the dialog box.</p>
+<p>Left-click the <strong>Cancel</strong> button to close the dialog box without performing any processing.</p>
+<p>Left-click the <strong>OK</strong> button to anonymize the volume(s) added in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget.</p>
+<p>You can also click the <a class="reference internal" href="_images/anonymize.png"><img alt="anonymize" src="_images/anonymize.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
 </section>
 <section id="conversion-to-rgb">
 <span id="menu-section-torgb"></span><h2>Conversion to RGB<a class="headerlink" href="#conversion-to-rgb" title="Link to this heading"></a></h2>
 <p>This menu displays the <strong>Conversion to RGB</strong> dialog box. It converts single-component scalar volumes to three-component RGB volumes using the current LUT and windowing.</p>
 <p>Open the volume(s) to convert in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget of the dialog box.</p>
-<p>Left-click <strong>Cancel</strong> button to close dialog box without performing any conversion</p>
-<p>Left-click <strong>OK</strong> button to convert volume(s) added in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget. Converted volumes are saved with the original filenames, which are prefixed with “rgb”.</p>
+<p>Left-click the <strong>Cancel</strong> button to close the dialog box without performing any conversion.</p>
+<p>Left-click the <strong>OK</strong> button to convert the volume(s) added in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget. Converted volumes are saved with the original filenames, which are prefixed with “rgb”.</p>
 </section>
 <section id="conversion-to-lightness-luminance">
 <span id="menu-section-fromrgb"></span><h2>Conversion to Lightness/Luminance<a class="headerlink" href="#conversion-to-lightness-luminance" title="Link to this heading"></a></h2>
 <p>This menu displays the <strong>Conversion to Lightness/Luminance</strong> dialog box. It converts three-component RGB volumes to single-component scalar volumes.
-The Lightness conversion uses the following formula: (max(R,G,B) + min(R,G,B)) / 2.0
+The Lightness conversion uses the following formula: (max(R,G,B) + min(R,G,B)) / 2.0.
 The Luminance conversion is the weighted sum of the RGB components (ITU-R BT.709 / sRGB standard): 0.2125 * R + 0.7154 * G + 0.0721 * B.</p>
 <p>Open the volume(s) to convert in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget of the dialog box.</p>
-<p>Left-click <strong>Cancel</strong> button to close dialog box without performing any conversion</p>
-<p>Left-click <strong>OK</strong> button to convert volume(s) added in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget. Converted volumes are saved with the original filenames, which are prefixed with “lightness” or “luminance”.</p>
+<p>Left-click the <strong>Cancel</strong> button to close the dialog box without performing any conversion</p>
+<p>Left-click the <strong>OK</strong> button to convert the volume(s) added in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget. Converted volumes are saved with the original filenames, which are prefixed with “lightness” or “luminance”.</p>
 </section>
 <section id="edit-volume-labels">
 <span id="menu-section-editlabels"></span><h2>Edit volume labels<a class="headerlink" href="#edit-volume-labels" title="Link to this heading"></a></h2>
-<p>This menu is assigned to a label volume (LB modality). In this volume, each scalar value in the image array is associated with a label. These labels are written to a xml file with the same name as the volume and .xlabels extension.</p>
-<p>Displays a file selection dialog to get the label volume to edit. This volume is then displayed in the <strong>Edit label</strong> dialog box. The left part shows the label volume in a slice view widget. The right part shows a table with two columns, the first for label indexes and the second for label names. Label names can be edited. Left-click on a row to select a label. The view widget displays this label in red. Double-click on a label index in the first column to move the display to its position in the view widget.</p>
-<p>Left-click <strong>Import/ Export</strong> button shows a popup menu. The first three elements define the <em>separator character</em> used to split items in the imported/exported text file, the <em>position of the label index item</em> in a line of the imported text file, and finally the <em>position of the label name item</em> in a line of the imported text file. The last two menus are used to either load or save labels to a text file.</p>
-<p>Left-click <strong>Clear labels</strong> button to clear the table of labels.</p>
-<p>Left-click <strong>Cancel</strong> button to cancel the edit and close dialog box.</p>
-<p>Left-click <strong>OK</strong> button to apply the edit and close dialog box.</p>
-<p>You can also click <a class="reference internal" href="_images/labels.png"><img alt="labels" src="_images/labels.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
+<p>This menu is assigned to a label volume (LB modality). In this volume, each scalar value in the image array is associated with a label. These labels are written to an XML file with the same name as the volume and the .xlabels extension.</p>
+<p>Displays a file selection dialog to get the label volume to edit. This volume is then displayed in the <strong>Edit label</strong> dialog box. The left part shows the label volume in a slice view widget. The right part shows a table with two columns: the first for label indexes and the second for label names. Label names can be edited. Left-click on a row to select a label. The view widget displays this label in red. Double-click on a label index in the first column to move the display to its position in the view widget.</p>
+<p>Left-click the <strong>Import/ Export</strong> button to show a context menu. The first three elements define the <em>separator character</em> used to split items in the imported/exported text file, the <em>position of the label index item</em> in a line of the imported text file, and finally the <em>position of the label name item</em> in a line of the imported text file. The last two menus are used to either load or save labels to a text file.</p>
+<p>Left-click the <strong>Clear labels</strong> button to clear the table of labels.</p>
+<p>Left-click the <strong>Cancel</strong> button to cancel the edit and close the dialog box.</p>
+<p>Left-click the <strong>OK</strong> button to apply the edit and close the dialog box.</p>
+<p>You can also click the <a class="reference internal" href="_images/labels.png"><img alt="labels" src="_images/labels.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
 </section>
 <section id="rois-to-label-volume">
 <span id="menu-section-roitolabels"></span><h2>ROIs to label volume<a class="headerlink" href="#rois-to-label-volume" title="Link to this heading"></a></h2>
-<p>This menu displays the <strong>ROIs to label volume</strong> dialog box to create a label volume (modality LB) from one or more ROI(s). In label volume, each scalar value in the image array is associated with a label. These labels are written to an XML file with the same name as the volume and .xlabels extension.</p>
+<p>This menu displays the <strong>ROIs to label volume</strong> dialog box to create a label volume (modality LB) from one or more ROI(s). In a label volume, each scalar value in the image array is associated with a label. These labels are written to an XML file with the same name as the volume and the .xlabels extension.</p>
 <p>Add PySisyphe ROI(s) in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget.</p>
-<p>Left-click <strong>OK</strong> button to create the label volume. The label indexes are incremented according to the ROI(s) order in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget.</p>
-<p>Left-click <strong>Cancel</strong> button to close dialog box without processing.</p>
+<p>Left-click the <strong>OK</strong> button to create the label volume. The label indexes are incremented according to the ROI(s) order in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget.</p>
+<p>Left-click the <strong>Cancel</strong> button to close the dialog box without processing.</p>
 </section>
 <section id="volumes-to-label-volume">
 <span id="menu-section-volumetolabels"></span><h2>Volumes to label volume<a class="headerlink" href="#volumes-to-label-volume" title="Link to this heading"></a></h2>
@@ -487,143 +487,143 @@ The Luminance conversion is the weighted sum of the RGB components (ITU-R BT.709
 </section>
 <section id="label-volume-to-rois">
 <span id="menu-section-labelstoroi"></span><h2>Label volume to ROIs<a class="headerlink" href="#label-volume-to-rois" title="Link to this heading"></a></h2>
-<p>This menu displays the <strong>Label volume to ROIs</strong> dialog box to create ROI(s) from a label volume (modality LB). In label volume, each scalar value in the image array is associated with a label. These labels are written to an XML file with the same name as the volume and .xlabels extension.</p>
+<p>This menu displays the <strong>Label volume to ROIs</strong> dialog box to create ROI(s) from a label volume (modality LB). In a label volume, each scalar value in the image array is associated with a label. These labels are written to an XML file with the same name as the volume and the .xlabels extension.</p>
 <p>Add PySisyphe label volumes in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget.</p>
-<p>Left-click <strong>OK</strong> button to create ROI(s). A ROI is generated for each label and saved under its respective label name.</p>
-<p>Left-click <strong>Cancel</strong> button to close dialog box without processing.</p>
+<p>Left-click the <strong>OK</strong> button to create ROI(s). A ROI is generated for each label and saved under its respective label name.</p>
+<p>Left-click the <strong>Cancel</strong> button to close the dialog box without processing.</p>
 </section>
 <section id="label-volume-to-mask">
 <span id="menu-section-labelstomask"></span><h2>Label volume to mask<a class="headerlink" href="#label-volume-to-mask" title="Link to this heading"></a></h2>
 <p>This menu displays the <strong>Label volume to mask</strong> dialog box, which is used to create a PySisyphe binary mask (.xvol) from one or more labels of a label volume (modality LB).</p>
 <p>Add a PySisyphe label volume in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget. This populates the list below with label names in the label volume. Each label name is prefixed with a checkbox. Check the labels you want to add to the mask.</p>
-<p>Left-click <strong>OK</strong> button to create the mask volume. A file dialog box is shown to save the PySisyphe mask (.xvol). A PySisyphe ROI (.xroi) with the same file name is saved if the <strong>Save ROI</strong> option is checked.</p>
-<p>Left-click <strong>Cancel</strong> button to close dialog box without processing.</p>
+<p>Left-click the <strong>OK</strong> button to create the mask volume. A file dialog box is shown to save the PySisyphe mask (.xvol). A PySisyphe ROI (.xroi) with the same file name is saved if the <strong>Save ROI</strong> option is checked.</p>
+<p>Left-click the <strong>Cancel</strong> button to close the dialog box without processing.</p>
 </section>
 <section id="remap-label-volume">
 <span id="menu-section-labelsremap"></span><h2>Remap label volume<a class="headerlink" href="#remap-label-volume" title="Link to this heading"></a></h2>
 <p>This menu displays the <strong>Remap label volume</strong> dialog box, which is used to change the label indexes and names of a PySisyphe label volume (.xvol).</p>
 <p>Add a PySisyphe label volume in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget. The table below is populated with original label indexes in the first column, new label indexes in the second column, and label names in the last column. The new label indexes and names can be edited.</p>
-<p>Left-click <strong>OK</strong> button to remap the label volume. A file dialog box is shown to save the new PySisyphe label volume (.xvol).</p>
-<p>Left-click <strong>Cancel</strong> button to close dialog box without processing.</p>
+<p>Left-click the <strong>OK</strong> button to remap the label volume. A file dialog box is shown to save the new PySisyphe label volume (.xvol).</p>
+<p>Left-click the <strong>Cancel</strong> button to close the dialog box without processing.</p>
 </section>
 <section id="import">
 <span id="menu-section-import"></span><h2>Import<a class="headerlink" href="#import" title="Link to this heading"></a></h2>
-<p>Select a submenu to import an image in one of the following image formats: Nifti (.nii, .hdr, .img, .nia, .nii.gz, .img.gz), Nrrd (.nrrd, .nhdr), Minc (.mnc), Sisyphe (.vol), VTK (.vti, .vtk). This displays an <strong>Import</strong> dialog box that converts volumes to the PySisyphe format (.xvol).</p>
+<p>Select a submenu to import an image in one of the following image formats: NIfTI (.nii, .hdr, .img, .nia, .nii.gz, .img.gz), NRRD (.nrrd, .nhdr), MINC (.mnc), Sisyphe (.vol), VTK (.vti, .vtk). This displays an <strong>Import</strong> dialog box that converts volumes to the PySisyphe format (.xvol).</p>
 <p>Add volumes to convert in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget. You can set the backup directory for converted volumes in the <strong>Import directory</strong> <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget. If the backup directory is not defined (default), volumes will be saved in the same folder as the original files.</p>
 <p>Import parameters are as follows:</p>
 <ul>
-<li><p><strong>Save as</strong>, Converted files can be saved using one of four methods:</p>
+<li><p><strong>Save as</strong>: converted files can be saved using one of four methods:</p>
 <blockquote>
 <div><ul>
-<li><p><strong>Same filename</strong>, to save with the same name as the original file, but with the PySisyphe volume .xvol extension.</p></li>
-<li><p><strong>Search/replace</strong>, the strings in the <strong>Search</strong> field are replaced with those in the <strong>Replace</strong> field in the name of the original file (except for extension). Multiple strings can be entered in the <strong>Search</strong> and <strong>Replace</strong> fields. They must be split by the “|” character. To remove some character strings listed in the <strong>Search</strong> field, omit string at the same position in the <strong>Replace</strong> field. If you want to delete a string listed in the <strong>Search</strong> field, leave the corresponding location in the <strong>Replace</strong> field blank.</p>
+<li><p><strong>Same filename</strong>: saves with the same name as the original file, but with the PySisyphe volume .xvol extension.</p></li>
+<li><p><strong>Search/replace</strong>: the strings in the <strong>Search</strong> field are replaced with those in the <strong>Replace</strong> field in the name of the original file (except for extension). Multiple strings can be entered in the <strong>Search</strong> and <strong>Replace</strong> fields. They must be split by the “|” character. To remove some character strings listed in the <strong>Search</strong> field, omit the string at the same position in the <strong>Replace</strong> field. If you want to delete a string listed in the <strong>Search</strong> field, leave the corresponding location in the <strong>Replace</strong> field blank.</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>e.g.”file_GG_10-i01.nii”, Search=GG|10, Replace=HH|20 , is saved with “file_HH_20-i01.xvol”</p></li>
-<li><p>e.g.”file_GG_10-i01.nii”, Search=GG|_10 , Replace=HH , is saved with “file_HH-i01.xvol”</p></li>
-<li><p>e.g.”file_GG_10-i01.nii”, Search=_GG|10|-i01 , Replace=|20 , is saved with “file_20.xvol”</p></li>
+<li><p>e.g., “file_GG_10-i01.nii”, Search=GG|10, Replace=HH|20 , is saved as “file_HH_20-i01.xvol”</p></li>
+<li><p>e.g., “file_GG_10-i01.nii”, Search=GG|_10 , Replace=HH , is saved as “file_HH-i01.xvol”</p></li>
+<li><p>e.g., “file_GG_10-i01.nii”, Search=_GG|10|-i01 , Replace=|20 , is saved as “file_20.xvol”</p></li>
 </ul>
 </div></blockquote>
 </li>
-<li><p><strong>Prefix#number</strong>, to save the file using the name given in the <strong>Prefix</strong> field, followed by the “#” character, and finally the conversion sequence number from the list of provided files.</p></li>
-<li><p><strong>Prefix/extracted numbers/suffix</strong>, to save the file with the name entered in the <strong>Prefix</strong> field, followed by the list of numbers extracted from the original file name, separated by the character specified in the <strong>Number separator</strong> field, and finally the name provided in the <strong>Suffix</strong> field. In the <strong>Number order</strong> field, you can change the order of the extracted numbers, separating the new index order with the “|” character (the first index is 0). To remove some numbers from the extraction list, you must omit their indices in the <strong>Number order</strong> field. The order will be preserved if this field is left blank.</p>
+<li><p><strong>Prefix#number</strong>, saves the file using the name given in the <strong>Prefix</strong> field, followed by the “#” character, and finally the conversion sequence number from the list of provided files.</p></li>
+<li><p><strong>Prefix/extracted numbers/suffix</strong>: saves the file with the name entered in the <strong>Prefix</strong> field, followed by the list of numbers extracted from the original file name, separated by the character specified in the <strong>Number separator</strong> field, and finally the name provided in the <strong>Suffix</strong> field. In the <strong>Number order</strong> field, you can change the order of the extracted numbers, separating the new index order with the “|” character (the first index is 0). To remove some numbers from the extraction list, you must omit their indices in the <strong>Number order</strong> field. The order will be preserved if this field is left blank.</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>e.g.”file_10_200_3000-T1.nii”, four numbers are detected: 10, 200, and 3000 and 1. Their indices are 0, 1, 2, and 3 respectively.</p></li>
-<li><p>e.g.”file_10_200_3000-T1.nii”, Numer order=1|2|0|3, Number separator=_, Prefix=converted, Suffix is left blank, is saved with “converted_200_3000_10_1.xvol”</p></li>
-<li><p>e.g.”file_10_200_3000-T1.nii”, Numer order=0|2, Number separator=_, Prefix=converted, Suffix is left blank, is saved with “converted_10_3000.xvol”</p></li>
-<li><p>e.g.”file_10_200_3000-T1.nii”, Numer order is left blank, Number separator=_, Prefix=converted, Suffix is left blank, is saved with “converted_10_200_3000_1.xvol”</p></li>
+<li><p>e.g., “file_10_200_3000-T1.nii”, four numbers are detected: 10, 200, and 3000 and 1. Their indices are 0, 1, 2, and 3 respectively.</p></li>
+<li><p>e.g., “file_10_200_3000-T1.nii”, Numer order=1|2|0|3, Number separator=_, Prefix=converted, Suffix is left blank, is saved as “converted_200_3000_10_1.xvol”</p></li>
+<li><p>e.g., “file_10_200_3000-T1.nii”, Numer order=0|2, Number separator=_, Prefix=converted, Suffix is left blank, is saved as “converted_10_3000.xvol”</p></li>
+<li><p>e.g., “file_10_200_3000-T1.nii”, Numer order is left blank, Number separator=_, Prefix=converted, Suffix is left blank, is saved as “converted_10_200_3000_1.xvol”</p></li>
 </ul>
 </div></blockquote>
 </li>
 </ul>
 </div></blockquote>
 </li>
-<li><p><strong>Datatype</strong>, select the array value datatype (<em>int8</em>, <em>int16</em>, <em>int32</em>, <em>int64</em>, <em>unit8</em>, <em>uint16</em>, <em>uint32</em>, <em>uint64</em>, <em>float32</em>, <em>float64</em>) or keep the original.</p></li>
-<li><p><strong>Modality</strong>, select the modality (OT Other, CT Computed Tomography, MR Magnetic Resonance, NM Nuclear Medicine, PT Positon Tomography, TP Template).</p></li>
-<li><p><strong>Sequence</strong>, select the sequence.</p></li>
-<li><p><strong>Origin</strong>, set the origin attribute to default i.e. (0.0, 0.0, 0.0) or keep the original value.</p></li>
-<li><p><strong>Directions</strong>, set the directions attribute to default i.e. (0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0) or keep the original value.</p></li>
-<li><p><strong>LUT</strong>, select the LUT colormap.</p></li>
-<li><p><strong>Feature file</strong>, Select the feature file, which can be in CSV (.csv) or Excel (.xlsx) format. It is used to extract features regarding the date of study, date of birth, age, or gender. The following parameters are displayed if this field is not empty:</p>
+<li><p><strong>Datatype</strong>: selects the array value datatype (<em>int8</em>, <em>int16</em>, <em>int32</em>, <em>int64</em>, <em>unit8</em>, <em>uint16</em>, <em>uint32</em>, <em>uint64</em>, <em>float32</em>, <em>float64</em>) or keeps the original.</p></li>
+<li><p><strong>Modality</strong>: selects the modality (OT Other, CT Computed Tomography, MR Magnetic Resonance, NM Nuclear Medicine, PT Positon Tomography, TP Template).</p></li>
+<li><p><strong>Sequence</strong>: selects the sequence.</p></li>
+<li><p><strong>Origin</strong>: sets the origin attribute to default, i.e., (0.0, 0.0, 0.0), or keeps the original value.</p></li>
+<li><p><strong>Directions</strong>: sets the directions attribute to default, i.e., (0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0), or keeps the original value.</p></li>
+<li><p><strong>LUT</strong>: selects the LUT colormap.</p></li>
+<li><p><strong>Feature file</strong>: selects the feature file, which can be in CSV (.csv) or Excel (.xlsx) format. It is used to extract features regarding the date of study, date of birth, age, or gender. The following parameters are displayed if this field is not empty:</p>
 <blockquote>
 <div><ul>
 <li><p><strong>Study code position in filename</strong></p>
 <blockquote>
 <div><ul class="simple">
-<li><p>“No code”, the volume order in the selection box is used as the row number in the feature file.</p></li>
-<li><p>“Original filename”, the original file name is the code used to search the volume’s row in the feature file.</p></li>
+<li><p>“No code”: the volume order in the selection box is used as the row number in the feature file.</p></li>
+<li><p>“Original filename”: the original file name is the code used to search the volume’s row in the feature file.</p></li>
 <li><p>Position (starting at 0) of the code number extracted from the original file name used to search the volume’s row in the feature file.</p></li>
 </ul>
 </div></blockquote>
 </li>
-<li><p><strong>Study code column</strong>, column number of the code used to search the volume’s row in the feature file. Enter -1 to use the volume order in the selection box as the row number in the feature file.</p></li>
-<li><p><strong>Date of study column</strong>, column number (starting at 0) in the feature file where date of study is listed. Enter -1 if there is no date of scan.</p></li>
-<li><p><strong>Date of birth column</strong>, column number (starting at 0) in the feature file where date of birth is listed. Enter -1 if there is no date of birth.</p></li>
-<li><p><strong>Date format</strong>, format of the date used in the feature file (d for day, m for month, y for year).</p></li>
-<li><p><strong>Age column</strong>, column number (starting at 0) in the feature file where age is listed. Enter -1 if there is no age field.</p></li>
-<li><p><strong>Gender column</strong>, column number (starting at 0) in the feature file where gender is listed. Enter -1 if there is no gender field.</p></li>
-<li><p><strong>Male string</strong>, the string code used in the feature file for male gender.</p></li>
-<li><p><strong>Female string</strong>, the string code used in the feature file for female gender.</p></li>
+<li><p><strong>Study code column</strong>: column number of the code used to search the volume’s row in the feature file. Enter -1 to use the volume order in the selection box as the row number in the feature file.</p></li>
+<li><p><strong>Date of study column</strong>: column number (starting at 0) in the feature file where date of study is listed. Enter -1 if there is no study date.</p></li>
+<li><p><strong>Date of birth column</strong>: column number (starting at 0) in the feature file where date of birth is listed. Enter -1 if there is no date of birth.</p></li>
+<li><p><strong>Date format</strong>: format of the date used in the feature file (d for day, m for month, y for year).</p></li>
+<li><p><strong>Age column</strong>: column number (starting at 0) in the feature file where age is listed. Enter -1 if there is no age field.</p></li>
+<li><p><strong>Gender column</strong>: column number (starting at 0) in the feature file where gender is listed. Enter -1 if there is no gender field.</p></li>
+<li><p><strong>Male string</strong>: the string code used in the feature file for male gender.</p></li>
+<li><p><strong>Female string</strong>: the string code used in the feature file for female gender.</p></li>
 </ul>
 </div></blockquote>
 </li>
 </ul>
 <p>Left-click <strong>Import</strong> button to perform volume conversion. Images are saved in axial orientation by default.</p>
-<p>Left-click <strong>OK</strong> button to close dialog box.</p>
-<p>You can also click <a class="reference internal" href="_images/importnii.png"><img alt="importnii" src="_images/importnii.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/importnrrd.png"><img alt="importnrrd" src="_images/importnrrd.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/importmnc.png"><img alt="importmnc" src="_images/importmnc.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/importvol.png"><img alt="importvol" src="_images/importvol.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/importvtk.png"><img alt="importvtk" src="_images/importvtk.png" style="width: 19.2px; height: 19.2px;" /></a> buttons in the toolbar.</p>
+<p>Left-click the <strong>OK</strong> button to close dialog box.</p>
+<p>You can also click the <a class="reference internal" href="_images/importnii.png"><img alt="importnii" src="_images/importnii.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/importnrrd.png"><img alt="importnrrd" src="_images/importnrrd.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/importmnc.png"><img alt="importmnc" src="_images/importmnc.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/importvol.png"><img alt="importvol" src="_images/importvol.png" style="width: 19.2px; height: 19.2px;" /></a> <a class="reference internal" href="_images/importvtk.png"><img alt="importvtk" src="_images/importvtk.png" style="width: 19.2px; height: 19.2px;" /></a> buttons in the toolbar.</p>
 </section>
 <section id="export">
 <span id="menu-section-export"></span><h2>Export<a class="headerlink" href="#export" title="Link to this heading"></a></h2>
-<p>Select a submenu to export an image in one of the following image formats: Nifti (.nii), Nrrd (.nrrd, .nhdr), Minc (.mnc), Numpy (.npy), VTK (.vti). This displays an <strong>Export</strong> dialog box that converts PySisyphe (xvol) volumes to the export format.</p>
+<p>Select a submenu to export an image in one of the following image formats: NIfTI (.nii), NRRD (.nrrd, .nhdr), MINC (.mnc), NumPy (.npy), VTK (.vti). This displays an <strong>Export</strong> dialog box that converts PySisyphe (.xvol) volumes to the export format.</p>
 <p>Add volumes to convert in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget. You can set the backup directory for converted volumes in the <strong>Export directory</strong> <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget. If the backup directory is not defined (default), volumes will be saved in the same folder as the original files.</p>
-<p>Left-click <strong>Export</strong> button to perform volume conversion.</p>
-<p>Left-click <strong>OK</strong> button to close dialog box.</p>
+<p>Left-click the <strong>Export</strong> button to perform volume conversion.</p>
+<p>Left-click the <strong>OK</strong> button to close the dialog box.</p>
 </section>
 <section id="dicom-import">
-<span id="menu-section-dcmimport"></span><h2>Dicom import<a class="headerlink" href="#dicom-import" title="Link to this heading"></a></h2>
-<p>This menu displays the <strong>Dicom Import</strong> dialog box for converting Dicom files to the PySisyphe image format (.xvol).</p>
+<span id="menu-section-dcmimport"></span><h2>DICOM import<a class="headerlink" href="#dicom-import" title="Link to this heading"></a></h2>
+<p>This menu displays the <strong>DICOM Import</strong> dialog box for converting DICOM files to the PySisyphe image format (.xvol).</p>
 <p>Select filter extension with the combobox at the top. There is no filter by default (“.*”, All extensions are allowed), other filters include “dcm”, “dicom”, “ima”, “nema”.</p>
-<p>Left-click <strong>Directory</strong> button shows a popup menu to select the first directory (<strong>new menu</strong>), or add a directory (<strong>add</strong>) in which the Dicom files will be searched recursively. After directory selection, Dicom files found are added to the list box. Files are grouped and sorted by <em>Series UID</em> and possibly subseries (time series, perfusion series, diffusion series). Left-click <strong>&gt;</strong> icon to expand series/subseries and show its Dicom files. Each series/subseries/file is headed by a checkbox and checked by default. The check state of an item is copied to its children in the tree structure. Series/subseries/file can be selected with a left-click.</p>
-<p>Left-click <strong>Check all</strong> button to check all series/subseries/files displayed in the list box.</p>
-<p>Left-click <strong>Uncheck all</strong> button to uncheck all series/subseries/files displayed in the list box.</p>
-<p>Left-click <strong>Uncheck selected</strong> button to uncheck selected series/subseries/files displayed in the list box.</p>
-<p>Left-click <strong>Clear</strong> button to clear the list box.</p>
-<p>You can set the backup directory for converted volumes in the <strong>Import directory</strong> <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget. If the backup directory is not defined (default), volumes will be saved in the same folder as the original dicom files.</p>
-<p>Select the format of conversion in the <strong>Format</strong> combobox. The following formats are allowed: PySisiphe (.xvol, default), Minc (.mnc), Nifti (.nii), Nrrd (.nrrd), Numpy (.npy), VTK (.vti).</p>
-<p>Select <strong>Use acquisition number</strong> checkbox to use this dicom field as a suffix for the converted file name (unchecked by default).</p>
+<p>Left-click the <strong>Directory</strong> button shows a context menu to select the first directory (<strong>new menu</strong>), or add a directory (<strong>add</strong>) in which the DICOM files will be searched recursively. After directory selection, DICOM files found are added to the list box. Files are grouped and sorted by <em>Series UID</em> and possibly subseries (time series, perfusion series, diffusion series). Left-click the <strong>&gt;</strong> icon to expand series/subseries and show its DICOM files. Each series/subseries/file is headed by a checkbox and checked by default. The check state of an item is copied to its children in the tree structure. Series/subseries/file can be selected with a left-click.</p>
+<p>Left-click the <strong>Check all</strong> button to check all series/subseries/files displayed in the list box.</p>
+<p>Left-click the <strong>Uncheck all</strong> button to uncheck all series/subseries/files displayed in the list box.</p>
+<p>Left-click the <strong>Uncheck selected</strong> button to uncheck selected series/subseries/files displayed in the list box.</p>
+<p>Left-click the <strong>Clear</strong> button to clear the list box.</p>
+<p>You can set the backup directory for converted volumes in the <strong>Import directory</strong> <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget. If the backup directory is not defined (default), volumes will be saved in the same folder as the original DICOM files.</p>
+<p>Select the format of conversion in the <strong>Format</strong> combobox. The following formats are allowed: PySisiphe (.xvol, default), MINC (.mnc), NIfTI (.nii), NRRD (.nrrd), NumPy (.npy), VTK (.vti).</p>
+<p>Select the <strong>Use acquisition number</strong> checkbox to use this DICOM field as a suffix for the converted file name (unchecked by default).</p>
 <p>Select <strong>Keep DICOM origin</strong> checkbox to copy the DICOM field origin into the converted file (unchecked by default, i.e. origin sets to [0.0, 0.0, 0.0])</p>
-<p>Left-click <strong>Import</strong> button to convert the checked series/subseries/files. Each converted PySisyphe volume (.xvol) is associated with a PySisyphe XML dicom file (.xdcm), which stores DICOM fields as key/value XML nodes. Converted images are saved in axial orientation by default.</p>
-<p>Left-click <strong>Close</strong> button to exit dialog box.</p>
-<p>You can also click <a class="reference internal" href="_images/importdcm.png"><img alt="importdcm" src="_images/importdcm.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
+<p>Left-click the <strong>Import</strong> button to convert the checked series/subseries/files. Each converted PySisyphe volume (.xvol) is associated with a PySisyphe XML DICOM file (.xdcm), which stores DICOM fields as key/value XML nodes. Converted images are saved in axial orientation by default.</p>
+<p>Left-click the <strong>Close</strong> button to exit the dialog box.</p>
+<p>You can also click the <a class="reference internal" href="_images/importdcm.png"><img alt="importdcm" src="_images/importdcm.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
 </section>
 <section id="dicom-rt-import">
 <span id="menu-section-dcmrtimport"></span><h2>Dicom RT import<a class="headerlink" href="#dicom-rt-import" title="Link to this heading"></a></h2>
-<p>This menu displays the <strong>Dicom RT import</strong> dialog box, which is used to convert Dicom RT files to PySisyphe image (reference series and RTDose, .xvol) and ROI formats (RTStruct, .xroi).</p>
-<p>Select filter extension with the combobox at the top, there is no filter by default (“.*”, All extensions are allowed), other filters include “dcm”, “dicom”, “ima”, “nema”.</p>
-<p>Select the Dicom RT directory with the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget located at the top of the dialog box. Dicom files found are added to the list box. Files are grouped and sorted by <em>Frame of reference UID</em> with there are three possible subseries (reference Series UID, RTDose series, and RTStruct). Left-click <strong>&gt;</strong> icon to expand series/subseries and show its Dicom files. Each series/subseries/file is headed by a checkbox and checked by default. The check state of an item is copied to its children in the tree structure. Series/subseries/file can be selected with a left-click.</p>
-<p>Left-click <strong>Check all</strong> button to check all series/subseries/files displayed in the list box.</p>
-<p>Left-click <strong>Uncheck all</strong> button to uncheck all series/subseries/files displayed in the list box.</p>
-<p>Left-click <strong>Uncheck selected</strong> button to uncheck selected series/subseries/files displayed in the list box.</p>
-<p>Left-click <strong>Clear</strong> button to clear the list box.</p>
-<p>You can set the backup directory for converted volumes in the <strong>Import directory</strong> <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget. If the backup directory is not defined (default), the volumes and ROIs will be saved in the same folder as the original dicom files.</p>
-<p>Left-click <strong>Import</strong> button to convert the checked series/subseries/files.</p>
-<p>Left-click <strong>Close</strong> button to exit dialog box.</p>
+<p>This menu displays the <strong>DICOM RT import</strong> dialog box, which is used to convert DICOM RT files to PySisyphe image (reference series and RTDose, .xvol) and ROI formats (RTStruct, .xroi).</p>
+<p>Select the filter extension with the combobox at the top, there is no filter by default (“.*”, All extensions are allowed), and other filters include “dcm”, “dicom”, “ima”, “nema”.</p>
+<p>Select the DICOM RT directory with the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget located at the top of the dialog box. DICOM files found are added to the list box. Files are grouped and sorted by <em>Frame of reference UID</em> with there are three possible subseries (reference Series UID, RTDose series, and RTStruct). Left-click the <strong>&gt;</strong> icon to expand series/subseries and show its DICOM files. Each series/subseries/file is headed by a checkbox and checked by default. The check state of an item is copied to its children in the tree structure. Series/subseries/file can be selected with a left-click.</p>
+<p>Left-click the <strong>Check all</strong> button to check all series/subseries/files displayed in the list box.</p>
+<p>Left-click the <strong>Uncheck all</strong> button to uncheck all series/subseries/files displayed in the list box.</p>
+<p>Left-click the <strong>Uncheck selected</strong> button to uncheck selected series/subseries/files displayed in the list box.</p>
+<p>Left-click the <strong>Clear</strong> button to clear the list box.</p>
+<p>You can set the backup directory for converted volumes in the <strong>Import directory</strong> <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget. If the backup directory is not defined (default), the volumes and ROIs will be saved in the same folder as the original DICOM files.</p>
+<p>Left-click the <strong>Import</strong> button to convert the checked series/subseries/files.</p>
+<p>Left-click the <strong>Close</strong> button to exit the dialog box.</p>
 </section>
 <section id="dicom-export">
 <span id="menu-section-dcmexport"></span><h2>Dicom export<a class="headerlink" href="#dicom-export" title="Link to this heading"></a></h2>
-<p>This menu displays the <strong>Dicom Export</strong> dialog box, which is used to convert PySisyphe image to Dicom format.</p>
+<p>This menu displays the <strong>DICOM Export</strong> dialog box, which is used to convert PySisyphe images to DICOM format.</p>
 <p>Add PySisyphe volumes to convert in the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget.</p>
-<p>You can set the backup directory for converted volumes in the <strong>Export directory</strong> <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget. If the backup directory is not defined (default), the dicom files will be saved in the same folder as the original PySisyphe volumes.</p>
-<p>Left-click <strong>Export</strong> button to convert the volumes.</p>
-<p>Left-click <strong>Close</strong> button to exit dialog box.</p>
+<p>You can set the backup directory for converted volumes in the <strong>Export directory</strong> <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget. If the backup directory is not defined (default), the DICOM files will be saved in the same folder as the original PySisyphe volumes.</p>
+<p>Left-click the <strong>Export</strong> button to convert the volumes.</p>
+<p>Left-click the <strong>Close</strong> button to exit the dialog box.</p>
 </section>
 <section id="dicom-query-retrieve-from-dicom-scp-server">
-<span id="menu-section-dcmquery"></span><h2>Dicom query/retrieve from Dicom SCP Server<a class="headerlink" href="#dicom-query-retrieve-from-dicom-scp-server" title="Link to this heading"></a></h2>
-<p>This menu displays the <strong>Dicom Query Retreive</strong> dialog box, which is used to download dicom series from a PACS server (Dicom SCP host).</p>
-<p>Dicom study queries use the following items: <em>patient identity</em> (lastname, firstname, date of birth), <em>image modality</em> and <em>acquisition date</em>. You can edit these items at the top of the dialog box. Date items are used only if they are checked.</p>
-<p>Left-click <strong>Search</strong> to run a query with the current items. Series found were displayed in the first list box with the following dicom study fields: <em>accession number</em>, <em>lastname</em>, <em>firstname</em>, <em>date of birth</em>, <em>modality</em>, <em>study date</em> and <em>description</em>. Left-click on a study row to select it. The available series in this study will then be displayed in the second list box, below the first. This list will contain the following dicom series fields: <em>series number</em> and <em>description</em>. Each series is headed with a checkbox.</p>
-<p>You can choose the directory where downloaded DICOM files are saved with the <strong>Dicom folder</strong> <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget. These files are saved by default in the “dicom” sub-folder of the PySisyphe user folder (~/.PySisyphe).</p>
+<span id="menu-section-dcmquery"></span><h2>DICOM query/retrieve from Dicom SCP Server<a class="headerlink" href="#dicom-query-retrieve-from-dicom-scp-server" title="Link to this heading"></a></h2>
+<p>This menu displays the <strong>DICOM Query Retreive</strong> dialog box, which is used to download DICOM series from a PACS server (DICOM SCP host).</p>
+<p>DICOM study queries use the following items: <em>patient identity</em> (lastname, firstname, date of birth), <em>image modality</em>, and <em>acquisition date</em>. You can edit these items at the top of the dialog box. Date items are used only if they are checked.</p>
+<p>Left-click <strong>Search</strong> to run a query with the current items. Series found were displayed in the first list box with the following DICOM study fields: <em>accession number</em>, <em>lastname</em>, <em>firstname</em>, <em>date of birth</em>, <em>modality</em>, <em>study date</em> and <em>description</em>. Left-click on a study row to select it. The available series in this study will then be displayed in the second list box, below the first. This list will contain the following DICOM series fields: <em>series number</em> and <em>description</em>. Each series is headed with a checkbox.</p>
+<p>You can choose the directory where downloaded DICOM files are saved with the <strong>DICOM folder</strong> <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-single-file"><span class="std std-ref">Single file selection</span></a> widget. These files are saved by default in the “dicom” sub-folder of the PySisyphe user folder (~/.PySisyphe).</p>
 <p>Left-click on <strong>DICOM SCP Host Settings</strong> button to toggle visibility of the PACS server parameters.</p>
 <p>PACS server parameters are as follows:</p>
 <ul class="simple">
@@ -635,55 +635,55 @@ The Luminance conversion is the weighted sum of the RGB components (ITU-R BT.709
 </ul>
 <p>The DICOM host (PACS server) is a Service Class Provider (SCP) and must support the storage of SOP Class instances (Storage Service Class), verification of DICOM connectivity (Verification Service Class) and querying/retrieval of managed SOP instances (Query/Retrieve Service Class).</p>
 <p>This DICOM SCP server is identified by an AE Title (AET), URL (or IP address) and a port. The connection can be secured by a user login and password. <strong>These parameters must be obtained from your PACS administrator</strong>.</p>
-<p>Left-click <strong>Import</strong> button to download checked series from PACS server.</p>
-<p>Left-click <strong>Close</strong> button to exit dialog box.</p>
+<p>Left-click the <strong>Import</strong> button to download checked series from PACS server.</p>
+<p>Left-click the <strong>Close</strong> button to exit the dialog box.</p>
 </section>
 <section id="dicom-dataset">
-<span id="menu-section-dcmdataset"></span><h2>Dicom dataset<a class="headerlink" href="#dicom-dataset" title="Link to this heading"></a></h2>
-<p>This menu displays the <strong>Dicom Dataset</strong> dialog box, which is used to explore the fields of a dicom file in a tree structure.</p>
-<p>Add dicom file(s) to explore with the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget at the top of the dialog box. Left-click on a dicom file to select it in the list box, its dicom fields (i.e. dataset), are displayed as a table with the following dicom field items as columns: <em>tag</em>, <em>name</em>, <em>VR</em> (Value Representation i.e. value type), <em>VM</em> (Value Multiplicity, single scalar value if 1 or vector with VM values) and the proper <em>value</em>. Dicom fields are headed with a checkbox. Left-click (+/- CTRL key) to select one or more dicom field rows.</p>
-<p>The <strong>Search DataElement</strong> comboboxis filled with the names of all dicom fields from the current dicom file, which are sorted in alphabetical order. Select a field name to move the view on that field.</p>
+<span id="menu-section-dcmdataset"></span><h2>DICOM dataset<a class="headerlink" href="#dicom-dataset" title="Link to this heading"></a></h2>
+<p>This menu displays the <strong>DICOM Dataset</strong> dialog box, which is used to explore the fields of a DICOM file in a tree structure.</p>
+<p>Add dicom file(s) to explore with the <a class="reference internal" href="PySisyphe_widgets.html#widgets-section-multi-file"><span class="std std-ref">Multiple file selection</span></a> widget at the top of the dialog box. Left-click on a DICOM file to select it in the list box, its DICOM fields (i.e., dataset) are displayed as a table with the following DICOM field items as columns: <em>tag</em>, <em>name</em>, <em>VR</em> (Value Representation, i.e., value type), <em>VM</em> (Value Multiplicity, single scalar value if 1 or vector with VM values), and the proper <em>value</em>. DICOM fields are headed with a checkbox. Left-click (+/- CTRL key) to select one or more DICOM field rows.</p>
+<p>The <strong>Search DataElement</strong> comboboxis filled with the names of all DICOM fields from the current DICOM file, which are sorted in alphabetical order. Select a field name to move the view on that field.</p>
 <p>You can remove private fields from the displayed dataset by checking this option.</p>
-<p>Double-click on a Dicom <em>value</em> in the list box to edit it.</p>
-<p>Left-click <strong>Check selected</strong> button to check dicom fields selected in the table.</p>
-<p>Left-click <strong>Uncheck selected</strong> button to uncheck dicom fields selected in the table.</p>
-<p>Left-click <strong>Save to CSV</strong> button to save checked fields in a CSV file.</p>
-<p>Left-click <strong>Save to text</strong> button to save checked fields in a text file.</p>
-<p>Left-click <strong>Save to dicom</strong> button to save the dicom file.</p>
-<p>Left-click <strong>Close</strong> button to exit dialog box.</p>
+<p>Double-click on a DICOM <em>value</em> in the list box to edit it.</p>
+<p>Left-click the <strong>Check selected</strong> button to check DICOM fields selected in the table.</p>
+<p>Left-click the <strong>Uncheck selected</strong> button to uncheck DICOM fields selected in the table.</p>
+<p>Left-click the <strong>Save to CSV</strong> button to save checked fields in a CSV file.</p>
+<p>Left-click the <strong>Save to text</strong> button to save checked fields in a text file.</p>
+<p>Left-click the <strong>Save to DICOM</strong> button to save the DICOM file.</p>
+<p>Left-click the <strong>Close</strong> button to exit the dialog box.</p>
 </section>
 <section id="xml-dicom-attributes">
 <span id="menu-section-xmldcm"></span><h2>XML Dicom attributes<a class="headerlink" href="#xml-dicom-attributes" title="Link to this heading"></a></h2>
-<p>This menu displays a file selection dialog for viewing a PySisyphe XML Dicom file (.xdcm). This file is created automatically when DICOM files are imported (see <a class="reference internal" href="#menu-section-dcmimport"><span class="std std-ref">Dicom import</span></a>).</p>
-<p>This file is displayed as a table in a dialog box with the following dicom field items as columns: <em>tag</em>, <em>name</em>, <em>VR</em> (Value Representation i.e. value type), <em>VM</em> (Value Multiplicity, single scalar value if 1 or vector with VM values) and the proper <em>value</em>. Dicom fields are headed with a checkbox. Fields cannot be edited.</p>
-<p>Left-click <strong>Check all</strong> button to check all dicom fields.</p>
-<p>Left-click <strong>Uncheck all</strong> button to uncheck all dicom fields.</p>
-<p>Left-click <strong>Check selected</strong> button to check dicom fields selected in the table.</p>
-<p>Left-click <strong>Uncheck selected</strong> button to uncheck dicom fields selected in the table.</p>
-<p>Left-click <strong>Save</strong> button to save the checked fields with the format chosen from the popup menu (XML, text, CSV, Excel, Matfile, Latex, or copy to clipboard).</p>
-<p>Left-click <strong>Close</strong> button to exit dialog box.</p>
+<p>This menu displays a file selection dialog for viewing a PySisyphe XML DICOM file (.xdcm). This file is created automatically when DICOM files are imported (see <a class="reference internal" href="#menu-section-dcmimport"><span class="std std-ref">DICOM import</span></a>).</p>
+<p>This file is displayed as a table in a dialog box with the following DICOM field items as columns: <em>tag</em>, <em>name</em>, <em>VR</em> (Value Representation, i.e., value type), <em>VM</em> (Value Multiplicity, single scalar value if 1 or vector with VM values), and the proper <em>value</em>. DICOM fields are headed with a checkbox. Fields cannot be edited.</p>
+<p>Left-click the <strong>Check all</strong> button to check all DICOM fields.</p>
+<p>Left-click the <strong>Uncheck all</strong> button to uncheck all DICOM fields.</p>
+<p>Left-click the <strong>Check selected</strong> button to check DICOM fields selected in the table.</p>
+<p>Left-click the <strong>Uncheck selected</strong> button to uncheck DICOM fields selected in the table.</p>
+<p>Left-click the <strong>Save</strong> button to save the checked fields with the format chosen from the context menu (XML, text, CSV, Excel, Matfile, LaTeX, or copy to clipboard).</p>
+<p>Left-click the <strong>Close</strong> button to exit the dialog box.</p>
 </section>
 <section id="edit-lut">
 <span id="menu-section-editlut"></span><h2>Edit LUT<a class="headerlink" href="#edit-lut" title="Link to this heading"></a></h2>
 <p>This menu displays the <strong>Edit Lut</strong> dialog box. This dialog box contains a widget that is used for editing colormaps.</p>
 <p>The background of the widget shows the colormap. Only two color points are initially defined and displayed as triangles on the left and right edges, these points cannot be dragged.</p>
-<p>Double-click in the free widget area add a new color point. Press left mouse button and drag to move a color point.</p>
-<p>Right-click on a color point to show a popup menu:</p>
+<p>Double-click in the free widget area to add a new color point. Press the left mouse button and drag to move a color point.</p>
+<p>Right-click on a color point to show a context menu:</p>
 <ul class="simple">
-<li><p><strong>Remove point</strong>, remove the current color point.</p></li>
-<li><p><strong>Change point color</strong>, change the color of the current point (displays a dialog box for color selection).</p></li>
-<li><p><strong>Swap color with next point</strong>, swap the color between the current point and the next.</p></li>
-<li><p><strong>Swap color with previous point</strong>, swap the color between the current point and the previous.</p></li>
-<li><p><strong>Clear all</strong>, to clear all the points except ends.</p></li>
-<li><p><strong>Save…</strong>, to save the current colormap. The following formats are allowed: PySiSyphe LUT (.xlut), binary LUT (.lut, <a class="reference external" href="https://people.cas.sc.edu/rorden/mricron/index.HTML">MRIcron</a>) or text (.txt).</p></li>
+<li><p><strong>Remove point</strong>: removes the current color point.</p></li>
+<li><p><strong>Change point color</strong>: changes the color of the current point (displays a dialog box for color selection).</p></li>
+<li><p><strong>Swap color with next point</strong>: swaps the color between the current point and the next.</p></li>
+<li><p><strong>Swap color with previous point</strong>: swaps the color between the current point and the previous.</p></li>
+<li><p><strong>Clear all</strong>: clears all the points except the ends.</p></li>
+<li><p><strong>Save…</strong>, saves the current colormap. The following formats are allowed: PySiSyphe LUT (.xlut), binary LUT (.lut, <a class="reference external" href="https://people.cas.sc.edu/rorden/mricron/index.HTML">MRIcron</a>) or text (.txt).</p></li>
 </ul>
-<p>Left-click <strong>Save</strong> button displays a file selection dialog box to save the colormap.</p>
-<p>Left-click <strong>Close</strong> button to exit dialog box.</p>
-<p>You can also click <a class="reference internal" href="_images/rgb.png"><img alt="rgb" src="_images/rgb.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
+<p>Left-click the <strong>Save</strong> button displays a file selection dialog box to save the colormap.</p>
+<p>Left-click the <strong>Close</strong> button to exit the dialog box.</p>
+<p>You can also click the <a class="reference internal" href="_images/rgb.png"><img alt="rgb" src="_images/rgb.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
 </section>
 <section id="quit">
 <span id="menu-section-quit"></span><h2>Quit<a class="headerlink" href="#quit" title="Link to this heading"></a></h2>
-<p>Close PySisyphe. You can also click <a class="reference internal" href="_images/exit.png"><img alt="exit" src="_images/exit.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
+<p>Close PySisyphe. You can also click the <a class="reference internal" href="_images/exit.png"><img alt="exit" src="_images/exit.png" style="width: 19.2px; height: 19.2px;" /></a> button in the toolbar.</p>
 </section>
 </section>
 
