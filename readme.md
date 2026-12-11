@@ -79,7 +79,7 @@ Two portable versions are available on the Windows platform: the [PyInstaller](h
 Direct link to frozen versions:
 - Windows x64, python 3.12 [PySisyphe 1.16.08 python 3.12 build 20-12-2026](https://mega.nz/file/Kw1QxQ7L#smlkYb5ECXVXDSOopVkaE_0qi101R_PM3k2RFEOxUEI)
 - MacOS 11+ x64, python 3.12 [PySisyphe 1.13.24 python 3.12 build 20-12-2026](https://mega.nz/file/LtVSybzK#ZHNs9fW6EazbdfzZ9nGYMwT2aa2Kfsq8a1mkxkH-P1s)
-- Linux Ubuntu 26.04 LTS x64, python 3.12 [PySisyphe 1.16.08 python 3.12 build 20-12-2026]()
+- Linux Ubuntu 26.04 LTS x64, python 3.12 [PySisyphe 1.16.08 python 3.12 build 20-12-2026](https://mega.nz/file/GoEwTI7R#r4_IpjNe82NFHs1Gqfs5Z4LYGDIJOk1xUT87Z7JrtZ4)
 
 Direct link to Windows standalone version:
 - Windows x64, python 3.12 [PySisyphe 1.16.08 python 3.12 build 20-12-2026](https://mega.nz/file/mxkg2QJL#ZBQnDZMLr8pVHqWKwy0_FlB7_2CkdSLbHlQOjvpD9_A)
