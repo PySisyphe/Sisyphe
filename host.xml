@@ -1,0 +1,69 @@
+<?xml version="1.0" ?>
+<host version="1.0">
+	<version current="1.16.08" previous="1.16.09"/>
+	<updatepy url="https://mega.nz/file/dKtQWa4B#UL9saqgIOVFlkNzFL957GkuqPT6IRJjk3DOHsxjRn4c"/>
+	<updatepyc url="https://mega.nz/file/wekHxKrJ#Gw726kzGYrQQzKjnGUmwcP7PQWy35fRqp6kVaTGTJEw"/>
+	<updatepyc312 url="https://mega.nz/file/UeVyGDKA#22opJuu1zRUwd9jEgPBrX4GgeFyBWidvk_41JQUu86c"/>
+	<folder name="Templates">
+		<file dst="main" path="/templates" url="https://mega.nz/file/JWcSXAiS#jIJAgB5PoFxCcOyJX64jkCl-yNoAybiJmstQvjYsflE">AHEAD BRAIN</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/cWMhhSjQ#fM87SLQhtX-ZXBOb4G869AE7fkJdo4uJh7FQJsSjD3Q">AIVO</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/Qbt2WKCZ#zEdXRzCvPPANAh6lGMIQl_drjc60D_Fw-qy3lAGT_qw">ALLEN</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/4DEEmSiJ#fpVuCqB8AKFyU6JHIm7g1f6720nCyC0RcMS9JcUWotk">ARTERIAL</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/NDNSGJyB#t_IoSE5BXuxEB-n9adrJUNub0GST8Hi23UzhVprR3NQ">ATAG</file>
+		<file dst="main" path="/templates" url="https://mega.nz/file/5K9jlbbA#VSReS_wpvadeAakS_yq2TuYEzjL7YFfUZJSKhQCK73U">ATROPOS</file>
+		<file dst="main" path="/templates" url="https://mega.nz/file/pKVwGSKb#dQ_9PdA80Y_20GyvSzuiWTDJUxUvooJ1_RcadRob93w">BIG BRAIN</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/9PkhGKYK#84lJ6gyggNF0VaSNViPNEXRuoVPXTQ0iLGgo3j7KOr8">BRAINNAV</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/JXthnDRR#0FsISGYigtlrYVwTWt52iqDJom9ic3EqalhUviku8EU">BRAVISSIMA</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/1XtAwK6b#iv7yWIzVNTms8kx0gbQoUdUMnp42TqBBRrvyTKYzsPE">BUNDLES HCP</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/FfdhVaJD#7cjAmkP7ezlUeGGn7wfZK23HkgpHqWjmG72PN2jwJIM">BUNDLES IIT</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/UGVGEbiQ#znSq33Lw5ZaxRQTcszwNAGC_vYa-UTb0E80ltmgDLRw">BUNDLES LC2TEC</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/laMAUYoY#FKNqkN1MJLBik0wLDKAc65oNiBhYsYE-KbUG-gJSZzo">CMB</file>
+		<file dst="main" path="/templates" url="https://mega.nz/file/8SdFFA7S#r6dDa3_LE9TDFWlRciJnoAtKAzulK2bOOGQQ0_LlQSU">COLIN27</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/hK1xRQqI#VxSXaJVANoRNyXGual7jznujgrmF8j8R08kFHAVuH3o">DARTEL</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/wGtjkYpL#i7oVF7kyZlMjajPGXgjlqmCHMIevrjd-TomqVI0lbmU">DESIKAN</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/BaVmyBSA#3gacV_U6P1uyes0M4hJUXeViPcR4ETAu_U3Bdq9qBwc">DESTRIEUX</file>
+		<file dst="main" path="/templates" url="https://mega.nz/file/oLNxkZIQ#zkVz-TnX6k15yMn5ZlxF-L9eqapkUBBUuFLelbgT2Qw">DISTAL</file>
+		<file dst="main" path="/templates" url="https://mega.nz/file/wPEFlSbL#f91Mw7Fg1_G7hd6l5S3iiQnNa3akiypzcqFRjPh-gDs">GOBS</file>
+		<file dst="main" path="/templates" url="https://mega.nz/file/xL10zSrS#XLGmI6xgwQq2rsZEuWCrrzijbaV-6E1PB7poVJwu7M4">HOLIATLAS</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/NK0UnZbY#vExN9F-ljmqsimXSOmmAuH1LlX2ssucvLs_L8r-pOZ0">HR</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/lPc02TCY#cXrZiBCTs2xg5GgLjcA58E730wG6kc8HdFJvA_fhxXw">I123FPCIT-F18DOPA</file>
+		<file dst="main" path="/templates" url="https://mega.nz/file/hC8lCRyB#gX7gaNtXqbznolgdRvO7TyBfaXLfDE6p9UBfxkYTT4k">ICBM152</file>
+		<file dst="main" path="/templates" url="https://mega.nz/file/UfthWJSa#iYcsQ0H3_idkKaagUmHcnF7Vts-nlvdaUFg4j_sYTUo">ICBM452</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/0DkGVK4A#ltwyzRWJK0l_jWQU6ZHhvWavsRwe2kUqjgMTKihMV5E">LPBA40</file>
+		<file dst="main" path="/templates" url="https://mega.nz/file/5DUDgKrB#YxddiOZbHoGPwDJttR64G4pRySv9iOqElxuIj2z4ouM">NAC</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/kWcEibKJ#fHQ338E2TVadtougl1ub74XWikDg3iyelrs-vAd8Ork">PD25</file>
+		<file dst="main" path="/templates" url="https://mega.nz/file/lHVAHTRK#Uhh3ayGn0fmOtzCV1GauP1dIVW0mb4oQbGH7AXhdRvo">SPL</file>
+		<file dst="main" path="/templates" url="https://mega.nz/file/lGlXFSwQ#kM3ownKbVlDYlYynM82z2BcNkMCZcuVVRRlskhz5c4A">SRI24</file>
+		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/wOdUmRbY#jeRzvtB6TVLYDoWFm9WXOv2qyVOObFObFEf-zac46_c">SUBCORTICAL</file>
+		<file dst="main" path="/templates" url="https://mega.nz/file/ASk3UDgY#3ce2sycSUz20HYmpDiIZxHfF4WagDVdB1Zw3ikxif8s">THOMAS</file>
+		<file dst="main" path="/templates" url="https://mega.nz/file/Ie90iKCT#7jq3po9UUE26KGKTOjHVrLDmu5cdDCQt3ShgB733o6Y">VISIBLE HUMAN PROJECT</file>
+	</folder>
+	<folder name="Controls">		
+		<file dst="user" path="/controls" url="https://mega.nz/file/joN1FbSD#YNhxg09qCBXPUKWo1jKKvz-M32WoEXWX_4AGoSRJUkk">MR T1 IXI</file>
+		<file dst="user" path="/controls" url="https://mega.nz/file/we81CDQY#WCmatVKZMzmvS_4NtDeNLUmRcrEMwiHeowTAVD1JJ-Y">FDG PET</file>
+		<file dst="user" path="/controls" url="https://mega.nz/file/QfM2VSQK#yUGi10cXwJTqeFwADmxPBASRjb7mUpZhqM7TLkO_Zkc">SPECT</file>
+	</folder>
+	<folder name="Plugins">
+		<file dst="main" path="/plugins" url="https://mega.nz/file/oDVG2KwC#W0GJIBW3KII4_xcOENokJVSmcEX2160KwCHmg0Tm7cA">SEEG Report</file>
+		<file dst="main" path="/plugins" url="https://mega.nz/file/9KMiBA4D#uqE3dOVbl__czpq6cF35aviwfQITO2BXpAtymhW7C2E">SEEG Trajectories</file>
+	</folder>
+	<folder name="Samples">
+		<file dst="user" path="/samples" url="https://mega.nz/file/satBgLoC#wieKVXnCf9xRGJUctugt1bGAURxG8QjBbOekokmZl20">B0MAP</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/lf8yAKRC#F-Py5_UyHCcATHZCe19IxR0k7UWnBdJD2LjxExuW2hk">BRAINVOYAGER</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/BfVQAIAI#2d6w8DdkD1oQfENrLcJO5mPBAjc1l4qaKWVWFI2r_A8">DTI</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/Ra821bTD#oQa3hKPPMDyjI4ZuhptLSz8rh3kl-xOyFiFPFMrzbsY">FCD</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/4CNUjKIa#7CX6NR7VLigpPM9_EWz2jz4D_ET3PjGJwKqoGbzDbvE">FREESURFER</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/8f9xWLCR#sPyKrGOs1RVxt2b5hnOn9-vDsOu4zT6rI66leSDUgWk">NRRD</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/kOs3Cb5J#ZxWir8sTfh0LtNwrF9WJcBPBzFV5etPfJpl9AlJigmY">PERFUSION</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/Fe8VhRbK#ULg3rFXW8CK6yyXLs-rMmU_btUvBkggDzRik4sVZL4o">QSMMAP</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/Ie9RhYrS#C3yaxBHgLOTdmMGk3BQSFeLFpFi2ztWD50AWjAXQ6Wg">STEREO</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/wC1gzRLK#YXLbFjQmWrCrRyEF6QtZ1kwbnrhapPAZOwCspYN6Rdo">UNET HIPPOCAMPUS</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/ofclwbDA#clpc_Tug3SV_-JND88KSJ4A4nifA8jeFANe-tUJ7I0U">UNET T1 LESION</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/5bcnUZTD#wuj8zooWweIRYlYNbyW_wxriRu3RYWmOrfPprEHrro8">UNET TUMOR LESION</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/IbkgxDRb#Vbfzky36DzeCwhTKgonXWpA3kc42P3wxTUe747yeyVI">UNET WMH</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/kT1TVB7Q#wip3MLlqYj2x70SRfgp0NKTiuPNiwHp_eRVxLFlfysI">SEEG</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/oXMUkT4D#GpQy5NKefYZf7taEvZcTFQ5aLGK711zM2mYn9Pjj1h4">SWI</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/NHUxDBLK#G-lnEm1iLMfvdFLVElLoJVmlPRmnt2Plf8SjOPe551Q">T1MAP</file>
+		<file dst="user" path="/samples" url="https://mega.nz/file/keN3xKIT#052fAqQ-jAj18JsVdSSey5GPIbQBvylKRcNQGoqC86M">T2MAP</file>		
+	</folder>
+</host>
