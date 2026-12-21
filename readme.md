@@ -77,12 +77,12 @@ Download PySisyphe
 Two portable versions are available on the Windows platform: the [PyInstaller](https://pyinstaller.org/en/stable/) frozen version and the standalone version. The standalone version features a complete Python installation isolated from the host system, to which users can add packages using pip from the IPython console integrated into the PySisyphe interface. In contrast, the "frozen" version cannot be customized by the user. It is not possible to install new packages on it, and the pip command is disabled. The builds for MacOS and Linux are currently available only as frozen versions.
 
 Direct link to frozen versions:
-- Windows x64, python 3.12 [PySisyphe 1.16.08 python 3.12 build 20-12-2026](https://mega.nz/file/Kw1QxQ7L#smlkYb5ECXVXDSOopVkaE_0qi101R_PM3k2RFEOxUEI)
+- Windows x64, python 3.12 [PySisyphe 1.18.06 python 3.12 build 20-01-2027](https://mega.nz/file/v9FDWD5I#N0BSZjEbnGXBqwwtsxCt-hBk2bTk6tYn6I-TZ855LUg)
 - MacOS 11+ x64, python 3.12 [PySisyphe 1.13.24 python 3.12 build 20-12-2026](https://mega.nz/file/Co0GWBST#KYQmMUeg99_VAbCp4Q3lYamEj1m_ZYeXC5SYH6I4EOw)
 - Linux Ubuntu 26.04 LTS x64, python 3.12 [PySisyphe 1.16.08 python 3.12 build 20-12-2026](https://mega.nz/file/GoEwTI7R#r4_IpjNe82NFHs1Gqfs5Z4LYGDIJOk1xUT87Z7JrtZ4)
 
 Direct link to Windows standalone version:
-- Windows x64, python 3.12 [PySisyphe 1.18.06 python 3.12 build 20-12-2026](https://mega.nz/file/X013CAzT#ZkI6syuv71UKLL20SvDrTXTa2l7lkbjSaZePnp-LHAM)
+- Windows x64, python 3.12 [PySisyphe 1.18.06 python 3.12 build 20-01-2027](https://mega.nz/file/X013CAzT#ZkI6syuv71UKLL20SvDrTXTa2l7lkbjSaZePnp-LHAM)
 
 Unzip the downloaded archive into the directory of your choice. The PySisyphe folder can be placed anywhere; it does not have to be in the Program Files directory on Windows or the Applications directory on MacOS. We recommend copying it to the user directory. PySisyphe may take more than a minute to start up when running for the first time. Subsequent starts take less than 30 seconds.
 
