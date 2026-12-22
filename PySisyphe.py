@@ -9,13 +9,24 @@ External packages/modules
     - vtk, visualization, https://vtk.org/
 """
 
+import sys
+
 # < Revision 21/06/2025
 # enable support for multiprocessing in frozen code
 from multiprocessing import freeze_support
-freeze_support()
+from multiprocessing import set_start_method
+
+# < Revision 18/12/2026
+# force the spawn method instead of the default fork method
+# to resolve the multiprocessing infinite loop in Linux
+if __name__ == '__main__':
+    freeze_support()
+    if sys.platform == 'linux':
+        try: set_start_method('spawn', force=True)
+        except RuntimeError: pass
+# Revision 18/12/2026 >
 # Revision 21/06/2025 >
 
-import sys
 import ctypes
 
 import os
@@ -38,7 +49,7 @@ os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 if sys.platform == 'darwin':
     # fix Qt crash on macOS BigSur platform
     os.environ['QT_MAC_WANTS_LAYER'] = '1'
-    # Fix matplotlib crash when scanning X11 fonts
+    # fix matplotlib crash when scanning X11 fonts
     os.environ['X11_PREFERENCE'] = '0'
     """
     from Foundation import NSBundle
@@ -51,17 +62,12 @@ if sys.platform == 'darwin':
             info['CFBundleName'] = 'PySisyphe'
     """
 elif sys.platform == 'win32':
-    # < Revision 24/11/2026
-    # replace the default Python icon with pysisyphe.ico
-    import ctypes
-    pysispheid = "PySisyphe.App.Desktop.1"
-    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(pysispheid)
-    # Revision 24/11/2026 >
     # Fix PyTorch DLL loading issue on Windows
     # < Revision 23/04/2026
     from importlib.util import find_spec
     try:
-        if (spec := find_spec('torch')) and spec.origin and os.path.exists(dll_path := os.path.join(os.path.dirname(spec.origin), 'lib', 'c10.dll')):
+        if ((spec := find_spec('torch')) and spec.origin and
+                os.path.exists(dll_path := os.path.join(os.path.dirname(spec.origin), 'lib', 'c10.dll'))):
             ctypes.CDLL(os.path.normpath(dll_path))
     except Exception: pass
     # Revision 23/04/2026 >
@@ -80,47 +86,6 @@ elif sys.platform == 'linux':
     os.environ['QT_QPA_PLATFORMTHEME'] = 'xdgdesktopportal'
     # Revision 15/10/2026 >
 
-# < Revision 10/01/2026
-import warnings
-warnings.filterwarnings('ignore', category=DeprecationWarning)
-# Revision 10/01/2026 >
-
-import traceback
-
-# < Revision 30/04/2026
-mpl_cache_dir = abspath(join(expanduser('~'), '.matplotlib'))
-if not exists(mpl_cache_dir): mkdir(mpl_cache_dir)
-os.environ['MPLCONFIGDIR'] = mpl_cache_dir
-
-import Sisyphe
-from glob import glob
-fontlist_filename = glob(join(mpl_cache_dir, 'fontlist-v*.json'))
-
-tag = exists(join(dirname(Sisyphe.__file__), 'tag'))
-n = len(fontlist_filename)
-if n == 0 or tag:
-    # < Revision 04/05/2026
-    if n > 0:
-        for filename in fontlist_filename:
-            if exists(filename): remove(filename)
-    # Revision 04/05/2026 >
-    import json
-    path = join(dirname(Sisyphe.__file__), 'gui', 'font')
-    filename = join(path, 'template.json')
-    if exists(filename):
-        with open(filename, 'r') as f:
-            fontlist = json.load(f)
-        for font in fontlist['ttflist']:
-            fname = basename(font['fname'])
-            font['fname'] = join(path, fname)
-        fontlist_filename = join(mpl_cache_dir, 'fontlist-v{}.json'.format(fontlist['_version']))
-        with open(fontlist_filename, 'w') as f:
-            json.dump(fontlist, f, indent=4)
-
-import matplotlib
-matplotlib.use('Qt5Agg')
-# Revision 30/04/2026 >
-
 from PyQt5.QtCore import Qt
 from PyQt5.QtCore import QLocale
 from PyQt5.QtCore import qInstallMessageHandler
@@ -133,15 +98,6 @@ from PyQt5.QtGui import QIcon
 from PyQt5.QtGui import QPalette
 from PyQt5.QtGui import QColor
 from PyQt5.QtWidgets import QApplication
-
-if sys.platform == 'win32': import pywinstyles
-
-from vtk import vtkObject
-
-from Sisyphe.core.sisypheVolume import SisypheVolume
-from Sisyphe.widgets.basicWidgets import messageBox
-from Sisyphe.core.sisypheSettings import initPySisypheUserPath
-from Sisyphe.gui.dialogSplash import DialogSplash
 
 """
 PySisyphe main
@@ -196,6 +152,7 @@ def getForegroundAsStr() -> str:
 
 def updateWindowTitleBarColor(window):
     if sys.platform == 'win32':
+        import pywinstyles
         pywinstyles.change_header_color(window, getBackgroundAsStr())
         QApplication.processEvents()
 
@@ -217,6 +174,8 @@ def globalExceptionHandler(tp, value, tb):
     # < Revision 16/03/2026
     if tp.__name__ == 'UserAbortException': return
     # Revision 16/03/2026 >
+    import traceback
+    from Sisyphe.widgets.basicWidgets import messageBox
     try: messageBox(None,
                     'PySisyphe uncaught exception',
                     '{}\nSee PySisyphe.log for traceback details.'.format(str(value)))
@@ -249,8 +208,126 @@ class QApplicationEventHandler(QApplication):
 if __name__ == "__main__":
 
     """
+    Create application
+    """
+
+    if sys.platform == 'win32':
+        import ctypes
+        # fix icon loss after initSSL
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('PySisyphe.Sisyphe.1.18')
+        # fix the high DPI scaling bug
+        ctypes.windll.shcore.SetProcessDpiAwareness(2)
+
+    QApplication.setAttribute(Qt.AA_ShareOpenGLContexts, True)
+    QApplication.setAttribute(Qt.AA_DontShowIconsInMenus, True)
+    QApplication.setAttribute(Qt.AA_DontUseNativeMenuBar, False)
+    QLocale.setDefault(QLocale(QLocale.English, QLocale.UnitedStates))
+
+    if sys.platform == 'darwin':
+        app = QApplicationEventHandler(sys.argv)
+    else:
+        # win32 or linux
+        app = QApplication(sys.argv)
+
+    import Sisyphe.gui
+    icn = QIcon(join(dirname(abspath(Sisyphe.gui.__file__)), 'darkicons', 'pysisyphe.png'))
+    QApplication.setApplicationName('PySisyphe')
+    QApplication.setWindowIcon(icn)
+
+    """
+    Theme
+    """
+
+    if sys.platform == 'win32':
+        # Set theme
+        import qdarktheme
+        PALETTE = qdarktheme.load_palette('auto')
+        c = ('background-color: {0}; '
+             'border-color: {0}; '
+             'border: 0px;').format(getBackgroundAsStr())
+        qss = 'QToolBar { ' + c + ' }'
+        c = ('border-color: {0}; '
+             'border: 0px; '
+             'spacing: 20px;').format(getBackgroundAsStr())
+        qss += ' QMenuBar { ' + c + ' }'
+        c = ('border-style: solid; '
+             'border-radius: 10px; '
+             'border-width: 1px; '
+             'border-color: {0};').format(getForegroundAsStr())
+        qss += ' QMenu { ' + c + ' }'
+        qss += ' QToolTip { color: #000000; background-color: #FFFFE0; border: 0px; font-size: 8pt; }'
+        c = 'border-style: none; background-color: {0};'.format(getBackgroundAsStr())
+        qss += ' QStatusBar { ' + c + ' }'
+        # qss += ' QCheckBox, QComboBox, QLabel, QLineEdit, QPushButton, QListWidget, QTreeWidget { margin: 5px; }'
+        qss += ' QCheckBox, QComboBox, QLineEdit, QPushButton, QListWidget, QTreeWidget { margin: 5px; }'
+        qss += ' QGroupBox { margin: 5px; font-size: 8pt; font-weight: normal; }'
+        qss += ' QPushButton#RoundedButton { margin: 0px; }'
+        qss += ' QPushButton#iconPushButton { margin: 0px; }'
+        qss += ' QLabel#iconButton { margin: 0px; }'
+        qss += ' QLabel#colorPushButton { margin: 0px; }'
+        qss += ' QLabel#visibilityButton { margin: 0px; }'
+        qss += ' QLabel#lockButton { margin: 0px; }'
+        qss += ' QLabel#opacityButton { margin: 0px; }'
+        qss += ' QLabel#widthButton { margin: 0px; }'
+        qss += ' QLabel#widthButton { margin: 0px; }'
+        qdarktheme.setup_theme('auto', corner_shape='rounded', additional_qss=qss)
+    elif sys.platform == 'linux':
+        import qdarktheme
+        PALETTE = qdarktheme.load_palette('auto')
+        c = ('background-color: {0}; '
+             'border-color: {0}; '
+             'border: 0px;').format(getBackgroundAsStr())
+        qss = 'QToolBar { ' + c + ' }'
+        c = ('border-color: {0}; '
+             'border: 0px; '
+             'spacing: 20px;').format(getBackgroundAsStr())
+        qss += ' QMenuBar { ' + c + ' }'
+        c = ('border-style: solid; '
+             'border-radius: 10px; '
+             'border-width: 1px; '
+             'border-color: {0};').format(getForegroundAsStr())
+        qss += ' QMenu { ' + c + ' }'
+        qss += ' QToolTip { color: #000000; background-color: #FFFFE0; border: 0px; font-size: 8pt; }'
+        # < Revision 10/11/2026
+        qss += ' QCheckBox, QComboBox, QLineEdit, QPushButton, QListWidget, QTreeWidget { margin: 5px; }'
+        qss += ' QGroupBox { margin: 5px; font-size: 8pt; font-weight: normal; }'
+        qss += ' QPushButton#RoundedButton { margin: 0px; }'
+        qss += ' QPushButton#iconPushButton { margin: 0px; }'
+        qss += ' QLabel#iconButton { margin: 0px; }'
+        qss += ' QLabel#colorPushButton { margin: 0px; }'
+        qss += ' QLabel#visibilityButton { margin: 0px; }'
+        qss += ' QLabel#lockButton { margin: 0px; }'
+        qss += ' QLabel#opacityButton { margin: 0px; }'
+        qss += ' QLabel#widthButton { margin: 0px; }'
+        qss += ' QLabel#widthButton { margin: 0px; }'
+        # Revision 10/11/2026 >
+        qdarktheme.setup_theme('auto', corner_shape='rounded', additional_qss=qss)
+    else:
+        PALETTE = app.palette()
+        # Qt bug fix, lost macOS style when button height > 30px
+        app.setStyleSheet('QPushButton { max-height: 30px; }')
+
+    """
+    Show the splash dialog before heavy dependencies
+    """
+
+    from Sisyphe.gui.dialogSplash import DialogSplash
+    splash = DialogSplash()
+    splash.setWindowIcon(icn)
+    if sys.platform == 'win32': updateWindowTitleBarColor(splash)
+    splash.buttonVisibilityOff()
+    splash.progressBarVisibilityOff()
+    splash.show()
+    app.processEvents()
+
+    """
     Disable Qt, vtk and python console stdout
     """
+
+    # < Revision 10/01/2026
+    import warnings
+    warnings.filterwarnings('ignore', category=DeprecationWarning)
+    # Revision 10/01/2026 >
 
     # < Revision 20/02/2025
     # redirect python stdout and stderr to null file to avoid console output in frozen code
@@ -267,8 +344,47 @@ if __name__ == "__main__":
 
     # < Revision 19/03/2025
     # disable vtk stdout warnings to avoid console output in frozen code
+    from vtk import vtkObject
     vtkObject.GlobalWarningDisplayOff()
     # Revision 19/03/2025 >
+
+    """
+    Matplotlib, set font list & backend
+    """
+
+    # < Revision 30/04/2026
+    mpl_cache_dir = abspath(join(expanduser('~'), '.matplotlib'))
+    if not exists(mpl_cache_dir): mkdir(mpl_cache_dir)
+    os.environ['MPLCONFIGDIR'] = mpl_cache_dir
+
+    from glob import glob
+    fontlist_filename = glob(join(mpl_cache_dir, 'fontlist-v*.json'))
+
+    tag = exists(join(dirname(Sisyphe.__file__), 'tag'))
+    n = len(fontlist_filename)
+    if n == 0 or tag:
+        # < Revision 04/05/2026
+        if n > 0:
+            for filename in fontlist_filename:
+                if exists(filename): remove(filename)
+        # Revision 04/05/2026 >
+
+        import json
+        path = join(dirname(Sisyphe.__file__), 'gui', 'font')
+        filename = join(path, 'template.json')
+        if exists(filename):
+            with open(filename, 'r') as f:
+                fontlist = json.load(f)
+            for font in fontlist['ttflist']:
+                fname = basename(font['fname'])
+                font['fname'] = join(path, fname)
+            fontlist_filename = join(mpl_cache_dir, 'fontlist-v{}.json'.format(fontlist['_version']))
+            with open(fontlist_filename, 'w') as f:
+                json.dump(fontlist, f, indent=4)
+
+    import matplotlib
+    matplotlib.use('Qt5Agg')
+    # Revision 30/04/2026 >
 
     """
     Windows registry
@@ -345,6 +461,7 @@ if __name__ == "__main__":
     Parse filename argument
     """
 
+    from Sisyphe.core.sisypheVolume import SisypheVolume
     filename = None
     args = sys.argv
     if len(args) > 1:
@@ -354,108 +471,12 @@ if __name__ == "__main__":
             if ext != SisypheVolume.getFileExt(): filename = None
 
     """
-    Create application
-    """
-    from Sisyphe.gui.windowSisyphe import WindowSisyphe
-
-    # < Revision 22/07/2025
-    if sys.platform == 'darwin': app = QApplicationEventHandler(sys.argv)
-    else: app = QApplication(sys.argv)  # win32 or linux
-    # Revision 22/07/2025 >
-
-    # < Revision 18/02/2025
-    QApplication.setApplicationName('PySisyphe')
-    QApplication.setWindowIcon(QIcon(join(WindowSisyphe.getDefaultIconDirectory(), 'pysisyphe.png')))
-    # Revision 18/02/2025 >
-
-    # < Revision 07/12/2024
-    QLocale.setDefault(QLocale(QLocale.English, QLocale.UnitedStates))
-    # Revision 07/12/2024 >
-
-    # noinspection unresolved-references
-    QApplication.setAttribute(Qt.AA_DontShowIconsInMenus, True)
-    # noinspection unresolved-references
-    QApplication.setAttribute(Qt.AA_DontUseNativeMenuBar, False)
-
-    if sys.platform == 'win32':
-        # High DPI scaling bugfix
-        ctypes.windll.shcore.SetProcessDpiAwareness(2)
-        # Set theme
-        import qdarktheme
-        PALETTE = qdarktheme.load_palette('auto')
-        c = ('background-color: {0}; '
-             'border-color: {0}; '
-             'border: 0px;').format(getBackgroundAsStr())
-        qss = 'QToolBar { ' + c + ' }'
-        c = ('border-color: {0}; '
-             'border: 0px; '
-             'spacing: 20px;').format(getBackgroundAsStr())
-        qss += ' QMenuBar { ' + c + ' }'
-        c = ('border-style: solid; '
-             'border-radius: 10px; '
-             'border-width: 1px; '
-             'border-color: {0};').format(getForegroundAsStr())
-        qss += ' QMenu { ' + c + ' }'
-        qss += ' QToolTip { color: #000000; background-color: #FFFFE0; border: 0px; font-size: 8pt; }'
-        c = 'border-style: none; background-color: {0};'.format(getBackgroundAsStr())
-        qss += ' QStatusBar { ' + c + ' }'
-        # qss += ' QCheckBox, QComboBox, QLabel, QLineEdit, QPushButton, QListWidget, QTreeWidget { margin: 5px; }'
-        qss += ' QCheckBox, QComboBox, QLineEdit, QPushButton, QListWidget, QTreeWidget { margin: 5px; }'
-        qss += ' QGroupBox { margin: 5px; font-size: 8pt; font-weight: normal; }'
-        qss += ' QPushButton#RoundedButton { margin: 0px; }'
-        qss += ' QPushButton#iconPushButton { margin: 0px; }'
-        qss += ' QLabel#iconButton { margin: 0px; }'
-        qss += ' QLabel#colorPushButton { margin: 0px; }'
-        qss += ' QLabel#visibilityButton { margin: 0px; }'
-        qss += ' QLabel#lockButton { margin: 0px; }'
-        qss += ' QLabel#opacityButton { margin: 0px; }'
-        qss += ' QLabel#widthButton { margin: 0px; }'
-        qss += ' QLabel#widthButton { margin: 0px; }'
-        qdarktheme.setup_theme('auto', corner_shape='rounded', additional_qss=qss)
-    # < Revision 09/07/2026
-    elif sys.platform == 'linux':
-        import qdarktheme
-        PALETTE = qdarktheme.load_palette('auto')
-        c = ('background-color: {0}; '
-             'border-color: {0}; '
-             'border: 0px;').format(getBackgroundAsStr())
-        qss = 'QToolBar { ' + c + ' }'
-        c = ('border-color: {0}; '
-             'border: 0px; '
-             'spacing: 20px;').format(getBackgroundAsStr())
-        qss += ' QMenuBar { ' + c + ' }'
-        c = ('border-style: solid; '
-             'border-radius: 10px; '
-             'border-width: 1px; '
-             'border-color: {0};').format(getForegroundAsStr())
-        qss += ' QMenu { ' + c + ' }'
-        qss += ' QToolTip { color: #000000; background-color: #FFFFE0; border: 0px; font-size: 8pt; }'
-        # < Revision 10/11/2026
-        qss += ' QCheckBox, QComboBox, QLineEdit, QPushButton, QListWidget, QTreeWidget { margin: 5px; }'
-        qss += ' QGroupBox { margin: 5px; font-size: 8pt; font-weight: normal; }'
-        qss += ' QPushButton#RoundedButton { margin: 0px; }'
-        qss += ' QPushButton#iconPushButton { margin: 0px; }'
-        qss += ' QLabel#iconButton { margin: 0px; }'
-        qss += ' QLabel#colorPushButton { margin: 0px; }'
-        qss += ' QLabel#visibilityButton { margin: 0px; }'
-        qss += ' QLabel#lockButton { margin: 0px; }'
-        qss += ' QLabel#opacityButton { margin: 0px; }'
-        qss += ' QLabel#widthButton { margin: 0px; }'
-        qss += ' QLabel#widthButton { margin: 0px; }'
-        # Revision 10/11/2026 >
-        qdarktheme.setup_theme('auto', corner_shape='rounded', additional_qss=qss)
-    # Revision 09/07/2026 >
-    else:
-        PALETTE = app.palette()
-        # Qt bug fix, lost macOS style when button height > 30px
-        app.setStyleSheet('QPushButton { max-height: 30px; }')
-
-    """
     Logging
     PySisyphe.log file in ~/.PySisyphe
     """
 
     import logging
+    from Sisyphe.core.sisypheSettings import initPySisypheUserPath
     userdir = abspath(join(expanduser('~'), '.PySisyphe'))
     if not exists(userdir): initPySisypheUserPath()
     filelog = join(userdir, 'PySisyphe.log')
@@ -467,15 +488,10 @@ if __name__ == "__main__":
     logger = logging.getLogger(__name__)
 
     """
-    Set up main window
+    Create main window
     """
 
-    splash = DialogSplash()
-    if sys.platform == 'win32': updateWindowTitleBarColor(splash)
-    splash.buttonVisibilityOff()
-    splash.progressBarVisibilityOn()
-    splash.show()
-
+    from Sisyphe.gui.windowSisyphe import WindowSisyphe
     main = WindowSisyphe(splash)
     if sys.platform == 'win32': updateWindowTitleBarColor(main)
     elif sys.platform == 'darwin':
@@ -485,6 +501,9 @@ if __name__ == "__main__":
     # use a persistent DialogSplash to avoid further creation
     # splash.close()
     splash.hide()
+    # < Revision 19/12/2026
+    splash.showHardwareInfo()
+    # Revision 19/12/2026 >
     # Revision 17/02/2026 >
 
     # < Revision 23/04/2026
@@ -499,5 +518,8 @@ if __name__ == "__main__":
     if logger is not None: logger.info('session start')
     app.exec_()
 
-    if logger is not None: logger.info('session end')
+    if logger is not None:
+        logger.info('session end')
+        logging.shutdown()
+
     sys.exit(0)
