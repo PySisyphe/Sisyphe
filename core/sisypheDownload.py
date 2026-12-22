@@ -31,7 +31,9 @@ from glob import glob
 from shutil import rmtree
 from shutil import copy
 
-from binascii import unhexlify
+# < Revision 17/12/2026
+# from binascii import unhexlify
+# Revision 17/12/2026 >
 
 from tempfile import TemporaryDirectory
 
@@ -47,7 +49,10 @@ from tqdm import tqdm
 
 from Sisyphe.version import isOlderThan
 from Sisyphe.version import getVersionFromHost
-from Sisyphe.lib.mega.mega import Mega
+# < Revision 17/12/2026
+# from Sisyphe.lib.mega.mega import Mega
+from Sisyphe.lib.mega_sdk import Mega
+# Revision 17/12/2026 >
 from Sisyphe.gui.dialogWait import DialogWait
 from Sisyphe.core.sisypheSettings import initPySisypheUserPath
 from Sisyphe.core.sisypheSettings import setUserSettingsToDefault
@@ -60,7 +65,9 @@ __all__ = ['getPackageMetadata',
            'updatePackages',
            'updatePySisyphe']
 
-_V = b'70797369737970686540676d61696c2e636f6d'
+# < Revision 17/12/2026
+# _V = b'70797369737970686540676d61696c2e636f6d'
+# Revision 17/12/2026 >
 
 """
 Functions
@@ -74,7 +81,7 @@ Functions
     - updatePackages
     - updatePySisyphe
 
-Last revision: 08/02/2026
+Last revision: 17/12/2026
 """
 
 
@@ -211,6 +218,7 @@ def getPackagesToUpdate(packages: str | dict[str, str],
     return r
 
 
+# noinspection unresolved-references
 def getPackageFolder() -> str:
     """
     Get the package folder of the current Python environment:
@@ -224,12 +232,11 @@ def getPackageFolder() -> str:
         package folder
     """
     pkg = metadata.distribution('decorator')
-    # noinspection unresolved-references
     n = len(pkg.files[0].parts)
-    # noinspection unresolved-references
     return str(Path(pkg.files[0].locate()).parents[n-1])
 
 
+# noinspection unresolved-references
 def downloadFromHost(urls: str | list[str],
                      dst: str = getcwd(),
                      info: str = '',
@@ -258,10 +265,10 @@ def downloadFromHost(urls: str | list[str],
     mega = Mega()
     mega.setProgress(wait)
     # < Revision 11/07/2025
-    # mega.login_anonymous()
-    v1 = unhexlify(_V).decode()
-    v2 = unhexlify(_V[:18]).decode()
-    mega.login(v1, v2)
+    mega.login_anonymous()
+    # v1 = unhexlify(_V).decode()
+    # v2 = unhexlify(_V[:18]).decode()
+    # mega.login(v1, v2)
     # Revision 11/07/2025 >
     for url in urls:
         if wait is not None:
@@ -496,7 +503,10 @@ def updatePySisyphe(wait: DialogWait | None = None) -> None:
     logger = logging.getLogger(__name__)
     import Sisyphe
     dst = dirname(Sisyphe.__file__)
-    version = getVersionFromHost()
+    # < Revision 11/12/2026
+    # version = getVersionFromHost()
+    version = getVersionFromHost()[0]
+    # Revision 11/12/2026 >
     if version != '':
         if isOlderThan(version):
             # < Revision 22/06/2026
@@ -540,7 +550,7 @@ def updatePySisyphe(wait: DialogWait | None = None) -> None:
                     """
                     # < Revision 19/01/2026
                     if wait is not None:
-                        wait.setInformationText('Reset PySisyphe settings to default...')
+                        wait.setInformationText('Reset the PySisyphe settings to their defaults....')
                     userdir = abspath(join(expanduser('~'), '.PySisyphe'))
                     if not exists(userdir):
                         initPySisypheUserPath()

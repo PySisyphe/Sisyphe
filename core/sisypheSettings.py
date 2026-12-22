@@ -114,7 +114,10 @@ def getUserPySisyphePath() -> str:
         user PySisyphe path of the current session
     """
     path = abspath(join(getUserPath(), '.PySisyphe'))
-    if not exists(path): initPySisypheUserPath()
+    # < Revision 13/12/2026
+    # if not exists(path): initPySisypheUserPath()
+    initPySisypheUserPath()
+    # Revision 13/12/2026 >
     return path
 
 @cython.ccall
@@ -137,6 +140,11 @@ def initPySisypheUserPath() -> None:
     # Models directory
     path2 = abspath(join(path, 'models'))
     if not exists(path2): mkdir(path2)
+    # < Revision 13/12/2026
+    # Python script directory
+    path2 = abspath(join(path, 'scripts'))
+    if not exists(path2): mkdir(path2)
+    # Revision 13/12/2026 >
     # Segmentation directory
     path2 = abspath(join(path, 'segmentation'))
     if not exists(path2): mkdir(path2)
