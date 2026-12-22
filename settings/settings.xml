@@ -189,7 +189,7 @@
 	</Database>
 	<Gemini>
 		<APIKey label="API Key" vartype="str"/>
-		<Model label="Gemini model" vartype="str">gemini-2.5-flash</Model>
+		<Model label="Gemini model" vartype="str">gemini-4-hydrogen</Model>
 	</Gemini>
 	<DicomHost>
 		<AET label="DICOM SCP host AE title" vartype="str">ANY-SCP</AET>
