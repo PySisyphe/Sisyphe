@@ -20,6 +20,7 @@ PySisyphe documentation
 - :ref:`File browser <page-browser>`
 - :ref:`Screenshots manager <page-screenshots>`
 - :ref:`IPython window <page-ipython>`
+- :ref:`Python editor <page-editor>`
 - :ref:`Dock ROI <page-dockroi>`
 - :ref:`Dock ROI Tools <page-dockroitools>`
 - :ref:`Dock Mesh <page-dockmesh>`

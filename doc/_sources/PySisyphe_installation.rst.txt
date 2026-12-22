@@ -47,7 +47,6 @@ This is a standard macOS security feature for independent software. Follow these
 	- click Open Anyway,
 	- enter your Mac's administrator password (or use Touch ID) when prompted, then click Open Anyway again to confirm.
 
-
 Linux Ubuntu installation
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 

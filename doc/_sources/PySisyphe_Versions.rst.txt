@@ -30,6 +30,7 @@ Version history
 - :ref:`build20-11-2026`
 - :ref:`build25-11-2026`
 - :ref:`build20-12-2026`
+- :ref:`build20-01-2027`
 
 .. _version-increment-rules:
 
@@ -7783,7 +7784,7 @@ Version 1.05.24, build 05/10/2026
 
 - **new module**
 
-	- /lib/agunet
+	- lib.agunet
 
 		- deep learning model for meningioma segmentation
 		- fork of the `Attention Gated UNet <https://github.com/dbouget/mri_brain_tumor_segmentation>`_ package
@@ -9370,3 +9371,218 @@ Version 1.16.08, build 20/12/2026
 	- widgets.volumeViewWidget.VolumeViewWidget.__init__()
 
 		- tooltip correction (self._tooltipstr)
+
+.. _build20-01-2027:
+
+Version 1.18.06, build 20/01/2027
+---------------------------------
+
+- **updated html documentation**
+	
+	- new file PySisyphe_editor.rst
+	- update PySisyphe_browser.rst
+	- update PySisyphe_ipython.rst
+	- update PySisyphe_menubar.rst
+	- update PySisyphe_extensions.rst
+	- rebuild the Sphinx documentation
+
+- **new external packages**
+
+	- QScintilla, https://github.com/brCreate/QScintilla
+	- truststore, https://truststore.readthedocs.io/en/latest/
+
+- **rebuild pyinstaller frozen version**
+
+	- new package QSCintilla
+	- new package truststore
+	- PySisyphe.py update
+
+- **new modules**
+
+	- lib.mega_sdk
+	- widgets.editorWidget
+
+- **updated modules**
+
+	- PySisyphe.py
+
+		- Fix the icon loss issue on the Windows platform
+		- add ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('PySisyphe.Sisyphe.1.18')
+		- force the spawn method instead of the default fork method to resolve the multiprocessing infinite loop in Linux
+
+	- version
+	- core.sisypheSettings
+	- core.sisypheDownload
+	- gui.windowSisyphe
+	- gui.dialogSplash
+	- widgets.consoleWidget
+	- widgets.fileBrowserWidget
+
+- **new functions**
+
+	- version.initSSL
+	- version.testSSL
+	- version.enableSystemTruststore
+	- version.enableBundledCertifi
+
+		- fix CERTIFICATE_VERIFY_FAILED error
+
+- **new classes**
+
+	- widgets.consoleWidget.DarkStyle
+	- widgets.consoleWidget.LightStyle
+
+		- derived from pygments.style.Style, custom Pygments style (syntax_style / style) for syntax highlighting of Python code
+
+	- widgets.editorWidget.ConsoleDebugger
+
+		- a non-blocking step-by-step debugger built into PyQt5 and ConsoleWidget
+
+	- widgets.editorWidget.JediPythonEditor
+
+		- Python editor widget
+
+	- widgets.editorWidget.PythonEditorWidget
+
+		- embedded Python editor widget
+
+- **updated functions**
+
+	- version.getVersionFromHost
+
+		- replacing the mega.nz host with GitHub for downloading the host.xml file
+
+	- core.sisypheSettings.initPySisypheUserPath
+
+		- add scripts subfolder
+
+	- core.sisypheSettings.getUserPySisyphePath
+
+		- replace if not exists(path): initPySisypheUserPath() with initPySisypheUserPath()
+
+	- core.sisypheDownload.downloadFromHost
+
+		- anonymous connection to the mega.nz host
+
+- **updated classes**
+
+	- gui.windowSisyphe.WindowSisyphe
+
+		- new openURL() method
+		- new getEditor() method
+		- new _initBrowserMenu() method
+		- update __init__() method
+		- update _initViewsMenu() method
+		- update updateTimers() method
+		- update checkUpdate() method
+
+	- gui.dialogSplash.DialogSplash
+
+		- new showHardwareInfo() method
+		- update __init__() method
+
+	- widgets.consoleWidget.RichJupyterWidget2
+
+		- new setStyle() method
+		- update execute() method
+
+	- widgets.consoleWidget.ConsoleWidget
+
+		- new setEditorVisibility() method 
+
+	- widgets.fileBrowserWidget.FileBrowserWidget
+
+		- new _extract() method
+		- new _folderCompress() method
+		- new _filesCompress() method
+		- update __init__() method
+		- update _popupFolder() method
+		- update _popupFiles() method
+		- update _open() method
+
+- **new method**
+
+	- gui.windowSisyphe.WindowSisyphe.openURL()
+
+		- Opens a URL in the default web browser
+
+	- gui.windowSisyphe.WindowSisyphe.getEditor()
+
+		- returns self._editor attribute (PythonEditorWidget), embedded Python editor widget
+
+	- gui.windowSisyphe.WindowSisyphe._initBrowserMenu()
+
+		- add the popup menu of the self._browser (FileBrowserWidget) widget
+
+	- gui.dialogSplash.DialogSplash.showHardwareInfo()
+
+		- show hardware information
+
+	- widgets.consoleWidget.RichJupyterWidget2.setStyle()
+
+		- apply a light or dark theme
+
+	- widgets.consoleWidget.ConsoleWidget.setEditorVisibility()
+
+		- set the visibility of the PythonEditorWidget
+	
+	- widgets.fileBrowserWidget.FileBrowserWidget._extract()
+
+		- extract the selected .zip, .tar, and .gz archives
+
+	- widgets.fileBrowserWidget.FileBrowserWidget._folderCompress()
+
+		- compress the selected folder into a .zip archive
+
+	- widgets.fileBrowserWidget.FileBrowserWidget._filesCompress()
+
+		- compress the selected files into a .zip archive
+
+- **updated methods**
+
+	- gui.windowSisyphe.WindowSisyphe.__init__()
+
+		- add self._editor attribute (PythonEditorWidget), embedded Python editor widget
+		- add version.initSSL() to fix CERTIFICATE_VERIFY_FAILED error
+
+	- gui.windowSisyphe.WindowSisyphe._initViewsMenu()
+
+		- add the popup menu of the self._browser (FileBrowserWidget) widget
+		- add the popup menu of the self._editor (PythonEditorWidget) widget
+
+	- gui.windowSisyphe.WindowSisyphe.updateTimers()
+
+		- add elif index == 8: self._tabHelp.setPage('PySisyphe_editor.html')
+
+	- gui.windowSisyphe.WindowSisyphe.checkUpdate()
+
+		- open the PySisyphe download link in the default web browser
+
+	- gui.dialogSplash.DialogSplash.__init__()
+
+		- Remove the hardware information and move it to the showHardwareInfo() method
+
+	- widgets.consoleWidget.RichJupyterWidget2.execute()
+
+		- add sys.settrace(None)
+
+	- widgets.fileBrowserWidget.FileBrowserWidget.__init__()
+
+		- add self._menuFolders & self._menuFiles attributes to store the popup menus
+		- add self.actions['extract'] action, extract the selected .zip, .tar, and .gz archives
+		- add self.actions['dirzip'] action, compress the selected folder into a .zip archive
+		- add self.actions['fileszip'] action, compress the selected files into a .zip archive
+
+	- widgets.fileBrowserWidget.FileBrowserWidget._popupFolder()
+
+		- add menubar parameter (bool), to return self._treedir popup menu if True
+		- add the self.actions['extract'] & self.actions['dirzip'] actions to the popup menu
+
+	- widgets.fileBrowserWidget.FileBrowserWidget._popupFiles()
+
+		- add menubar parameter (bool), to return self._listfiles popup menu if True
+		- add the self.actions['extract'] & self.actions['fileszip'] actions to the popup menu
+
+	- widgets.fileBrowserWidget.FileBrowserWidget._open()
+
+		- open python (*.py) files in the self._editor (PythonEditorWidget) widget

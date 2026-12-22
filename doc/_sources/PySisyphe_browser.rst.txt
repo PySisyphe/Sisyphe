@@ -26,6 +26,9 @@ Right-click a folder to open a context menu with the following options:
 	- **Open current folder in file explorer/finder**: open the selected folder in File Explorer (Windows) or the Finder (MacOS).
 	- **Go to user folder**: select the user folder (~/.PySisyphe) and scroll to it in the directory tree.
 	- **Go to template folder**, select the PySisyphe template folder and scroll to it in the directory tree.
+	- **Compress folder...**, compress the selected folder into a ZIP archive. A save dialog box opens so you can edit the archive name. The default archive name is the folder name with the ".zip" extension appended, saved in the parent folder. It is not possible to compress directories located at the root.
+
+This context menu is also available in the menu bar (Views > File Browser > Folders).
 
 The folders area supports drag-and-drop from both the folders and files area, as well as from Windows File Explorer and MacOS Finder.
 
@@ -33,7 +36,7 @@ The folders area supports drag-and-drop from both the folders and files area, as
 
 Left-click a file icon to select it and display a preview of its contents in the preview area on the right. You can select multiple files at once.
 
-Double-click a file to open it in the :ref:`page-thumbnailbar`. The following formats are supported: PySisyphe volume (.xvol), Nifti volume (.nii, .hdr, .img, .nia, .nii.gz, .img.gz), Nrrd volume (.nrrd, .nhdr), Minc volume (.mnc, .minc), FreeSurfer volume (.mgh, .mgz), Sisyphe volume (.vol), VTK volume (.vtk, .vti), BrainVoyager volume (.vmr). Files with the .xlabels extension open in the :ref:`menu-section-editlabels` dialog box. Files with the .xmodel extension open in the :ref:`menu-section-glm-model` dialog box. Files with the .xwflow extension open in the :ref:`menu-section-workflow` dialog box. Files with the .xdcm extension open in the :ref:`menu-section-xmldcm` dialog box. Finally, DICOM files (.dcm, .dicom, .nema) open in the :ref:`menu-section-dcmdataset` dialog box.
+Double-click a file to open it in the :ref:`page-thumbnailbar`. The following formats are supported: **PySisyphe volume (.xvol)**, **Nifti volume (.nii, .hdr, .img, .nia, .nii.gz, .img.gz)**, **Nrrd volume (.nrrd, .nhdr)**, **Minc volume (.mnc, .minc)**, **FreeSurfer volume (.mgh, .mgz)**, **Sisyphe volume (.vol)**, **VTK volume (.vtk, .vti)**, **BrainVoyager volume (.vmr)**. Files with the **.xlabels** extension open in the :ref:`menu-section-editlabels` dialog box. Files with the **.xmodel** extension open in the :ref:`menu-section-glm-model` dialog box. Files with the **.xwflow** extension open in the :ref:`menu-section-workflow` dialog box. Files with the **.xdcm extension** open in the :ref:`menu-section-xmldcm` dialog box. **DICOM files** (.dcm, .dicom, .nema) open in the :ref:`menu-section-dcmdataset` dialog box. Finally, **Python sources** (.py) open in the :ref:`page-editor`.
 
 Right-click a file to open a context menu with the following options:
 
@@ -51,7 +54,11 @@ Right-click a file to open a context menu with the following options:
 	- **Paste**: paste the copied or cut file(s) or folder into the current folder.
 	- **Select all**: select all files in the current folder.
 	- **New folder**: create a new folder inside the current folder.
-	- **Open current folder in file explorer/finder**: open the current folderin File Explorer (Windows) or Finder (macOS).
+	- **Open current folder in file explorer/finder**: open the current folder in File Explorer (Windows) or Finder (macOS).
+	- **Extract archive**: extract the selected archive (*.zip, *.tar, *.gz). The extracted files are saved in a folder with the same name as the archive. This folder is created in the current directory. 
+	- **Compress files...**: compress the selected files into a ZIP archive. A save dialog box opens so you can edit the archive name. The default archive name is the first selected file name with the ".zip" extension appended, saved in the same folder.
+
+This context menu is also available in the menu bar (Views > File Browser > Files).
 
 The files area supports drag-and-drop from both the folder and files area, as well as to and from Windows File Explorer and macOS Finder.
 

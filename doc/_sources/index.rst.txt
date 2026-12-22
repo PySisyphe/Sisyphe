@@ -26,6 +26,7 @@ PySisyphe documentation
    ./PySisyphe_browser.rst
    ./PySisyphe_screenshots.rst
    ./PySisyphe_ipython.rst
+   ./PySisyphe_editor.rst
    ./PySisyphe_dockroi.rst
    ./PySisyphe_dockroitools.rst
    ./PySisyphe_dockmesh.rst

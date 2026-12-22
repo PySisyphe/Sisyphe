@@ -130,6 +130,8 @@ Eight default subdirectories are provided for storing user data:
 
 - **/samples**: various sample volumes can be downloaded from the :ref:`menu-section-download` menu to test PySisyphe.
 
+- **/scripts**: this is the default directory where the python scripts edited in the :ref:`page-editor` are saved.
+
 - **/segmentation**: this is the default directory where user-defined settings for segmenting (:ref:`menu-section-regsegmentation`) a specific anatomical structure are saved. There is a shortcut :ref:`menu-section-structs` menu that quickly opens the anatomical structure parameters in the :ref:`menu-section-regsegmentation` interface.
 
 - **/workflows**: this is the default directory where batch processing files (.xwflow files) generated from the :ref:`menu-section-workflow` menu are stored. There is a shortcut :ref:`menu-section-models` menu that quickly opens these workflows in the :ref:`menu-section-workflow` interface.

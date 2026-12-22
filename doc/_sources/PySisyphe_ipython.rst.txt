@@ -7,28 +7,31 @@ IPython console
    :align: center
 |
 
-A fully functional IPython console (Jupyter 5.4.0) is available in the "IPython" tab of the central area (see `IPython command tutorial <https://ipython.org/get-started/>`_, and the `IPython documentation <https://ipython.readthedocs.io/en/stable/>`_).
+A fully functional IPython console (Jupyter 5.4.0) is available at the bottom of the "IPython" tab, below the :ref:`page-editor`, in the central area (see `IPython command tutorial <https://ipython.org/get-started/>`_, and the `IPython documentation <https://ipython.readthedocs.io/en/stable/>`_). You can change the relative size of the console and the editor by dragging the divider between them with the mouse.
 
 The command line is located on the left (1). Right-clicking displays a context menu:
 
-- **Cut**, cut the selected text.
-- **Copy**, copy the selected text to the system clipboard.
-- **Paste**, paste the clipboard text into the console.
-- **Select all**, select all console text.
-- **Save as HTML/XML**, save the console display to an HTML/XML file.
-- **Print**, open a print dialog to print the console display.
-- **Clear**, clear the console.
-- **Restart**, restart the console.
-- **Show/Hide modules**, toggle the visibility of the Modules/Types/Functions list box at the top-right (2).
-- **Show/Hide variables**, toggle the visibility of the Variables list box at the bottom-right (3).
-- **Show/Hide tooltips**, toggle tooltip visbility.
+- **Cut**: cuts the selected text (shortcut key **CTRL X**).
+- **Copy**: copies the selected text to the system clipboard (shortcut key **CTRL C**).
+- **Paste**: pastes the clipboard text into the console (shortcut key **CTRL V**).
+- **Select all**: selects all console text.
+- **Save as HTML/XML**: saves the console display to an HTML/XML file (shortcut key **CTRL S**).
+- **Print**: opens a print dialog to print the console display.
+- **Clear**: clears the console.
+- **Restart**: restarts the console.
+- **Show/Hide modules**: toggles the visibility of the Modules/Types/Functions list box at the top-right (2).
+- **Show/Hide variables**: toggles the visibility of the Variables list box at the bottom-right (3).
+- **Show/Hide tooltips**: toggles tooltip visbility.
+- **Show/Hide editor**: toogles editor visibility. 
+
+This context menu is also accessible from the main menu bar (Views > IPython).
 
 Right-clicking a chart image displays another context menu:
 
-- **Copy Image**, copy the chart image to the system clipboard.
-- **Save Image As**, save the chart image in PNG bitmap format.
+- **Copy Image**: copies the chart image to the system clipboard.
+- **Save Image As**: saves the chart image in PNG bitmap format.
 
-Modules/Types/Functions imported into the environment are displayed in the list box at thetop-right (2). A tooltip appears when the mouse cursor hovers over a box element, displaying its docstring.
+Modules/Types/Functions imported into the environment are displayed in the list box at the top-right (2). A tooltip appears when the mouse cursor hovers over a box element, displaying its docstring.
 
 Variables are displayed in the list box at the bottom-right (3). A tooltip appears when the mouse cursor hovers over a variable, displaying its value converted to a string. 
 
@@ -106,9 +109,9 @@ This popup menu with autocomplete suggestions also appears automatically after t
    - **-p** prompt, str
    - **-i** image input to analyze, PIL.Image
    - **-pdf** input to analyze, str or pathlib.Path
-   - **-json**, result in JSON format
-   - **-model**, print current AI model
-   - **-key**, print current API key
+   - **-json** result in JSON format
+   - **-model** print current AI model
+   - **-key** print current API key
 
 **%ls**
    Lists directory contents.
@@ -123,14 +126,14 @@ This popup menu with autocomplete suggestions also appears automatically after t
       - Volume files:
 
          - .xvol: PySisyphe volume, SisypheVolume instance
-         - .nii, .hdr, .img, .nia, .nii.gz, .img.gz: NIfTI volume, SisypheVolume instance
-         - .nrrd, .nhdr: NRRD volume, SisypheVolume instance
-         - .mnc, .minc: MINC volume, SisypheVolume instance
-         - .mgh, .mgz: FreeSurfer volume, SisypheVolume instance
+         - .nii: .hdr, .img, .nia, .nii.gz, .img.gz: NIfTI volume, SisypheVolume instance
+         - .nrrd: .nhdr: NRRD volume, SisypheVolume instance
+         - .mnc: .minc: MINC volume, SisypheVolume instance
+         - .mgh: .mgz: FreeSurfer volume, SisypheVolume instance
          - .vmr: BrainVoyager volume, SisypheVolume instance
          - .vol: Sisyphe volume, SisypheVolume instance
-         - .vtk, .vti: VTK volume, SisypheVolume instance
-         - .dcm, .dicom, .ima, .nema: DICOM image, PyDICOM Dataset instance
+         - .vtk: .vti: VTK volume, SisypheVolume instance
+         - .dcm: .dicom, .ima, .nema: DICOM image, PyDICOM Dataset instance
 
       - Volume attribute files
 
@@ -186,7 +189,7 @@ This popup menu with autocomplete suggestions also appears automatically after t
 
          - .csv: CSV table format, Pandas DataFrame instance
          - .dta: Stata table format, Pandas DataFrame instance
-         - .npy, .npz: NumPy vector/array format, NumPy ndarray instance
+         - .npy: .npz: NumPy vector/array format, NumPy ndarray instance
          - .json: JSON format, dict
          - .sas7bdat: SAS table format, Pandas DataFrame instance
          - .sav: SPSS table format, Pandas DataFrame instance

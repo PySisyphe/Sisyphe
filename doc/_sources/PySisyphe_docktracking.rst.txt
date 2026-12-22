@@ -7,7 +7,7 @@ Tracking tab of the dock
 - :ref:`tracking-section-bundle-list`
 - :ref:`tracking-section-bundle-item`
 
-Streamlines/bundle are only displayed in the :ref:`page-orthogonalview:`.
+Streamlines/bundle are only displayed in the :ref:`page-orthogonalview`.
 
 This dock contains :ref:`tracking-section-tractogram` at the top and a :ref:`tracking-section-bundle-list` frame below.
 

@@ -272,7 +272,7 @@ Contents:
 
 - **Controls** 
 
-	Control populations for MR (IXI https://brain-development.org/, 581 subjects), FDG PET (118 subjects), and HMPAO SPECT (33 subjects). These files are saved in the "controls" subfolder of the PySisyphe user folder (~/.PySisyphe).
+	Images of healthy volunteers from various modalities: MR (IXI https://brain-development.org/, 581 subjects), FDG PET (118 subjects), and HMPAO SPECT (33 subjects). These files are saved in the "controls" subfolder of the PySisyphe user folder (~/.PySisyphe).
 
 - **Plugins**
 

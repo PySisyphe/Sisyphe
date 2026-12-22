@@ -9,7 +9,7 @@ Mesh tab of the dock
 - :ref:`mesh-section-mesh-tools`
 - :ref:`mesh-section-mesh-settings`
 
-Meshes are displayed only in the :ref:`page-orthogonalview:`.
+Meshes are displayed only in the :ref:`page-orthogonalview`.
 
 .. _mesh-section-mesh-list:
 
