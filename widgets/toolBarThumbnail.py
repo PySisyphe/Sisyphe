@@ -131,8 +131,8 @@ class ToolBarThumbnail(QToolBar):
         if platform == 'darwin': browser = 'finder'
         elif platform == 'win32': browser = 'file explorer'
         else: browser = 'file manager'
-        self.setToolTip('Double-click to open volume,\n'
-                        'Right-click to display popup menu,\n'
+        self.setToolTip('Double-click to open a volume,\n'
+                        'Right-click to display the context menu,\n'
                         'Drag and drop volume from {} to open it.'.format(browser))
         # Revision 11/06/2026 >
 
@@ -421,7 +421,6 @@ class ToolBarThumbnail(QToolBar):
             # < Revision 05/10/2026
             if self._compress: vol.setCompressionOn()
             # Revision 05/10/2026 >
-            # noinspection PyInconsistentReturns
             if not self.containsVolume(vol):
                 if not self.isFull():
                     widget = SisypheVolumeThumbnailButtonWidget(vol, size=self._size, thumbnail=self, views=self._views)

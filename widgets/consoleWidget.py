@@ -35,6 +35,8 @@ import pkgutil
 
 import traceback
 
+import importlib
+
 import json
 
 # < Revision 19/02/2025
@@ -47,6 +49,17 @@ from numpy import ndarray
 from numpy import issubdtype
 from numpy import number
 from numpy import argwhere
+
+from pygments.style import Style
+from pygments.token import Comment
+from pygments.token import Error
+from pygments.token import Keyword
+from pygments.token import Name
+from pygments.token import Number
+from pygments.token import Operator
+from pygments.token import Punctuation
+from pygments.token import String
+from pygments.token import Text
 
 from PyQt5.QtCore import Qt
 from PyQt5.QtCore import QPoint
@@ -72,6 +85,8 @@ import darkdetect
 
 from qtconsole.inprocess import QtInProcessKernelManager
 from qtconsole.rich_jupyter_widget import RichJupyterWidget
+from qtconsole.styles import default_dark_style_template
+from qtconsole.styles import default_light_style_template
 
 from Sisyphe.core.sisypheROI import SisypheROI
 from Sisyphe.core.sisypheSettings import SisypheSettings
@@ -93,13 +108,97 @@ __all__ = ['ConsoleWidget']
 Class hierarchy
 ~~~~~~~~~~~~~~~
 
+    - RichJupyterWidget -> RichJupyterWidget2
     - QWidget -> ConsoleWidget
 
 """
 
+class DarkStyle(Style):
+    """
+    Description
+    ~~~~~~~~~~~
+
+    Custom Pygments dark style (syntax_style / style) for syntax highlighting of Python code.
+
+    Inheritance
+    ~~~~~~~~~~~
+
+    pygments.style.Style -> DarkStyle
+
+    Creation: 15/12/2026
+    """
+    background_color = "#1E1F22"
+    highlight_color = "#26282E"
+    default_style = "#BCBEC4"
+    styles = {Text: "#BCBEC4",
+              Comment: "#7A7E85",
+              Comment.Multiline: "italic #5F826B",
+              Number: "#2AACB8",
+              String: "#6AAB73",
+              String.Doc: "italic #5F826B",
+              Keyword: "#CF8E6D",
+              Keyword.Namespace: "#CF8E6D",
+              Operator: "#BCBEC4",
+              Operator.Word: "#CF8E6D",
+              Punctuation: "#BCBEC4",
+              Name: "#BCBEC4",
+              Name.Class: "bold #BCBEC4",
+              Name.Function: "bold #FCB756",
+              Name.Builtin: "bold #B200B2",
+              Name.Decorator: "#B3AE60",
+              Error: "#F75464"}
+
+
+class LightStyle(Style):
+    """
+    Description
+    ~~~~~~~~~~~
+
+    Custom Pygments light style (syntax_style / style) for syntax highlighting of Python code.
+
+    Inheritance
+    ~~~~~~~~~~~
+
+    pygments.style.Style -> LightStyle
+
+    Creation: 15/12/2026
+    """
+    background_color = "#FFFFFF"
+    highlight_color = "#F5F8FE"
+    default_style = "#080808"
+    styles = {Text: "#080808",
+              Comment: "#8C8C8C",
+              Comment.Multiline: "italic #5A7A5E",
+              Number: "#1750EB",
+              String: "#067D17",
+              String.Doc: "italic #5A7A5E",
+              Keyword: "#0033B3",
+              Keyword.Namespace: "#0033B3",
+              Operator: "#080808",
+              Operator.Word: "#0033B3",
+              Punctuation: "#080808",
+              Name: "#080808",
+              Name.Class: "bold #080808",
+              Name.Function: "bold #B26B00",
+              Name.Builtin: "bold #871094",
+              Name.Decorator: "#9E880D",
+              Error: "#E53935"}
+
+
 class RichJupyterWidget2(RichJupyterWidget):
     """
-    Last revision: 12/11/2026
+    Description
+    ~~~~~~~~~~~
+
+    RichJupyterWidget with a custom context menu, a custom dark or light style, and new magic commands such as %gemini,
+    %packages, and %open.
+
+    Inheritance
+    ~~~~~~~~~~~
+
+    QWidget -> ... -> RichJupyterWidget -> RichJupyterWidget2
+
+    Last revision: 15/12/2026
     """
 
     # Special method
@@ -742,6 +841,46 @@ class RichJupyterWidget2(RichJupyterWidget):
 
     # Public method
 
+    # < Revision 15/12/2026
+    # add setStyle method
+    # noinspection attribute-outside-init
+    def setStyle(self, style: str = 'dark') -> None:
+        # < Revision 17/12/2026
+        # self.font_family = 'Consolas'
+        # self.font_size = 11
+        # Revision 17/12/2026 >
+        if style == 'dark':
+            bgcolor = "#1E1F22"
+            fgcolor = "#BCBEC4"
+            selection_bg = "#2B2D30"
+            in_prompt = "#6AAB73"
+            out_prompt = "#F75464"
+            pygments_style = DarkStyle
+            base_template = default_dark_style_template
+        else:
+            bgcolor = "#FFFFFF"
+            fgcolor = "#080808"
+            selection_bg = "#EBECF0"
+            in_prompt = "#067D17"
+            out_prompt = "#E53935"
+            pygments_style = LightStyle
+            base_template = default_light_style_template
+        self._highlighter._style = pygments_style
+        self._highlighter.rehighlight()
+        custom_css = base_template % dict(bgcolor=bgcolor,
+                                          fgcolor=fgcolor,
+                                          select=selection_bg,
+                                          in_prompt=in_prompt,
+                                          out_prompt=out_prompt)
+        custom_css += f"""QPlainTextEdit, 
+        QTextEdit {{background-color: {bgcolor}; 
+        color: {fgcolor};
+        font-family: '{self.font_family}';
+        font-size: {self.font_size}pt;
+        selection-background-color: {selection_bg};}}"""
+        self.style_sheet = custom_css
+    # Revision 15/12/2026 >
+
     # < Revision 22/10/2026
     # add setCustomMenu method
     def setCustomMenu(self, menu: QMenu) -> None:
@@ -772,6 +911,12 @@ class RichJupyterWidget2(RichJupyterWidget):
                     self._show_interpreter_prompt(nb)
                     return
             # Revision 24/11/2026 >
+        # < Revision 14/12/2026
+        debugger = getattr(self, '_active_debugger', None)
+        if sys.gettrace() is not None:
+            if debugger is None or not debugger.isPaused():
+                sys.settrace(None)
+        # Revision 14/12/2026 >
         super().execute(source, hidden, interactive)
     # Revision 09/12/2025 >
 
@@ -788,8 +933,10 @@ class ConsoleWidget(QWidget):
 
     QWidget -> ConsoleWidget
 
-    Last revision: 22/10/2026
+    Last revision: 17/12/2026
     """
+
+    # Class methods
 
     @classmethod
     def isDarkMode(cls) -> bool:
@@ -844,8 +991,12 @@ class ConsoleWidget(QWidget):
         # Revision 09/12/2025 >
         # Revision 01/12/2025 >
         # Revision 08/03/2025 >
-        if self.isDarkMode(): self._console.set_default_style('linux')
-        else: self._console.set_default_style('lightbg')
+        # < Revision 15/12/2026
+        # if self.isDarkMode(): self._console.set_default_style('linux')
+        # else: self._console.set_default_style('lightbg')
+        if self.isDarkMode(): self._console.setStyle('dark')
+        else: self._console.setStyle('light')
+        # Revision 15/12/2026 >
         self._console.paging = 'none'
         self._console.kernel_manager = kernel_manager = QtInProcessKernelManager()
         kernel_manager.start_kernel(show_banner=False)
@@ -962,6 +1113,9 @@ class ConsoleWidget(QWidget):
         # < Revision 21/10/2026
         self._action['ttip'] = QAction('Show/Hide tooltips', self)
         # Revision 21/10/2026 >
+        # < Revision 15/12/2026
+        self._action['editor'] = QAction('Show/Hide editor', self)
+        # Revision 15/12/2026 >
         self._action['mod'].setCheckable(True)
         self._action['glob'].setCheckable(True)
         # < Revision 21/10/2026
@@ -972,6 +1126,10 @@ class ConsoleWidget(QWidget):
         # < Revision 21/10/2026
         self._action['ttip'].setChecked(True)
         # Revision 21/10/2026 >
+        # < Revision 15/12/2026
+        self._action['editor'].setCheckable(True)
+        self._action['editor'].setChecked(True)
+        # Revision 15/12/2026 >
         self._action['main'] = QAction('PySisyphe main window as \"main\"', self)
         self._action['copy'].triggered.connect(self.copy)
         self._action['clear'].triggered.connect(self.clear)
@@ -982,6 +1140,9 @@ class ConsoleWidget(QWidget):
         # < Revision 21/10/2026
         self._action['ttip'].toggled.connect(self.setTooltipVisibility)
         # Revision 21/10/2026 >
+        # < Revision 15/12/2026
+        self._action['editor'].toggled.connect(self.setEditorVisibility)
+        # Revision 15/12/2026 >
         self._action['main'].triggered.connect(self.importMain)
 
         self._popup = QMenu()
@@ -998,6 +1159,10 @@ class ConsoleWidget(QWidget):
         # < Revision 21/10/2026
         self._popup.addAction(self._action['ttip'])
         # Revision 21/10/2026 >
+        # < Revision 15/12/2026
+        if importlib.util.find_spec('PyQt5.Qsci'):
+            self._popup.addAction(self._action['editor'])
+        # Revision 15/12/2026 >
         self._popup.addSeparator()
         # < Revision 22/10/2026
         self._menuImport = self._popup.addMenu('Import')
@@ -1070,7 +1235,8 @@ class ConsoleWidget(QWidget):
         action = QAction('SimpleITK', self)
         action.triggered.connect(lambda dummy, v=cmd: self._console.execute(v))
         self._menuImport.addAction(action)
-        self._popup.addMenu(self._menuImport)
+        self._popup.addSeparator()
+
         self._import.setMenu(self._menuImport)
         # < Revision 22/10/2026
         self._console.setCustomMenu(self._popup)
@@ -1722,6 +1888,9 @@ class ConsoleWidget(QWidget):
         except: pass
     # Revision 01/12/2025 >
 
+    # Public methods
+
+    # noinspection method-overriding
     def update(self) -> None:
         self._modules.clear()
         self._globals.clear()
@@ -1768,6 +1937,17 @@ class ConsoleWidget(QWidget):
         if v: self.setToolTip(self._tooltip)
         else: self.setToolTip('')
     # Revision 21/10/2026 >
+
+    # < Revision 15/12/2026
+    # add setEditorVisibility method
+    # noinspection unresolved-references
+    def setEditorVisibility(self, v: bool = True) -> None:
+        parent = self.parent()
+        if parent:
+            if isinstance(parent, QSplitter):
+                editor = parent.widget(0)
+                editor.setVisible(v)
+    # Revision 15/12/2026 >
 
     def setModuleVisibility(self, v: bool = True) -> None:
         self._modules.setVisible(v)
@@ -1847,14 +2027,20 @@ class ConsoleWidget(QWidget):
             self.pushVariables(v)
             self.update()
 
-    # noinspection method-overriding
-    def setFont(self, font: QFont) -> None:
-        # noinspection PyProtectedMember
-        self._console._set_font(font)
-
+    # noinspection protected-member
     def setMainWindow(self, w: WindowSisyphe) -> None:
         from Sisyphe.gui.windowSisyphe import WindowSisyphe
-        if isinstance(w, WindowSisyphe): self._mainwindow = w
+        if isinstance(w, WindowSisyphe):
+            self._mainwindow = w
+            # < Revision 17/12/2026
+            # self._console.font_size = w.font().pointSize()
+            font = QFont('Consolas', w.font().pointSize())
+            self._console.font_family = 'Consolas'
+            self._console.font_size = w.font().pointSize()
+            self._console._set_font(font)
+            if self.isDarkMode(): self._console.setStyle('dark')
+            else: self._console.setStyle('light')
+            # Revision 17/12/2026 >
         else: raise TypeError('parameter type {} is not WindowSisyphe.'.format(type(w)))
 
     def getMainWindow(self) -> WindowSisyphe:

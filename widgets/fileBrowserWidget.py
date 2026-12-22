@@ -47,6 +47,12 @@ from shutil import copy
 from shutil import copytree
 from shutil import move
 from shutil import rmtree
+from shutil import make_archive
+from shutil import unpack_archive
+
+from tempfile import TemporaryDirectory
+
+from gzip import decompress
 
 from PyQt5.QtCore import Qt
 from PyQt5.QtCore import QDir
@@ -379,7 +385,7 @@ class FileBrowserWidget(QWidget):
     QWidget -> FileBrowserWidget
 
     Creation: 09/02/2026
-    Last revision: 28/10/2026
+    Last revision: 15/12/2026
     """
 
     # Special method
@@ -652,6 +658,11 @@ class FileBrowserWidget(QWidget):
         self.actions['paste'].setShortcut('Ctrl+V')
         self.actions['selectall'] = QAction('Select All')
         self.actions['selectall'].setShortcut('Ctrl+A')
+        # < Revision 16/12/2026
+        self.actions['extract'] = QAction('Extract archive')
+        self.actions['dirzip'] = QAction('Compress folder...')
+        self.actions['fileszip'] = QAction('Compress files...')
+        # Revision 16/12/2026 >
         self.actions['open'].triggered.connect(lambda _: self._open())
         self.actions['explorer'].triggered.connect(self._openExplorer)
         self.actions['user'].triggered.connect(self._userFolder)
@@ -676,6 +687,11 @@ class FileBrowserWidget(QWidget):
         self.actions['cutf'].triggered.connect(self._cutFile)
         self.actions['paste'].triggered.connect(self._paste)
         self.actions['selectall'].triggered.connect(self._selectAll)
+        # < Revision 16/12/2026
+        self.actions['extract'].triggered.connect(self._extract)
+        self.actions['dirzip'].triggered.connect(self._folderCompress)
+        self.actions['fileszip'].triggered.connect(self._filesCompress)
+        # Revision 16/12/2026 >
 
         self._filters = QMenu(title='File extension filtering')
         self.actions['fall'] = QAction('No filter (*)')
@@ -713,6 +729,11 @@ class FileBrowserWidget(QWidget):
 
         self._listfiles.addAction(self.actions['copyf'])
         self._listfiles.addAction(self.actions['cutf'])
+
+        # < Revision 15/12/2026
+        self._menuFolders = None
+        self._menuFiles = None
+        # Revision 15/12/2026 >
 
         # Icons
 
@@ -1273,7 +1294,6 @@ class FileBrowserWidget(QWidget):
                 return
                 # Revision 19/02/2026 >
             # as text
-            # noinspection PyUnusedLocal
             self._tabVisibility(text=True, image=True)
             self._preview.setCurrentIndex(2)
             self._btocr.setVisible(False)
@@ -1319,8 +1339,13 @@ class FileBrowserWidget(QWidget):
                 self._imagepreview.draw_idle()
             else: self._tabVisibility(text=True)
 
-    def _popupFolder(self, pos: QPoint) -> None:
-        index = self._treedir.indexAt(pos)
+    def _popupFolder(self, pos: QPoint, menubar: bool = False) -> QMenu | None:
+        # < Revision 15/12/2026
+        if pos: index = self._treedir.indexAt(pos)
+        else:
+            index = self._treedir.selectedIndexes()
+            if len(index) > 0: index = index[0]
+        # Revision 15/12/2026 >
         if index:
             popup = QMenu(self._treedir)
             if self._clipboard:
@@ -1338,16 +1363,29 @@ class FileBrowserWidget(QWidget):
             popup.addAction(self.actions['user'])
             popup.addAction(self.actions['template'])
             # Revision 16/06/2026 >
-            popup.exec_(self._treedir.mapToGlobal(pos))
+            # < Revision 15/12/2026
+            # popup.exec_(self._treedir.mapToGlobal(pos))
+            # < Revision 16/12/2026
+            popup.addSeparator()
+            popup.addAction(self.actions['dirzip'])
+            # Revision 16/12/2026 >
+            if menubar:
+                self._menuFolders = popup
+                return self._menuFolders
+            else:
+                popup.exec_(self._treedir.mapToGlobal(pos))
+                return None
+            # Revision 15/12/2026 >
+        else: return None
 
     # noinspection unresolved-references
-    def _popupFiles(self, pos: QPoint) -> None:
+    def _popupFiles(self, pos: QPoint | None, menubar: bool = False) -> QMenu | None:
         sindex = self._listfiles.selectedIndexes()
         popup = QMenu(self._listfiles)
         popup.addMenu(self._filters)
         if len(sindex) > 0:
             try: filename = abspath(self._listfiles.model().data(sindex[0], Qt.UserRole))
-            except: return
+            except: return None
             ext = splitext(filename)[1]
             if ext in ('.xlabels', '.nii', '.hdr', '.img', '.nia', '.nrrd', '.nhdr', '.mnc',
                        '.minc', '.mgh', '.mgz', '.vol', '.vmr', '.vtk', '.vti', '.xmodel',
@@ -1376,6 +1414,12 @@ class FileBrowserWidget(QWidget):
             popup.addSeparator()
             popup.addAction(self.actions['rename2'])
             popup.addAction(self.actions['remove'])
+            # < Revision 16/12/2026
+            popup.addSeparator()
+            if ext in ('.gz', '.tar', '.zip'):
+                popup.addAction(self.actions['extract'])
+            popup.addAction(self.actions['fileszip'])
+            # Revision 16/12/2026 >
         else:
             if self._clipboard:
                 popup.addAction(self.actions['paste'])
@@ -1385,7 +1429,15 @@ class FileBrowserWidget(QWidget):
             popup.addAction(self.actions['folder'])
             popup.addSeparator()
             popup.addAction(self.actions['explorer'])
-        popup.exec_(self._listfiles.mapToGlobal(pos))
+        # < Revision 15/12/2026
+        # popup.exec_(self._listfiles.mapToGlobal(pos))
+        if menubar:
+            self._menuFiles = popup
+            return self._menuFiles
+        else:
+            popup.exec_(self._listfiles.mapToGlobal(pos))
+            return None
+        # Revision 15/12/2026 >
 
     def _popupTable(self, pos: QPoint) -> None:
         popup = QMenu()
@@ -1485,6 +1537,16 @@ class FileBrowserWidget(QWidget):
                 self._mainWindow.datasetDicom(filename)
                 return
                 # Revision 12/05/2026 >
+            elif ext == '.py':
+                editor = self._mainWindow.getEditor()
+                if editor:
+                    # noinspection protected-member
+                    editor._jedieditor.openFile(filename)
+                    self._mainWindow.showConsole()
+                console = self._mainWindow.getConsole()
+                if console:
+                    # noinspection protected-member
+                    console._action['editor'].setChecked(True)
             if v:
                 self._mainWindow.addVolume(v)
                 wait.close()
@@ -1996,6 +2058,98 @@ class FileBrowserWidget(QWidget):
 
     def _selectAll(self) -> None:
         self._listfiles.selectAll()
+
+    # < Revision 16/12/2026
+    # add _extract method
+    # noinspection unresolved-references
+    def _extract(self) -> None:
+        indexes = self._listfiles.selectedIndexes()
+        if indexes:
+            if len(indexes) > 0:
+                wait = DialogWait()
+                wait.open()
+                for index in indexes[::3]:
+                    path = abspath(self._listfiles.model().data(index, Qt.UserRole))
+                    base, ext = splitext(path)
+                    if not wait.isVisible(): wait.show()
+                    try:
+                        if ext in ('.zip', '.tar'):
+                            wait.setInformationText(f'Extract {basename(path)}')
+                            unpack_archive(path, base)
+                        elif ext == '.gz':
+                            wait.setInformationText(f'Extract {basename(path)}')
+                            with open(path, 'rb') as fin, open(base, 'wb') as fout:
+                                buff = decompress(fin.read())
+                                fout.write(buff)
+                    except:
+                        wait.hide()
+                        messageBox(self,
+                                   'Extract archive',
+                                   f'Failed to extract {basename(path)}',
+                                   QMessageBox.Icon.Critical)
+                wait.close()
+    # Revision 16/12/2026 >
+
+    # < Revision 16/12/2026
+    # add _folderCompress method
+    def _folderCompress(self) -> None:
+        index = self._treedir.selectedIndexes()
+        if index:
+            index = index[0]
+            p = Path(self._filemodel.filePath(index))
+            if len(p.parts) > 2:
+                filename = join(p.parents[0], p.parts[-1] + '.zip')
+                filename = QFileDialog.getSaveFileName(self, 'Compress to ZIP archive', filename,
+                                                       filter='ZIP archive (*.zip)')[0]
+                if filename:
+                    wait = DialogWait()
+                    wait.open()
+                    wait.setInformationText(f'Compress to {basename(filename)}')
+                    path = str(p)
+                    try: make_archive(splitext(filename)[0], 'zip', path)
+                    except:
+                        wait.hide()
+                        messageBox(self,
+                                   'Compress to ZIP archive',
+                                   f'Failed to compress.',
+                                   QMessageBox.Icon.Critical)
+                    wait.close()
+            else:
+                messageBox(self,
+                           'Compress to ZIP archive',
+                           f'Permission denied to compress a root subfolder.',
+                           QMessageBox.Icon.Information)
+    # Revision 16/12/2026 >
+
+    # < Revision 16/12/2026
+    # add _filesCompress method
+    # noinspection unresolved-references
+    def _filesCompress(self) -> None:
+        indexes = self._listfiles.selectedIndexes()
+        if indexes:
+            if len(indexes) > 0:
+                filename = splitext(self._listfiles.model().data(indexes[0], Qt.UserRole))[0] + '.zip'
+                filename = QFileDialog.getSaveFileName(self, 'Compress to ZIP archive', filename,
+                                                       filter='ZIP archive (*.zip)')[0]
+                if filename:
+                    wait = DialogWait()
+                    wait.open()
+                    wait.setInformationText(f'Compress to {basename(filename)}')
+                    with TemporaryDirectory() as tmp:
+                        tmp = Path(tmp)
+                        for index in indexes[::3]:
+                            src = Path(self._listfiles.model().data(index, Qt.UserRole))
+                            copy(src, tmp)
+                        try: make_archive(splitext(filename)[0], 'zip', tmp)
+                        except:
+                            wait.hide()
+                            messageBox(self,
+                                       'Compress to ZIP archive',
+                                       f'Failed to compress.',
+                                       QMessageBox.Icon.Critical)
+                    wait.close()
+
+    # Revision 16/12/2026 >
 
     # Public methods
 
