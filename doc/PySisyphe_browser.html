@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>File browser &mdash; Sisyphe 0.9 documentation</title>
+  <title>File browser &mdash; PySisyphe 1.18.06 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=049aceee"></script>
+      <script src="_static/documentation_options.js?v=7decf298"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -32,7 +32,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            Sisyphe
+            PySisyphe
               <img src="_static/logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -61,6 +61,7 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">File browser</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshot manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_ipython.html">IPython console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_editor.html">Python editor</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroi.html">ROI tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroitools.html">ROI Tools tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockmesh.html">Mesh tab of the dock</a></li>
@@ -90,7 +91,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">Sisyphe</a>
+          <a href="index.html">PySisyphe</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -132,14 +133,16 @@
 <li><p><strong>Open current folder in file explorer/finder</strong>: open the selected folder in File Explorer (Windows) or the Finder (MacOS).</p></li>
 <li><p><strong>Go to user folder</strong>: select the user folder (~/.PySisyphe) and scroll to it in the directory tree.</p></li>
 <li><p><strong>Go to template folder</strong>, select the PySisyphe template folder and scroll to it in the directory tree.</p></li>
+<li><p><strong>Compress folder…</strong>, compress the selected folder into a ZIP archive. A save dialog box opens so you can edit the archive name. The default archive name is the folder name with the “.zip” extension appended, saved in the parent folder. It is not possible to compress directories located at the root.</p></li>
 </ul>
 </div></blockquote>
+<p>This context menu is also available in the menu bar (Views &gt; File Browser &gt; Folders).</p>
 <p>The folders area supports drag-and-drop from both the folders and files area, as well as from Windows File Explorer and MacOS Finder.</p>
 <ol class="arabic simple" start="2">
 <li><p>The files area lists the files contained in the directory selected in the folders area (1).</p></li>
 </ol>
 <p>Left-click a file icon to select it and display a preview of its contents in the preview area on the right. You can select multiple files at once.</p>
-<p>Double-click a file to open it in the <a class="reference internal" href="PySisyphe_thumbnailbar.html#page-thumbnailbar"><span class="std std-ref">Thumbnail bar</span></a>. The following formats are supported: PySisyphe volume (.xvol), Nifti volume (.nii, .hdr, .img, .nia, .nii.gz, .img.gz), Nrrd volume (.nrrd, .nhdr), Minc volume (.mnc, .minc), FreeSurfer volume (.mgh, .mgz), Sisyphe volume (.vol), VTK volume (.vtk, .vti), BrainVoyager volume (.vmr). Files with the .xlabels extension open in the <a class="reference internal" href="PySisyphe_File.html#menu-section-editlabels"><span class="std std-ref">Edit volume labels</span></a> dialog box. Files with the .xmodel extension open in the <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-glm-model"><span class="std std-ref">General linear model definition</span></a> dialog box. Files with the .xwflow extension open in the <a class="reference internal" href="PySisyphe_Functions.html#menu-section-workflow"><span class="std std-ref">Workflow processing</span></a> dialog box. Files with the .xdcm extension open in the <a class="reference internal" href="PySisyphe_File.html#menu-section-xmldcm"><span class="std std-ref">XML Dicom attributes</span></a> dialog box. Finally, DICOM files (.dcm, .dicom, .nema) open in the <a class="reference internal" href="PySisyphe_File.html#menu-section-dcmdataset"><span class="std std-ref">DICOM dataset</span></a> dialog box.</p>
+<p>Double-click a file to open it in the <a class="reference internal" href="PySisyphe_thumbnailbar.html#page-thumbnailbar"><span class="std std-ref">Thumbnail bar</span></a>. The following formats are supported: <strong>PySisyphe volume (.xvol)</strong>, <strong>Nifti volume (.nii, .hdr, .img, .nia, .nii.gz, .img.gz)</strong>, <strong>Nrrd volume (.nrrd, .nhdr)</strong>, <strong>Minc volume (.mnc, .minc)</strong>, <strong>FreeSurfer volume (.mgh, .mgz)</strong>, <strong>Sisyphe volume (.vol)</strong>, <strong>VTK volume (.vtk, .vti)</strong>, <strong>BrainVoyager volume (.vmr)</strong>. Files with the <strong>.xlabels</strong> extension open in the <a class="reference internal" href="PySisyphe_File.html#menu-section-editlabels"><span class="std std-ref">Edit volume labels</span></a> dialog box. Files with the <strong>.xmodel</strong> extension open in the <a class="reference internal" href="PySisyphe_Mapping.html#menu-section-glm-model"><span class="std std-ref">General linear model definition</span></a> dialog box. Files with the <strong>.xwflow</strong> extension open in the <a class="reference internal" href="PySisyphe_Functions.html#menu-section-workflow"><span class="std std-ref">Workflow processing</span></a> dialog box. Files with the <strong>.xdcm extension</strong> open in the <a class="reference internal" href="PySisyphe_File.html#menu-section-xmldcm"><span class="std std-ref">XML Dicom attributes</span></a> dialog box. <strong>DICOM files</strong> (.dcm, .dicom, .nema) open in the <a class="reference internal" href="PySisyphe_File.html#menu-section-dcmdataset"><span class="std std-ref">DICOM dataset</span></a> dialog box. Finally, <strong>Python sources</strong> (.py) open in the <a class="reference internal" href="PySisyphe_editor.html#page-editor"><span class="std std-ref">Python editor</span></a>.</p>
 <p>Right-click a file to open a context menu with the following options:</p>
 <blockquote>
 <div><ul class="simple">
@@ -157,9 +160,12 @@
 <li><p><strong>Paste</strong>: paste the copied or cut file(s) or folder into the current folder.</p></li>
 <li><p><strong>Select all</strong>: select all files in the current folder.</p></li>
 <li><p><strong>New folder</strong>: create a new folder inside the current folder.</p></li>
-<li><p><strong>Open current folder in file explorer/finder</strong>: open the current folderin File Explorer (Windows) or Finder (macOS).</p></li>
+<li><p><strong>Open current folder in file explorer/finder</strong>: open the current folder in File Explorer (Windows) or Finder (macOS).</p></li>
+<li><p><strong>Extract archive</strong>: extract the selected archive (<a href="#id1"><span class="problematic" id="id2">*</span></a>.zip, <a href="#id3"><span class="problematic" id="id4">*</span></a>.tar, <a href="#id5"><span class="problematic" id="id6">*</span></a>.gz). The extracted files are saved in a folder with the same name as the archive. This folder is created in the current directory.</p></li>
+<li><p><strong>Compress files…</strong>: compress the selected files into a ZIP archive. A save dialog box opens so you can edit the archive name. The default archive name is the first selected file name with the “.zip” extension appended, saved in the same folder.</p></li>
 </ul>
 </div></blockquote>
+<p>This context menu is also available in the menu bar (Views &gt; File Browser &gt; Files).</p>
 <p>The files area supports drag-and-drop from both the folder and files area, as well as to and from Windows File Explorer and macOS Finder.</p>
 <ol class="arabic simple" start="3">
 <li><p>The preview area displays a preview of the selected file’s contents. Four previews modes are available depending on the file type: text, table, image, or XML source.</p></li>

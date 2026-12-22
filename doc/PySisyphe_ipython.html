@@ -6,20 +6,20 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IPython console &mdash; Sisyphe 0.9 documentation</title>
+  <title>IPython console &mdash; PySisyphe 1.18.06 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=049aceee"></script>
+      <script src="_static/documentation_options.js?v=7decf298"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="ROI tab of the dock" href="PySisyphe_dockroi.html" />
+    <link rel="next" title="Python editor" href="PySisyphe_editor.html" />
     <link rel="prev" title="Screenshot manager" href="PySisyphe_screenshots.html" /> 
 </head>
 
@@ -32,7 +32,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            Sisyphe
+            PySisyphe
               <img src="_static/logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -64,6 +64,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#most-popular-commands">Most popular commands</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_editor.html">Python editor</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroi.html">ROI tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroitools.html">ROI Tools tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockmesh.html">Mesh tab of the dock</a></li>
@@ -93,7 +94,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">Sisyphe</a>
+          <a href="index.html">PySisyphe</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -117,27 +118,29 @@
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
-<p>A fully functional IPython console (Jupyter 5.4.0) is available in the “IPython” tab of the central area (see <a class="reference external" href="https://ipython.org/get-started/">IPython command tutorial</a>, and the <a class="reference external" href="https://ipython.readthedocs.io/en/stable/">IPython documentation</a>).</p>
+<p>A fully functional IPython console (Jupyter 5.4.0) is available at the bottom of the “IPython” tab, below the <a class="reference internal" href="PySisyphe_editor.html#page-editor"><span class="std std-ref">Python editor</span></a>, in the central area (see <a class="reference external" href="https://ipython.org/get-started/">IPython command tutorial</a>, and the <a class="reference external" href="https://ipython.readthedocs.io/en/stable/">IPython documentation</a>). You can change the relative size of the console and the editor by dragging the divider between them with the mouse.</p>
 <p>The command line is located on the left (1). Right-clicking displays a context menu:</p>
 <ul class="simple">
-<li><p><strong>Cut</strong>, cut the selected text.</p></li>
-<li><p><strong>Copy</strong>, copy the selected text to the system clipboard.</p></li>
-<li><p><strong>Paste</strong>, paste the clipboard text into the console.</p></li>
-<li><p><strong>Select all</strong>, select all console text.</p></li>
-<li><p><strong>Save as HTML/XML</strong>, save the console display to an HTML/XML file.</p></li>
-<li><p><strong>Print</strong>, open a print dialog to print the console display.</p></li>
-<li><p><strong>Clear</strong>, clear the console.</p></li>
-<li><p><strong>Restart</strong>, restart the console.</p></li>
-<li><p><strong>Show/Hide modules</strong>, toggle the visibility of the Modules/Types/Functions list box at the top-right (2).</p></li>
-<li><p><strong>Show/Hide variables</strong>, toggle the visibility of the Variables list box at the bottom-right (3).</p></li>
-<li><p><strong>Show/Hide tooltips</strong>, toggle tooltip visbility.</p></li>
+<li><p><strong>Cut</strong>: cuts the selected text (shortcut key <strong>CTRL X</strong>).</p></li>
+<li><p><strong>Copy</strong>: copies the selected text to the system clipboard (shortcut key <strong>CTRL C</strong>).</p></li>
+<li><p><strong>Paste</strong>: pastes the clipboard text into the console (shortcut key <strong>CTRL V</strong>).</p></li>
+<li><p><strong>Select all</strong>: selects all console text.</p></li>
+<li><p><strong>Save as HTML/XML</strong>: saves the console display to an HTML/XML file (shortcut key <strong>CTRL S</strong>).</p></li>
+<li><p><strong>Print</strong>: opens a print dialog to print the console display.</p></li>
+<li><p><strong>Clear</strong>: clears the console.</p></li>
+<li><p><strong>Restart</strong>: restarts the console.</p></li>
+<li><p><strong>Show/Hide modules</strong>: toggles the visibility of the Modules/Types/Functions list box at the top-right (2).</p></li>
+<li><p><strong>Show/Hide variables</strong>: toggles the visibility of the Variables list box at the bottom-right (3).</p></li>
+<li><p><strong>Show/Hide tooltips</strong>: toggles tooltip visbility.</p></li>
+<li><p><strong>Show/Hide editor</strong>: toogles editor visibility.</p></li>
 </ul>
+<p>This context menu is also accessible from the main menu bar (Views &gt; IPython).</p>
 <p>Right-clicking a chart image displays another context menu:</p>
 <ul class="simple">
-<li><p><strong>Copy Image</strong>, copy the chart image to the system clipboard.</p></li>
-<li><p><strong>Save Image As</strong>, save the chart image in PNG bitmap format.</p></li>
+<li><p><strong>Copy Image</strong>: copies the chart image to the system clipboard.</p></li>
+<li><p><strong>Save Image As</strong>: saves the chart image in PNG bitmap format.</p></li>
 </ul>
-<p>Modules/Types/Functions imported into the environment are displayed in the list box at thetop-right (2). A tooltip appears when the mouse cursor hovers over a box element, displaying its docstring.</p>
+<p>Modules/Types/Functions imported into the environment are displayed in the list box at the top-right (2). A tooltip appears when the mouse cursor hovers over a box element, displaying its docstring.</p>
 <p>Variables are displayed in the list box at the bottom-right (3). A tooltip appears when the mouse cursor hovers over a variable, displaying its value converted to a string.</p>
 <ul class="simple">
 <li><p>Double-clicking on a SisypheVolume, sitkImage (see <a class="reference external" href="https://simpleitk.org/doxygen/v2_5/html/classitk_1_1simple_1_1Image.html">SimpleITK Image class</a>), ANTsImage (see <a class="reference external" href="https://antspy.readthedocs.io/en/latest/core.html">ANTs Image class</a>), vtkImageData (see <a class="reference external" href="https://vtk.org/doc/nightly/html/classvtkImageData.html">VTK Image class</a>), or ndarray variable (see <a class="reference external" href="https://antspy.readthedocs.io/en/latest/core.html">Numpy ndarray class</a>) opens it in the thumbnail bar.</p></li>
@@ -208,9 +211,9 @@ The Gemini AI model and API key are configured in the “General” section of t
 <li><p><strong>-p</strong> prompt, str</p></li>
 <li><p><strong>-i</strong> image input to analyze, PIL.Image</p></li>
 <li><p><strong>-pdf</strong> input to analyze, str or pathlib.Path</p></li>
-<li><p><strong>-json</strong>, result in JSON format</p></li>
-<li><p><strong>-model</strong>, print current AI model</p></li>
-<li><p><strong>-key</strong>, print current API key</p></li>
+<li><p><strong>-json</strong> result in JSON format</p></li>
+<li><p><strong>-model</strong> print current AI model</p></li>
+<li><p><strong>-key</strong> print current API key</p></li>
 </ul>
 </dd>
 <dt><strong>%ls</strong></dt><dd><p>Lists directory contents.</p>
@@ -224,14 +227,14 @@ The Gemini AI model and API key are configured in the “General” section of t
 <blockquote>
 <div><ul class="simple">
 <li><p>.xvol: PySisyphe volume, SisypheVolume instance</p></li>
-<li><p>.nii, .hdr, .img, .nia, .nii.gz, .img.gz: NIfTI volume, SisypheVolume instance</p></li>
-<li><p>.nrrd, .nhdr: NRRD volume, SisypheVolume instance</p></li>
-<li><p>.mnc, .minc: MINC volume, SisypheVolume instance</p></li>
-<li><p>.mgh, .mgz: FreeSurfer volume, SisypheVolume instance</p></li>
+<li><p>.nii: .hdr, .img, .nia, .nii.gz, .img.gz: NIfTI volume, SisypheVolume instance</p></li>
+<li><p>.nrrd: .nhdr: NRRD volume, SisypheVolume instance</p></li>
+<li><p>.mnc: .minc: MINC volume, SisypheVolume instance</p></li>
+<li><p>.mgh: .mgz: FreeSurfer volume, SisypheVolume instance</p></li>
 <li><p>.vmr: BrainVoyager volume, SisypheVolume instance</p></li>
 <li><p>.vol: Sisyphe volume, SisypheVolume instance</p></li>
-<li><p>.vtk, .vti: VTK volume, SisypheVolume instance</p></li>
-<li><p>.dcm, .dicom, .ima, .nema: DICOM image, PyDICOM Dataset instance</p></li>
+<li><p>.vtk: .vti: VTK volume, SisypheVolume instance</p></li>
+<li><p>.dcm: .dicom, .ima, .nema: DICOM image, PyDICOM Dataset instance</p></li>
 </ul>
 </div></blockquote>
 </li>
@@ -311,7 +314,7 @@ The Gemini AI model and API key are configured in the “General” section of t
 <div><ul class="simple">
 <li><p>.csv: CSV table format, Pandas DataFrame instance</p></li>
 <li><p>.dta: Stata table format, Pandas DataFrame instance</p></li>
-<li><p>.npy, .npz: NumPy vector/array format, NumPy ndarray instance</p></li>
+<li><p>.npy: .npz: NumPy vector/array format, NumPy ndarray instance</p></li>
 <li><p>.json: JSON format, dict</p></li>
 <li><p>.sas7bdat: SAS table format, Pandas DataFrame instance</p></li>
 <li><p>.sav: SPSS table format, Pandas DataFrame instance</p></li>
@@ -371,7 +374,7 @@ The Gemini AI model and API key are configured in the “General” section of t
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="PySisyphe_screenshots.html" class="btn btn-neutral float-left" title="Screenshot manager" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="PySisyphe_dockroi.html" class="btn btn-neutral float-right" title="ROI tab of the dock" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="PySisyphe_editor.html" class="btn btn-neutral float-right" title="Python editor" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

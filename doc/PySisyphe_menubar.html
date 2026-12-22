@@ -6,14 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menubar &mdash; Sisyphe 0.9 documentation</title>
+  <title>Menubar &mdash; PySisyphe 1.18.06 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=049aceee"></script>
+      <script src="_static/documentation_options.js?v=7decf298"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -32,7 +32,7 @@
           
           
           <a href="index.html" class="icon icon-home">
-            Sisyphe
+            PySisyphe
               <img src="_static/logo.png" class="logo" alt="Logo"/>
           </a>
 <div role="search">
@@ -61,6 +61,7 @@
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_browser.html">File browser</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_screenshots.html">Screenshot manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_ipython.html">IPython console</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PySisyphe_editor.html">Python editor</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroi.html">ROI tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockroitools.html">ROI Tools tab of the dock</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PySisyphe_dockmesh.html">Mesh tab of the dock</a></li>
@@ -101,7 +102,7 @@
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="index.html">Sisyphe</a>
+          <a href="index.html">PySisyphe</a>
       </nav>
 
       <div class="wy-nav-content">
@@ -414,15 +415,24 @@
 <section id="views">
 <span id="menu-section-views"></span><h2>Views<a class="headerlink" href="#views" title="Link to this heading"></a></h2>
 <blockquote>
-<div><ul class="simple">
+<div><ul>
 <li><p><a class="reference internal" href="PySisyphe_sliceview.html#slice-section-popup"><span class="std std-ref">Slice view</span></a> &gt;</p></li>
 <li><p><a class="reference internal" href="PySisyphe_orthogonalview.html#ortho-section-popup"><span class="std std-ref">Orthogonal view</span></a> &gt;</p></li>
 <li><p><a class="reference internal" href="PySisyphe_synchronizedview.html#synchro-section-popup"><span class="std std-ref">Synchronize view</span></a> &gt;</p></li>
 <li><p><a class="reference internal" href="PySisyphe_projectionview.html#proj-section-popup"><span class="std std-ref">Projection view</span></a> &gt;</p></li>
 <li><p><a class="reference internal" href="PySisyphe_multicomponentview.html#multi-section-popup"><span class="std std-ref">Multi-component view</span></a> &gt;</p></li>
 <li><p><a class="reference internal" href="PySisyphe_database.html#page-database"><span class="std std-ref">Database</span></a> &gt;</p></li>
+<li><p><a class="reference internal" href="PySisyphe_browser.html#page-browser"><span class="std std-ref">File browser</span></a> &gt;</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Folders &gt;</p></li>
+<li><p>Files &gt;</p></li>
+</ul>
+</div></blockquote>
+</li>
 <li><p><a class="reference internal" href="PySisyphe_screenshots.html#page-screenshots"><span class="std std-ref">Screenshots</span></a> &gt;</p></li>
 <li><p><a class="reference internal" href="PySisyphe_ipython.html#page-ipython"><span class="std std-ref">IPython</span></a> &gt;</p></li>
+<li><p><a class="reference internal" href="PySisyphe_editor.html#page-editor"><span class="std std-ref">Python editor</span></a> &gt;</p></li>
 </ul>
 </div></blockquote>
 </section>
@@ -449,31 +459,32 @@
 <li><p><a class="reference internal" href="PySisyphe_Window.html#menu-section-browser"><span class="std std-ref">File browser</span></a></p></li>
 <li><p><a class="reference internal" href="PySisyphe_Window.html#menu-section-screenshots"><span class="std std-ref">Screenshots</span></a></p></li>
 <li><p><a class="reference internal" href="PySisyphe_Window.html#menu-section-ipython"><span class="std std-ref">IPython</span></a></p></li>
+<li><p><a class="reference internal" href="PySisyphe_editor.html#page-editor"><span class="std std-ref">Python editor</span></a></p></li>
 </ul>
 </div></blockquote>
 </section>
 <section id="keyboard-shortcuts">
 <span id="menu-section-shortcuts"></span><h2>Keyboard Shortcuts<a class="headerlink" href="#keyboard-shortcuts" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>CTRL O                <a class="reference internal" href="PySisyphe_File.html#menu-section-open"><span class="std std-ref">Open…</span></a></p></li>
-<li><p>CTRL S                <a class="reference internal" href="PySisyphe_File.html#menu-section-save"><span class="std std-ref">Save</span></a></p></li>
-<li><p>Del                   <a class="reference internal" href="PySisyphe_File.html#menu-section-close"><span class="std std-ref">Close</span></a></p></li>
-<li><p>CTRL ?                <a class="reference internal" href="PySisyphe_File.html#menu-section-attributes"><span class="std std-ref">Edit attributes…</span></a></p></li>
-<li><p>CTRL -                <a class="reference internal" href="PySisyphe_Window.html#menu-section-minimize"><span class="std std-ref">Minimize</span></a></p></li>
-<li><p>CTRL +                <a class="reference internal" href="PySisyphe_Window.html#menu-section-maximize"><span class="std std-ref">Maximize</span></a></p></li>
-<li><p>CTRL Right    <a class="reference internal" href="PySisyphe_Window.html#menu-section-nexttab"><span class="std std-ref">Next tab</span></a></p></li>
-<li><p>CTRL Left             <a class="reference internal" href="PySisyphe_Window.html#menu-section-previoustab"><span class="std std-ref">Previous tab</span></a></p></li>
-<li><p>Tab                   <a class="reference internal" href="PySisyphe_Window.html#menu-section-showdock"><span class="std std-ref">Show/Hide Dock</span></a></p></li>
-<li><p>F1                    <a class="reference internal" href="PySisyphe_Window.html#menu-section-sliceview"><span class="std std-ref">Slice view</span></a></p></li>
-<li><p>F2                    <a class="reference internal" href="PySisyphe_Window.html#menu-section-orthogonalview"><span class="std std-ref">Orthogonal view</span></a></p></li>
-<li><p>F3                    <a class="reference internal" href="PySisyphe_Window.html#menu-section-synchronizedview"><span class="std std-ref">Synchronized view</span></a></p></li>
-<li><p>F4                    <a class="reference internal" href="PySisyphe_Window.html#menu-section-projectionview"><span class="std std-ref">Projection view</span></a></p></li>
-<li><p>F5                    <a class="reference internal" href="PySisyphe_Window.html#menu-section-multiview"><span class="std std-ref">Multi-component view</span></a></p></li>
-<li><p>F6                    <a class="reference internal" href="PySisyphe_Window.html#menu-section-database"><span class="std std-ref">Database</span></a></p></li>
-<li><p>F7                    <a class="reference internal" href="PySisyphe_Window.html#menu-section-browser"><span class="std std-ref">File browser</span></a></p></li>
-<li><p>F8                    <a class="reference internal" href="PySisyphe_Window.html#menu-section-screenshots"><span class="std std-ref">Screenshots</span></a></p></li>
-<li><p>F9                    <a class="reference internal" href="PySisyphe_Window.html#menu-section-ipython"><span class="std std-ref">IPython</span></a></p></li>
-<li><p>F11                   <a class="reference internal" href="PySisyphe_Window.html#menu-section-fullscreen"><span class="std std-ref">Full screen</span></a></p></li>
+<li><p><strong>CTRL O</strong>            <a class="reference internal" href="PySisyphe_File.html#menu-section-open"><span class="std std-ref">Open…</span></a></p></li>
+<li><p><strong>CTRL S</strong>            <a class="reference internal" href="PySisyphe_File.html#menu-section-save"><span class="std std-ref">Save</span></a></p></li>
+<li><p><strong>Del</strong>                       <a class="reference internal" href="PySisyphe_File.html#menu-section-close"><span class="std std-ref">Close</span></a></p></li>
+<li><p><strong>CTRL ?</strong>            <a class="reference internal" href="PySisyphe_File.html#menu-section-attributes"><span class="std std-ref">Edit attributes…</span></a></p></li>
+<li><p><strong>CTRL -</strong>            <a class="reference internal" href="PySisyphe_Window.html#menu-section-minimize"><span class="std std-ref">Minimize</span></a></p></li>
+<li><p><strong>CTRL +</strong>            <a class="reference internal" href="PySisyphe_Window.html#menu-section-maximize"><span class="std std-ref">Maximize</span></a></p></li>
+<li><p><strong>CTRL Right</strong>        <a class="reference internal" href="PySisyphe_Window.html#menu-section-nexttab"><span class="std std-ref">Next tab</span></a></p></li>
+<li><p><strong>CTRL Left</strong>         <a class="reference internal" href="PySisyphe_Window.html#menu-section-previoustab"><span class="std std-ref">Previous tab</span></a></p></li>
+<li><p><strong>Tab</strong>                       <a class="reference internal" href="PySisyphe_Window.html#menu-section-showdock"><span class="std std-ref">Show/Hide Dock</span></a></p></li>
+<li><p><strong>F1</strong>                        <a class="reference internal" href="PySisyphe_Window.html#menu-section-sliceview"><span class="std std-ref">Slice view</span></a></p></li>
+<li><p><strong>F2</strong>                        <a class="reference internal" href="PySisyphe_Window.html#menu-section-orthogonalview"><span class="std std-ref">Orthogonal view</span></a></p></li>
+<li><p><strong>F3</strong>                        <a class="reference internal" href="PySisyphe_Window.html#menu-section-synchronizedview"><span class="std std-ref">Synchronized view</span></a></p></li>
+<li><p><strong>F4</strong>                        <a class="reference internal" href="PySisyphe_Window.html#menu-section-projectionview"><span class="std std-ref">Projection view</span></a></p></li>
+<li><p><strong>F5</strong>                        <a class="reference internal" href="PySisyphe_Window.html#menu-section-multiview"><span class="std std-ref">Multi-component view</span></a></p></li>
+<li><p><strong>F6</strong>                        <a class="reference internal" href="PySisyphe_Window.html#menu-section-database"><span class="std std-ref">Database</span></a></p></li>
+<li><p><strong>F7</strong>                        <a class="reference internal" href="PySisyphe_Window.html#menu-section-browser"><span class="std std-ref">File browser</span></a></p></li>
+<li><p><strong>F8</strong>                        <a class="reference internal" href="PySisyphe_Window.html#menu-section-screenshots"><span class="std std-ref">Screenshots</span></a></p></li>
+<li><p><strong>F9</strong>                        <a class="reference internal" href="PySisyphe_Window.html#menu-section-ipython"><span class="std std-ref">IPython</span></a></p></li>
+<li><p><strong>F11</strong>                       <a class="reference internal" href="PySisyphe_Window.html#menu-section-fullscreen"><span class="std std-ref">Full screen</span></a></p></li>
 </ul>
 </section>
 </section>
