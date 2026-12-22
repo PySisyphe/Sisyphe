@@ -40,6 +40,8 @@ from shutil import rmtree
 from zipfile import ZipFile
 from zipfile import is_zipfile
 
+import webbrowser
+
 from numpy import stack
 from numpy import nanmean
 from numpy import nanmedian
@@ -95,6 +97,7 @@ from Sisyphe.widgets.fileBrowserWidget import FileBrowserWidget
 from Sisyphe.widgets.consoleWidget import ConsoleWidget
 from Sisyphe.widgets.databaseWidget import DatabaseWidget
 from Sisyphe.widgets.screenshotsGridWidget import ScreenshotsGridWidget
+from Sisyphe.widgets.editorWidget import PythonEditorWidget
 from Sisyphe.widgets.toolBarThumbnail import ToolBarThumbnail
 from Sisyphe.widgets.tabToolsWidgets import TabROIListWidget
 from Sisyphe.widgets.tabToolsWidgets import TabMeshListWidget
@@ -135,7 +138,7 @@ class WindowSisyphe(QMainWindow):
 
     QMainWindow ->   WindowSisyphe
 
-    Last revision: 03/12/2026
+    Last revision: 19/12/2026
     """
 
     # Class constants
@@ -194,6 +197,11 @@ class WindowSisyphe(QMainWindow):
         # Revision 19/01/2026 >
         # Revision 15/10/2025 >
         return userdir
+
+    @classmethod
+    def openURL(cls, url: str) -> None:
+        try: webbrowser.open(url)
+        except: pass
 
     # Special method
 
@@ -267,39 +275,21 @@ class WindowSisyphe(QMainWindow):
         if family is None: family = self.font().defaultFamily()
         size = self._settings.getFieldValue('GUI', 'FontSize')
         if size is None: size = 12
-        font =QFont(family, pointSize=size)
+        font = QFont(family, pointSize=size)
         QApplication.setFont(font)
 
         if splash is not None:
-            # < Revision 17/10/2026
-            if platform == 'linux':
-                splash.setFont(font)
-                for child in splash.findChildren(QWidget):
-                    child.setFont(font)
-                splash._frame.updateGeometry()
-                lyout = splash._frame.layout()
-                lyout.invalidate()
-                lyout.activate()
-                lyout = splash.layout()
-                lyout.invalidate()
-                lyout.activate()
-                splash.ensurePolished()
-                splash.updateGeometry()
-                hint = splash.sizeHint()
-                splash.resize(hint)
-            # Revision 17/10/2026 >
-            # < Revision 10/02/2026
+            # < Revision 21/12/2026
             splash.getProgressBar().setRange(0, 19)
-            # Revision 10/02/2026 >
             splash.setMessage('Main window initialization...')
             splash.setProgressBarVisibility(True)
-            # < Revision 17/10/2026
-            geometry = self.screen().availableGeometry()
-            x = geometry.x() + (geometry.width() - splash.width()) // 2
-            y = geometry.y() + (geometry.height() - splash.height()) // 2
-            splash.move(x, y)
-            # Revision 17/10/2026 >
-
+            if platform == 'linux':
+                splash.setFont(font)
+                QApplication.processEvents()
+                for child in splash.findChildren(QWidget):
+                    child.setFont(font)
+            splash.updateGeometry()
+            # Revision 21/12/2026 >
 
         self._splitter = QSplitter(parent=self)
         self.setCentralWidget(self._splitter)
@@ -359,6 +349,18 @@ class WindowSisyphe(QMainWindow):
             splash.setMessage('Console widget initialization...')
         self._console = ConsoleWidget(parent=self._tabview)
         self._console.setMainWindow(self)
+        if importlib.util.find_spec('PyQt5.Qsci'):
+            self._editor = PythonEditorWidget(console=self._console, parent=self._tabview)
+            self._editor.setMainWindow(self)
+            ipython = QSplitter()
+            ipython.addWidget(self._editor)
+            ipython.addWidget(self._console)
+            ipython.setCollapsible(0, True)
+            ipython.setCollapsible(1, True)
+            ipython.setOrientation(Qt.Orientation.Vertical)
+        else:
+            ipython = self._console
+            self._editor = None
 
         if splash is not None:
             splash.getProgressBar().setValue(8)
@@ -377,7 +379,10 @@ class WindowSisyphe(QMainWindow):
         self._tabview.addTab(self._compview, 'Multi-component view')
         self._tabview.addTab(self._database, 'Database')
         self._tabview.addTab(self._captures, 'Screenshots')
-        self._tabview.addTab(self._console, 'IPython')
+        # < Revision 14/12/2026
+        # self._tabview.addTab(self._console, 'IPython')
+        self._tabview.addTab(ipython, 'IPython')
+        # Revision 14/12/2026 >
         self._tabview.setTabPosition(QTabWidget.South)
         self._tabview.currentChanged.connect(self.updateTimers)
 
@@ -648,6 +653,16 @@ class WindowSisyphe(QMainWindow):
             self._tabview.setCurrentIndex(6)
         # Revision 18/02/2026 >
 
+        # < Revision 17/12/2026
+        # fix CERTIFICATE_VERIFY_FAILED error
+        if not version.initSSL():
+            self._action['download'].setEnabled(False)
+            self._action['update'].setEnabled(False)
+        self._icon = QIcon(join(self.getDefaultIconDirectory(), 'pysisyphe.png'))
+        self.setWindowIcon(self._icon)
+        QApplication.instance().setWindowIcon(self._icon)
+        # Revision 17/12/2026 >
+
     # Private methods
 
     # noinspection unresolved-references
@@ -721,6 +736,11 @@ class WindowSisyphe(QMainWindow):
                 --
                 Download manager
                 Check for update
+                Download links
+                    Last version
+                    Atlas/templates images
+                    Healthy volunteer images
+                    Sample images
                 --
                 Edit Attributes
                 ID replacement
@@ -853,6 +873,14 @@ class WindowSisyphe(QMainWindow):
         self._menu['file'].addSeparator()
         self._action['download'] = self._menu['file'].addAction(icdown, 'Download manager...')
         self._action['update'] = self._menu['file'].addAction(icupdate, 'Check for update...')
+        submenu = self._menu['file'].addMenu('Download links')
+        submenu.setWindowFlag(Qt.NoDropShadowWindowHint, True)
+        submenu.setWindowFlag(Qt.FramelessWindowHint, True)
+        submenu.setAttribute(Qt.WA_TranslucentBackground, True)
+        self._action['app'] = submenu.addAction('Latest version of PySisyphe...')
+        self._action['atlas'] = submenu.addAction('Atlas/templates images...')
+        self._action['ctrls'] = submenu.addAction('Healthy volunteer images...')
+        self._action['smpls'] = submenu.addAction('Sample images...')
 
         self._menu['file'].addSeparator()
         self._action['editattr'] = self._menu['file'].addAction(icattr, 'Edit Attributes...')
@@ -935,6 +963,12 @@ class WindowSisyphe(QMainWindow):
         self._action['closeall'].triggered.connect(self.removeAll)
         self._action['download'].triggered.connect(self.download)
         self._action['update'].triggered.connect(self.checkUpdate)
+        # < Revision 17/12/2026
+        self._action['app'].triggered.connect(lambda _: self.openURL('https://mega.nz/folder/Kt8hzbSa#AUkLH1WH0zoawYolT8Ep0w'))
+        self._action['atlas'].triggered.connect(lambda _: self.openURL('https://mega.nz/folder/9b0QHTxI#68ERD4goJG5ZKncEDGkzvA'))
+        self._action['ctrls'].triggered.connect(lambda _: self.openURL('https://mega.nz/folder/EO8iDZBa#gUG5yJfI3ZXtrGXxlk5Q2A'))
+        self._action['smpls'].triggered.connect(lambda _: self.openURL('https://mega.nz/folder/9L0y2YIL#jL6lzAvR4XxvgfD5trapyQ'))
+        # Revision 17/12/2026 >
         self._action['editattr'].triggered.connect(self.editAttr)
         self._action['editid'].triggered.connect(self.editID)
         self._action['anonymize'].triggered.connect(self.anonymize)
@@ -1675,49 +1709,32 @@ class WindowSisyphe(QMainWindow):
         self._action['length'].triggered.connect(lambda _: self.diffusionPathLengthMap())
         self._action['conn'].triggered.connect(lambda _: self.diffusionConnectivityMatrix())
 
+    # noinspection PyUnresolvedReferences, PyTypeChecker
     def _initViewsMenu(self) -> None:
         self._menu['views'] = self._menubar.addMenu('Views')
-        # noinspection PyUnresolvedReferences
         self._menu['views'].setWindowFlag(Qt.NoDropShadowWindowHint, True)
-        # noinspection PyUnresolvedReferences
         self._menu['views'].setWindowFlag(Qt.FramelessWindowHint, True)
-        # noinspection PyUnresolvedReferences
         self._menu['views'].setAttribute(Qt.WA_TranslucentBackground, True)
 
         sliceview = self._sliceview()[0, 0].getPopup()
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         sliceview.setWindowFlag(Qt.NoDropShadowWindowHint, True)
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         sliceview.setWindowFlag(Qt.FramelessWindowHint, True)
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         sliceview.setAttribute(Qt.WA_TranslucentBackground, True)
         orthoview = self._orthoview()[0, 0].getPopup()
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         orthoview.setWindowFlag(Qt.NoDropShadowWindowHint, True)
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         orthoview.setWindowFlag(Qt.FramelessWindowHint, True)
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         orthoview.setAttribute(Qt.WA_TranslucentBackground, True)
         synchroview = self._synchroview()[0, 0].getPopup()
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         synchroview.setWindowFlag(Qt.NoDropShadowWindowHint, True)
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         synchroview.setWindowFlag(Qt.FramelessWindowHint, True)
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         synchroview.setAttribute(Qt.WA_TranslucentBackground, True)
         projview = self._projview()[0, 0].getPopup()
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         projview.setWindowFlag(Qt.NoDropShadowWindowHint, True)
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         projview.setWindowFlag(Qt.FramelessWindowHint, True)
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         projview.setAttribute(Qt.WA_TranslucentBackground, True)
         compview = self._compview()[0, 0].getPopup()
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         compview.setWindowFlag(Qt.NoDropShadowWindowHint, True)
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         compview.setWindowFlag(Qt.FramelessWindowHint, True)
-        # noinspection PyUnresolvedReferences,PyTypeChecker
         compview.setAttribute(Qt.WA_TranslucentBackground, True)
         sliceview.setTitle(self._tabview.tabText(0))
         orthoview.setTitle(self._tabview.tabText(1))
@@ -1735,32 +1752,62 @@ class WindowSisyphe(QMainWindow):
         self._menuView[3].setEnabled(False)
         self._menuView[4].setEnabled(False)
         database = self._database.getPopup()
-        # noinspection PyUnresolvedReferences
         database.setWindowFlag(Qt.NoDropShadowWindowHint, True)
-        # noinspection PyUnresolvedReferences
         database.setWindowFlag(Qt.FramelessWindowHint, True)
-        # noinspection PyUnresolvedReferences
         database.setAttribute(Qt.WA_TranslucentBackground, True)
         database.setTitle(self._tabview.tabText(5))
         self._menu['views'].addMenu(database)
         capview = self._captures.getPopup()
-        # noinspection PyUnresolvedReferences
         capview.setWindowFlag(Qt.NoDropShadowWindowHint, True)
-        # noinspection PyUnresolvedReferences
         capview.setWindowFlag(Qt.FramelessWindowHint, True)
-        # noinspection PyUnresolvedReferences
         capview.setAttribute(Qt.WA_TranslucentBackground, True)
         capview.setTitle(self._tabview.tabText(6))
+        # < Revision 15/12/2026
+        browser = self._menu['views'].addMenu('File browser')
+        browser.setWindowFlag(Qt.NoDropShadowWindowHint, True)
+        browser.setWindowFlag(Qt.FramelessWindowHint, True)
+        browser.setAttribute(Qt.WA_TranslucentBackground, True)
+        browser.aboutToShow.connect(self._initBrowserMenu)
+        # Revision 15/12/2026 >
         self._menu['views'].addMenu(capview)
         console = self._console.getPopup()
-        # noinspection PyUnresolvedReferences
         console.setWindowFlag(Qt.NoDropShadowWindowHint, True)
-        # noinspection PyUnresolvedReferences
         console.setWindowFlag(Qt.FramelessWindowHint, True)
-        # noinspection PyUnresolvedReferences
         console.setAttribute(Qt.WA_TranslucentBackground, True)
         console.setTitle(self._tabview.tabText(7))
         self._menu['views'].addMenu(console)
+        # < Revision 15/12/2026
+        if self._editor:
+            editor = self._editor.getPopup()
+            editor.setWindowFlag(Qt.NoDropShadowWindowHint, True)
+            editor.setWindowFlag(Qt.FramelessWindowHint, True)
+            editor.setAttribute(Qt.WA_TranslucentBackground, True)
+            editor.setTitle('Python editor')
+            self._menu['views'].addMenu(editor)
+        # Revision 15/12/2026 >
+
+    # < Revision 15/12/2026
+    # add _initBrowserMenu method
+    # noinspection protected-member,unresolved-references
+    def _initBrowserMenu(self) -> None:
+        menu = self._menu['views'].actions()[6]
+        if menu.text() == 'File browser':
+            menu = menu.menu()
+            if menu:
+                menu.clear()
+                menu1 = self._browser._popupFolder(None, menubar=True)
+                menu1.setWindowFlag(Qt.NoDropShadowWindowHint, True)
+                menu1.setWindowFlag(Qt.FramelessWindowHint, True)
+                menu1.setAttribute(Qt.WA_TranslucentBackground, True)
+                menu1.setTitle('Folders')
+                menu.addMenu(menu1)
+                menu2 = self._browser._popupFiles(None, menubar=True)
+                menu2.setWindowFlag(Qt.NoDropShadowWindowHint, True)
+                menu2.setWindowFlag(Qt.FramelessWindowHint, True)
+                menu2.setAttribute(Qt.WA_TranslucentBackground, True)
+                menu2.setTitle('Files')
+                menu.addMenu(menu2)
+    # Revision 15/12/2026 >
 
     # noinspection unresolved-references
     def _initWindowMenu(self) -> None:
@@ -2348,6 +2395,11 @@ class WindowSisyphe(QMainWindow):
             elif index == 7: self._tabHelp.setPage('PySisyphe_screenshots.html')
             elif index == 8: self._tabHelp.setPage('PySisyphe_ipython.html')
             # Revision 10/02/2026 >
+            # < Revision 13/12/2026
+            elif index == 8:
+                # self._tabHelp.setPage('PySisyphe_editor.html')
+                pass
+            # Revision 13/12/2026 >
         except: pass
         # Revision 05/12/2025 >
 
@@ -2540,6 +2592,10 @@ class WindowSisyphe(QMainWindow):
             self._projview().setFontProperties((path, pointsize, None))
             self._compview().setFontProperties((path, pointsize, None))
             # Revision 17/03/2025 >
+            # < Revision 18/12/2026
+            self._browser.setMainWindow(self)
+            if self._editor: self._editor.setMainWindow(self)
+            # Revision 18/12/2026 >
 
     def setViewportsFontSize(self, s: int) -> None:
         if isinstance(s, int):
@@ -2945,6 +3001,12 @@ class WindowSisyphe(QMainWindow):
 
     def getScreenshots(self) -> ScreenshotsGridWidget:
         return self._captures
+
+    # < Revision 13/12/2026
+    # add getEditor method
+    def getEditor(self) -> PythonEditorWidget:
+        return self._editor
+    # Revision 13/12/2026 >
 
     def getHelp(self) -> TabHelpWidget:
         return self._tabHelp
@@ -4482,7 +4544,10 @@ class WindowSisyphe(QMainWindow):
             QApplication.processEvents()
             # Connect to host as anonymous & Download version.xml
             from Sisyphe.version import getVersionFromHost
-            v = getVersionFromHost()
+            # < Revision 11/12/2026
+            # v = getVersionFromHost()
+            v = getVersionFromHost()[0]
+            # Revision 11/12/2026 >
             wait.close()
             if v == '':
                 messageBox(self,
@@ -4515,7 +4580,10 @@ class WindowSisyphe(QMainWindow):
         wait.setInformationText('Check for update, connection to host...')
         QApplication.processEvents()
         try:
-            v = version.getVersionFromHost()
+            # < Revision 11/12/2026
+            # v = version.getVersionFromHost()
+            v, previous = version.getVersionFromHost()
+            # Revision 11/12/2026 >
             if v == '': raise ValueError
         except:
             wait.close()
@@ -4525,13 +4593,27 @@ class WindowSisyphe(QMainWindow):
             return
         if version.isOlderThan(v):
             wait.hide()
+            # < Revision 11/12/2026
+            if version.isOlderThan(previous):
+                r = messageBox(self,
+                               'Check for update',
+                               'The current PySisyphe version {} is outdated and cannot be updated. '
+                               'Download the lastest full version from https://github.com/PySisyphe/Sisyphe.\n'
+                               'Would you like to open this link in your web browser?'.format(v),
+                               icon=QMessageBox.Icon.Question,
+                               buttons=QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                               default=QMessageBox.StandardButton.No)
+                if r == QMessageBox.Yes:
+                    self.openURL('https://github.com/PySisyphe/Sisyphe#download-pysisyphe')
+                return
+            # Revision 11/12/2026 >
             r = messageBox(self,
                            'Check for update',
                            'A more recent version of PySisyphe is available. '
                            'Would you like to install it ?',
                            icon=QMessageBox.Question,
-                           buttons=QMessageBox.Yes | QMessageBox.No,
-                           default=QMessageBox.No)
+                           buttons=QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                           default=QMessageBox.StandardButton.No)
             if r == QMessageBox.Yes:
                 from Sisyphe.core.sisypheDownload import updatePySisyphe
                 wait.setInformationText('Update to version {}...'.format(v))
@@ -4541,45 +4623,78 @@ class WindowSisyphe(QMainWindow):
                 try: updatePySisyphe(wait)
                 except:
                     wait.close()
-                    messageBox(self,
-                               'Check for update',
-                               'Unable to install PySisyphe version {}. '
-                               'Please download the lastest full version from https://github.com/PySisyphe/Sisyphe.'.format(v))
+                    r = messageBox(self,
+                                   'Check for update',
+                                   'The PySisyphe version {} cannot not be installed. '
+                                   'Download the lastest full version from https://github.com/PySisyphe/Sisyphe.\n'
+                                   'Would you like to open this link in your web browser?'.format(v),
+                                   icon=QMessageBox.Question,
+                                   buttons=QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                                   default=QMessageBox.StandardButton.No)
+                    if r == QMessageBox.Yes:
+                        self.openURL('https://github.com/PySisyphe/Sisyphe#download-pysisyphe')
                     return
                 # Revision 22/06/2026 >
                 wait.hide()
                 # < Revision 08/01/2026
                 # noinspection PyUnresolvedReferences
                 if importlib.util.find_spec('google.genai') is None:
-                    messageBox(self,
-                               'Check for update',
-                               'The new modules Google GenAI, PyMuPDF, and EasyOCR cannot be installed with this update. '
-                               'You will therefore not be able to benefit from the new features related to these modules. '
-                               'Please download the lastest full version from https://github.com/PySisyphe/Sisyphe.')
+                    r = messageBox(self,
+                                   'Check for update',
+                                   'This update does not support the installation of the new modules Google GenAI, PyMuPDF, and EasyOCR. '
+                                   'You will therefore not be able to benefit from the new features related to these modules. '
+                                   'Download the lastest full version from https://github.com/PySisyphe/Sisyphe.\n'
+                                   'Would you like to open this link in your web browser?',
+                                   icon=QMessageBox.Question,
+                                   buttons=QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                                   default=QMessageBox.StandardButton.No)
+                    if r == QMessageBox.Yes:
+                        self.openURL('https://github.com/PySisyphe/Sisyphe#download-pysisyphe')
+                    return
                 # Revision 08/01/2026 >
                 # < Revision 24/04/2026
                 # noinspection PyUnresolvedReferences
                 if importlib.util.find_spec('google.genai') is None:
-                    messageBox(self,
-                               'Check for update',
-                               'The module openpyxl cannot be installed with this update. '
-                               'You will therefore not be able to save tables in xlsx format. '
-                               'Please download the lastest full version from https://github.com/PySisyphe/Sisyphe.')
+                    r = messageBox(self,
+                                   'Check for update',
+                                   'This update cannot install the openpyxl module. '
+                                   'You will therefore not be able to save tables in xlsx format. '
+                                   'Download the lastest full version from https://github.com/PySisyphe/Sisyphe.\n'
+                                   'Would you like to open this link in your web browser?',
+                                   icon=QMessageBox.Question,
+                                   buttons=QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                                   default=QMessageBox.StandardButton.No)
+                    if r == QMessageBox.Yes:
+                        self.openURL('https://github.com/PySisyphe/Sisyphe#download-pysisyphe')
+                    return
                 from matplotlib import __version__ as pltv
                 if isOlderThan('3.10.8', pltv):
-                    messageBox(self,
-                               'Check for update',
-                               'Matplotlib ({}) cannot be upgraded to 3.10.8 with this update. '
-                               'This will result in display errors in PySisyphe, '
-                               'which can be downloaded from https://github.com/PySisyphe/Sisyphe.'.format(pltv))
+                    r = messageBox(self,
+                                   'Check for update',
+                                   'This update cannot upgrade Matplotlib ({}) to version 3.10.8. '
+                                   'This will result in display errors in PySisyphe, '
+                                   'Download the lastest full version from https://github.com/PySisyphe/Sisyphe.\n'
+                                   'Would you like to open this link in your web browser?'.format(pltv),
+                                   icon=QMessageBox.Question,
+                                   buttons=QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                                   default=QMessageBox.StandardButton.No)
+                    if r == QMessageBox.Yes:
+                        self.openURL('https://github.com/PySisyphe/Sisyphe#download-pysisyphe')
+                    return
                 from dipy import __version__ as dipyv
                 if isOlderThan('1.11.0', dipyv):
-                    messageBox(self,
-                               'Check for update',
-                               'dipy ({}) cannot be upgraded to 1.11.0+ with this update. '
-                               'This will result in PySisyphe errors for FWDTI and RUMBA diffusion models, '
-                               'Please perform a complete reinstallation of the latest version of PySisyphe, '
-                               'which can be downloaded from https://github.com/PySisyphe/Sisyphe.'.format(dipyv))
+                    r = messageBox(self,
+                                   'Check for update',
+                                   'This update cannot upgrade dipy ({}) to version 1.11.0+. '
+                                   'This will result in PySisyphe errors for FWDTI and RUMBA diffusion models, '
+                                   'Download the lastest full version from https://github.com/PySisyphe/Sisyphe.\n'
+                                   'Would you like to open this link in your web browser?'.format(dipyv),
+                                   icon=QMessageBox.Question,
+                                   buttons=QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                                   default=QMessageBox.StandardButton.No)
+                    if r == QMessageBox.Yes:
+                        self.openURL('https://github.com/PySisyphe/Sisyphe#download-pysisyphe')
+                    return
                 # Revision 24/04/2026 >
                 # < Revision 17/10/2025
                 r = messageBox(self,

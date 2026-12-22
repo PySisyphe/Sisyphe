@@ -76,7 +76,7 @@ class DialogGemini(QDialog):
     Description
     ~~~~~~~~~~~
 
-    GUI dialog window, gemini LLM prompt.
+    GUI dialog window, Gemini LLM prompt.
 
     Inheritance
     ~~~~~~~~~~~
@@ -89,11 +89,11 @@ class DialogGemini(QDialog):
 
     # Special method
 
+    # noinspection unresolved-references
     def __init__(self, parent=None):
         super().__init__(parent)
 
         self.setWindowTitle('Gemini prompt')
-        # noinspection PyTypeChecker,PyUnresolvedReferences
         self.setWindowFlag(Qt.WindowContextHelpButtonHint, False)
         screen = QApplication.primaryScreen().geometry()
         self.setMinimumWidth(int(screen.width() * 0.33))
@@ -141,7 +141,6 @@ class DialogGemini(QDialog):
         lyout1 = QHBoxLayout()
         if platform == 'win32': lyout1.setContentsMargins(10, 10, 10, 10)
         lyout1.setSpacing(10)
-        # noinspection PyUnresolvedReferences
         lyout1.setDirection(QHBoxLayout.RightToLeft)
         self._btLoadPrompt = QPushButton('Load')
         self._btSavePrompt = QPushButton('Save')
@@ -159,7 +158,6 @@ class DialogGemini(QDialog):
         lyout2 = QHBoxLayout()
         if platform == 'win32': lyout1.setContentsMargins(10, 10, 10, 10)
         lyout2.setSpacing(10)
-        # noinspection PyUnresolvedReferences
         lyout2.setDirection(QHBoxLayout.RightToLeft)
         self._btText = QRadioButton('Text')
         self._btBox = QRadioButton('Bounding box')
@@ -181,7 +179,6 @@ class DialogGemini(QDialog):
         lyout3 = QHBoxLayout()
         if platform == 'win32': lyout3.setContentsMargins(10, 10, 10, 10)
         lyout3.setSpacing(10)
-        # noinspection PyUnresolvedReferences
         lyout3.setDirection(QHBoxLayout.RightToLeft)
         self._btSaveReply = QPushButton('Save')
         self._btConsole = QPushButton('Copy to console')
@@ -207,7 +204,6 @@ class DialogGemini(QDialog):
         layout = QHBoxLayout()
         if platform == 'win32': layout.setContentsMargins(10, 10, 10, 10)
         layout.setSpacing(10)
-        # noinspection PyUnresolvedReferences
         layout.setDirection(QHBoxLayout.RightToLeft)
         self._ok = QPushButton('Close')
         self._ok.setFixedWidth(100)
@@ -218,21 +214,13 @@ class DialogGemini(QDialog):
 
         # Qt Signals
 
-        # noinspection PyUnresolvedReferences
         self._ok.clicked.connect(self.reject)
-        # noinspection PyUnresolvedReferences
         self._btLoadPrompt.clicked.connect(lambda _: self.loadPrompt())
-        # noinspection PyUnresolvedReferences
         self._btSavePrompt.clicked.connect(lambda _: self.savePrompt())
-        # noinspection PyUnresolvedReferences
         self._btClearPrompt.clicked.connect(self.clearPrompt)
-        # noinspection PyUnresolvedReferences
         self._btSpacingPrompt.clicked.connect(self.setSpacingToPrompt)
-        # noinspection PyUnresolvedReferences
         self._btSend.clicked.connect(self._send)
-        # noinspection PyUnresolvedReferences
         self._btSaveReply.clicked.connect(lambda _: self.saveTextReply())
-        # noinspection PyUnresolvedReferences
         self._btConsole.clicked.connect(self.copyResponseToConsole)
 
     # Private method
@@ -252,6 +240,7 @@ class DialogGemini(QDialog):
 
     # Public methods
 
+    # noinspection unresolved-references
     def loadPrompt(self, filename: str = ''):
         if filename == '' or not exists(filename):
             folder = join(getUserPySisyphePath(), 'prompts')
@@ -339,6 +328,7 @@ class DialogGemini(QDialog):
                            text='{} XML file write error.'.format(basename(filename)))
             finally: f.close()
 
+    # noinspection unresolved-references
     def send(self) -> bool:
         prompt = self._prompt.toPlainText()
         if prompt != '':
