@@ -1,9 +1,9 @@
 <?xml version="1.0" ?>
 <host version="1.0">
 	<version current="1.18.06" previous="1.18.06"/>
-	<updatepy url="https://mega.nz/file/Mblz0D6b#xgrpQhAUkWzoAe0Aq911hwwdM9qrLyZsqZXpZixaKkw"/>
-	<updatepyc url="https://mega.nz/file/xCUQzZqY#I8qu5HbN4hEd0rJp6i7_uCNsa6c-figAhpL-edSBDqw"/>
-	<updatepyc312 url="https://mega.nz/file/tHN1UbJJ#aHZQ6davqhFfqrz4YokS60FvKzLZ5o05-SLjSMuZcWA"/>
+	<updatepy url="https://mega.nz/file/EGU3xaDb#sGpJ0ZiB_AcAxvFRUKw0IlZ9A1t_8Q55RWQMCjmFi90"/>
+	<updatepyc url="https://mega.nz/file/hSExTKLJ#4KXaIwkg84NC59Sid8rBAWai2R1oW7MQXHtT2Q5_JwE"/>
+	<updatepyc312 url="https://mega.nz/file/oK8lETaC#_4EjURA9H_bdu3On4TD-cfd6XwhkBNoc0EjUpqUUsOY"/>
 	<folder name="Templates">
 		<file dst="main" path="/templates" url="https://mega.nz/file/JWcSXAiS#jIJAgB5PoFxCcOyJX64jkCl-yNoAybiJmstQvjYsflE">AHEAD BRAIN</file>
 		<file dst="main" path="/templates/ICBM152" url="https://mega.nz/file/cWMhhSjQ#fM87SLQhtX-ZXBOb4G869AE7fkJdo4uJh7FQJsSjD3Q">AIVO</file>
