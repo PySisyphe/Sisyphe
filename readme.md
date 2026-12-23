@@ -46,7 +46,7 @@ List of available post-processing operations:
 - Prior-based tissue segmentation (gray matter, white matter, cerebrospinal fluid)
 - Registration-based segmentation
 - Cortical thickness map
-- Deep learning segmentation (skull stripping, GM/WM/LCS tissue segmentation, JHU atlas parcellation, hippocampus, medial temporal lobe, focal cortical dysplasia, glioma, meningioma, metastasis, microbleeds, T1 hypointensity lesions, white matter hyperintensities)
+- Deep learning segmentation (skull stripping, GM/WM/CSF tissue segmentation, JHU atlas parcellation, hippocampus, medial temporal lobe, focal cortical dysplasia, glioma, meningioma, metastasis, microbleeds, T1 hypointensity lesions, white matter hyperintensities)
 - fMRI analysis (model, contrast, conjunction...)
 - Time series analysis (ICA)
 - Quantitative MR: B0 map, B1 map, T1 map, T2/T2* map, T2' map, MTR map, QSM map
