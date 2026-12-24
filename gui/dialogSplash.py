@@ -88,19 +88,16 @@ def detectPythonRuntimeEnvironment() -> str:
     -------
     str
     """
-    import sysconfig
     from pathlib import Path
-    path = sysconfig.get_config_var('prefix') or ''
-    if path == '': path = sysconfig.get_config_var('BINDIR')
-    p = Path(path).parts
-    if len(p) > 1: path = p[-2]
-    if hasattr(sys, '_MEIPASS'): r = 'frozen standalone execution'
-    elif path == 'PySisyphe': r = 'portable standalone execution'
+    p = Path(sys.base_prefix).parts
+    if len(p) > 1: p = p[-2]
+    if hasattr(sys, '_MEIPASS'): r = 'frozen execution'
+    elif p == 'PySisyphe': r = 'standalone execution'
     elif 'PYCHARM_HOSTED' in environ or 'JETBRAINS_IDE' in environ: r = 'PyCharm IDE execution'
     elif 'SPYDER_ARGS' in environ or 'JPY_PARENT_PID' in environ: r = 'Spyder IDE execution'
     elif 'VSCODE_PID' in environ or environ.get('TERM_PROGRAM'): r = 'Visual Studio Code IDE execution'
-    elif sys.prefix != sys.base_prefix or hasattr(sys, 'real_prefix'): r = 'Virtual environment execution'
-    else: r = 'Standard system execution'
+    elif sys.prefix != sys.base_prefix or hasattr(sys, 'real_prefix'): r = 'virtual environment execution'
+    else: r = 'standard system execution'
     return r
 # Revision 24/11/2026 >
 
