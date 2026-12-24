@@ -456,6 +456,75 @@ if __name__ == "__main__":
                     if rversion != getVersion(): winreg.SetValue(root, r'Version', winreg.REG_SZ, getVersion())
                 except: pass
     # Revision 22/07/2025 >
+    # < Revision 22/12/2026
+    elif sys.platform == 'linux':
+        """
+        Create or update ~/.local/share/applications/pysisyphe.desktop
+        copy PySisyphe.png to ~/.local/share/icons/hicolor/256x256/apps/
+        """
+        import shutil
+        import subprocess
+        import Sisyphe
+        home = expanduser('~')
+        apps_dir = join(home, '.local', 'share', 'applications')
+        icons_dir = join(home, '.local', 'share', 'icons', 'hicolor', '256x256', 'apps')
+        os.makedirs(apps_dir, exist_ok=True)
+        os.makedirs(icons_dir, exist_ok=True)
+        desktop_path = join(apps_dir, 'pysisyphe.desktop')
+        dest_icon = join(icons_dir, 'pysisyphe.png')
+        src_icon = join(dirname(abspath(Sisyphe.__file__)), 'PySisyphe.png')
+        app_dir = dirname(abspath(__file__))
+        launcher_bin = join(app_dir, 'PySisyphe')
+        if hasattr(sys, '_MEIPASS'): exec_cmd = f'"{sys.executable}" %f'
+        elif exists(launcher_bin): exec_cmd = f'"{launcher_bin}" %f'
+        else:
+            script_path = abspath(__file__)
+            exec_cmd = f'"{sys.executable}" "{script_path}" %f'
+        desktop_content = ('[Desktop Entry]\n'
+                           'Type=Application\n'
+                           f'Version=1.0\n'
+                           'Name=PySisyphe\n'
+                           'Comment=PySisyphe neuroimaging software\n'
+                           f'Exec={exec_cmd}\n'
+                           'Icon=pysisyphe\n'
+                           'Terminal=false\n'
+                           'Categories=Science;MedicalSoftware;Education;\n'
+                           'StartupWMClass=pysisyphe\n')
+        hicolor_dir = join(home, '.local', 'share', 'icons', 'hicolor')
+        index_theme = join(hicolor_dir, 'index.theme')
+        if not exists(index_theme) and exists('/usr/share/icons/hicolor/index.theme'):
+            try: shutil.copy2('/usr/share/icons/hicolor/index.theme', index_theme)
+            except: pass
+        updated = False
+        if exists(src_icon):
+            if not exists(dest_icon) or os.path.getmtime(src_icon) > os.path.getmtime(dest_icon):
+                try:
+                    shutil.copy2(src_icon, dest_icon)
+                    updated = True
+                except: pass
+        need_write = True
+        if exists(desktop_path):
+            try:
+                with open(desktop_path, 'r', encoding='utf-8') as f:
+                    if f.read() == desktop_content:
+                        need_write = False
+            except: pass
+        if need_write:
+            try:
+                with open(desktop_path, 'w', encoding='utf-8') as f:
+                    f.write(desktop_content)
+                # chmod +x
+                os.chmod(desktop_path, 0o755)
+                updated = True
+            except: pass
+        if updated:
+            try:
+                subprocess.run(['update-desktop-database', apps_dir],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+                subprocess.run(['gtk-update-icon-cache', join(home, '.local', 'share', 'icons', 'hicolor')],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+            except: pass
+    # Revision 22/12/2026 >
 
     """
     Parse filename argument
