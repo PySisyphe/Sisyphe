@@ -60,11 +60,11 @@ Functions
 Class hierarchy
 ~~~~~~~~~~~~~~~
 
-    - object -> SisypheSettings -> SisypheFunctionsSettings
-                                -> SisypheDialogsSettings
-                                -> SisypheTooltips
-                                
-    Last revision 20/02/2026
+- object -> SisypheSettings -> SisypheFunctionsSettings
+                            -> SisypheDialogsSettings
+                            -> SisypheTooltips
+                            
+Last revision 23/12/2026
 """
 
 
@@ -211,6 +211,10 @@ def initPySisypheUserPath() -> None:
         # Revision 04/12/2025 >
     file = abspath(join(path, 'functions.xml'))
     if not exists(file):
+        # < Revision 23/12/2026
+        import Sisyphe.settings
+        path2 = dirname(abspath(Sisyphe.settings.__file__))
+        # Revision 23/12/2026 >
         default = join(path2, 'functions.xml')
         copy(default, path)
 
